@@ -1,17 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
-  ShieldCheck,
   Search,
-  CheckCircle2,
   MapPin,
   Droplets,
-  Sparkles,
   ArrowRight,
   Download,
-  Share2
+  Share2,
 } from 'lucide-react';
 import { downloadSampleCOAPdf } from '../lib/generateSampleCOA';
+import SiteHeader from '../components/SiteHeader';
 import Footer from '../components/Footer';
 
 interface BatchInfo {
@@ -52,7 +50,8 @@ const KNOWN_BATCHES: Record<string, BatchInfo> = {
     secondaryFlora: ['Rock Rose (Cistus)', 'Wild Oregano', 'Mountain Savory'],
     beekeeper: 'Petros Oikonomakos (Master Apiarist)',
     lotSizeJars: 320,
-    sensoryNotes: 'Intense amber hue with persistent herbal aromatics, subtle cedar undertones, and a prolonged resinous finish.',
+    sensoryNotes:
+      'Intense amber hue with persistent herbal aromatics, subtle cedar undertones, and a prolonged resinous finish.',
     rawUnfiltered: true,
     tamperSealVerified: true,
   },
@@ -72,7 +71,8 @@ const KNOWN_BATCHES: Record<string, BatchInfo> = {
     secondaryFlora: ['Highland Thyme', 'Wild Blackberry', 'Alpine Flora'],
     beekeeper: 'Petros Oikonomakos (Nomadic High-Altitude Station)',
     lotSizeJars: 180,
-    sensoryNotes: 'Thick caramel viscosity with pearlescent amber bands. Low natural sweetness with warm toasted pine nut & butterscotch finish. Never crystallizes naturally.',
+    sensoryNotes:
+      'Thick caramel viscosity with pearlescent amber bands. Low natural sweetness with warm toasted pine nut & butterscotch finish. Never crystallizes naturally.',
     rawUnfiltered: true,
     tamperSealVerified: true,
   },
@@ -92,7 +92,8 @@ const KNOWN_BATCHES: Record<string, BatchInfo> = {
     secondaryFlora: ['Wild Lavender', 'Lemon Verbena', 'Rosemary'],
     beekeeper: 'Petros Oikonomakos',
     lotSizeJars: 240,
-    sensoryNotes: 'Pale luminous gold. Vibrant floral bouquet with gentle citrus acidity, candied peel notes, and clean refreshing finish.',
+    sensoryNotes:
+      'Pale luminous gold. Vibrant floral bouquet with gentle citrus acidity, candied peel notes, and clean refreshing finish.',
     rawUnfiltered: true,
     tamperSealVerified: true,
   },
@@ -112,7 +113,8 @@ const KNOWN_BATCHES: Record<string, BatchInfo> = {
     secondaryFlora: ['Mountain Sage', 'Wild Oregano', 'Rock Rose'],
     beekeeper: 'Petros Oikonomakos',
     lotSizeJars: 1200,
-    sensoryNotes: 'Intense herbal warmth, resinous Mediterranean thyme blossom, bright amber hue, and a long floral finish.',
+    sensoryNotes:
+      'Intense herbal warmth, resinous Mediterranean thyme blossom, bright amber hue, and a long floral finish.',
     rawUnfiltered: true,
     tamperSealVerified: true,
   },
@@ -135,7 +137,6 @@ export default function VerifyBatch() {
     if (KNOWN_BATCHES[clean]) {
       setCurrentBatch(KNOWN_BATCHES[clean]);
     } else {
-      // Dynamic fallback for any jar stamped with year
       setCurrentBatch({
         code: clean || 'BATCH-2026-CUSTOM',
         variety: 'Single-Origin Peloponnese Harvest Reserve',
@@ -152,7 +153,8 @@ export default function VerifyBatch() {
         secondaryFlora: ['Wild Oregano', 'Sage', 'Pine Honeydew'],
         beekeeper: 'Petros Oikonomakos',
         lotSizeJars: 250,
-        sensoryNotes: 'Authentic raw unheated honey extracted directly from hand-spun honeycomb frames at room temperature.',
+        sensoryNotes:
+          'Authentic raw unheated honey extracted directly from hand-spun honeycomb frames at room temperature.',
         rawUnfiltered: true,
         tamperSealVerified: true,
       });
@@ -175,77 +177,45 @@ export default function VerifyBatch() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0804] text-[#E5DCD0] font-body selection:bg-honey selection:text-black">
-      {/* ── HEADER ── */}
-      <header className="border-b border-honey/15 bg-black/50 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-          <Link to="/" className="font-display text-2xl tracking-wide group flex items-center gap-2 min-w-0">
-            <span className="text-white group-hover:text-honey transition-colors">Hive</span>
-            <span className="text-honey">Share</span>
-            <span className="hidden sm:inline-block text-[10px] uppercase font-mono tracking-widest text-honey/60 border border-honey/20 px-2 py-0.5 rounded-sm">
-              Provenance Registry
-            </span>
-          </Link>
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
-            <Link
-              to="/wholesale"
-              className="hidden sm:inline-block text-[10px] sm:text-xs uppercase tracking-widest text-white/65 hover:text-honey font-bold transition-colors"
-            >
-              Wholesale B2B
-            </Link>
-            <Link
-              to="/buy-honey"
-              className="text-[10px] sm:text-xs uppercase tracking-widest text-white/70 hover:text-honey font-bold transition-colors"
-            >
-              Buy Honey
-            </Link>
-            <Link
-              to="/membership"
-              className="px-3 sm:px-4 py-2 bg-honey text-[#0C0804] hover:bg-honey/90 text-[10px] sm:text-xs uppercase tracking-widest font-bold rounded-[2px] transition-all"
-            >
-              Adopt a Colony
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-hive-bg text-[#1F140A] font-body selection:bg-honey selection:text-white flex flex-col">
+      <SiteHeader activeSection="verify" />
 
-      {/* ── HERO & SEARCH ── */}
-      <div className="relative border-b border-honey/15 bg-gradient-to-b from-[#140E08] via-[#0C0804] to-[#0C0804] py-12 sm:py-16 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-honey/10 border border-honey/30 rounded-[2px] text-honey text-[9px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.3em] font-bold">
-            <ShieldCheck size={14} /> Official Batch Verification & Lab Certificate
+      {/* ── Dark Espresso Registry Search Header ── */}
+      <section className="bg-[#140E08] text-[#FAF7F0] border-b border-honey/25 py-14 sm:py-20 px-5 sm:px-8">
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <div className="text-[10px] uppercase tracking-[0.28em] text-honey font-semibold">
+            Official Lot &amp; Laboratory Registry
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight">
-            Single-Origin Provenance
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white font-light leading-tight">
+            Verify Your Jar’s Provenance
           </h1>
-          <p className="text-white/60 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-            Every numbered jar from Petros Oikonomakos’ apiaries is traceable to its precise mountain coordinates, floral bloom window, and independent moisture analysis.
+          <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+            Every numbered jar and export drum from Petros Oikonomakos’ apiaries traces directly to its mountain coordinates, harvest window, and accredited laboratory analysis.
           </p>
 
-          {/* Search Bar */}
-          <form onSubmit={handleSearch} className="max-w-lg mx-auto pt-4 flex gap-2">
+          <form onSubmit={handleSearch} className="max-w-xl mx-auto pt-3 flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-honey/60" />
+              <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-honey" />
               <input
                 type="text"
                 value={searchInput}
-                onChange={e => setSearchInput(e.target.value)}
-                placeholder="Scan or enter batch code (e.g. THYME-2026-A1)..."
-                className="w-full bg-black/70 border border-honey/30 pl-10 pr-4 py-3 text-base sm:text-sm text-white rounded-[2px] uppercase tracking-wider font-mono focus:outline-none focus:border-honey"
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Enter batch code (e.g. THYME-2026-A1)..."
+                className="w-full bg-[#1C140C] border border-honey/35 pl-11 pr-4 py-3.5 text-sm text-white uppercase tracking-wider focus:outline-none focus:border-honey"
               />
             </div>
             <button
               type="submit"
-              className="px-5 sm:px-6 py-3 bg-honey text-[#0C0804] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[2px] transition-all whitespace-nowrap shadow-md active:scale-95"
+              className="px-7 py-3.5 bg-honey text-[#140E08] hover:bg-white text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors whitespace-nowrap"
             >
-              Verify
+              Verify Lot
             </button>
           </form>
 
-          {/* Quick links to sample batches */}
-          <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-white/50">
-            <span>Sample batches:</span>
-            {Object.keys(KNOWN_BATCHES).map(bCode => (
+          {/* Sample Batch Quick Links */}
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+            <span className="text-white/45 uppercase tracking-wider text-[9px] mr-1">Sample Lots:</span>
+            {Object.keys(KNOWN_BATCHES).map((bCode) => (
               <button
                 key={bCode}
                 type="button"
@@ -253,170 +223,218 @@ export default function VerifyBatch() {
                   setSearchInput(bCode);
                   lookupBatch(bCode);
                 }}
-                className="text-honey hover:underline font-mono"
+                className={`px-2.5 py-1 border text-[10px] uppercase tracking-wider transition-colors ${
+                  currentBatch?.code === bCode
+                    ? 'border-honey bg-honey text-[#140E08] font-semibold'
+                    : 'border-honey/30 text-honey hover:border-honey'
+                }`}
               >
                 {bCode}
               </button>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* ── BATCH DETAILS SECTION ── */}
+      {/* ── Cotton-Paper Laboratory Dossier ── */}
       {currentBatch && (
-        <div className="max-w-5xl mx-auto px-6 py-16 space-y-10">
-          {/* Certificate Header Banner */}
-          <div className="bg-[#140E08] border-2 border-honey/30 p-8 md:p-10 rounded-[2px] relative overflow-hidden shadow-2xl">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-honey/15 pb-8">
-              <div>
-                <div className="flex items-center gap-2 text-honey text-xs font-mono uppercase tracking-widest mb-1">
-                  <CheckCircle2 size={16} className="text-honey" />
-                  <span>Verified Authentic Batch: <strong className="text-white font-bold">{currentBatch.code}</strong></span>
+        <main className="flex-1 bg-hive-bg py-14 sm:py-20 px-5 sm:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="bg-white text-[#1F140A] border border-[#2A1B0A]/20 p-6 sm:p-10 md:p-12 shadow-sm relative">
+              {/* Double Rule Inner Frame */}
+              <div className="border border-[#C8860A]/30 p-5 sm:p-8 space-y-8">
+                {/* Dossier Header */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#2A1B0A]/15 pb-7">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.25em] text-[#9E6000] font-semibold mb-1.5">
+                      Verified Authentic Lot · {currentBatch.code}
+                    </div>
+                    <h2 className="font-display text-3xl sm:text-4xl text-[#1F140A] leading-tight">
+                      {currentBatch.variety}
+                    </h2>
+                    <div className="text-[#7D623C] text-xs mt-2 flex flex-wrap items-center gap-3">
+                      <span>Harvest: {currentBatch.harvestDate}</span>
+                      <span>·</span>
+                      <span>Bottled: {currentBatch.bottlingDate}</span>
+                      <span>·</span>
+                      <span>Lot Size: {currentBatch.lotSizeJars.toLocaleString()} Jars</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => downloadSampleCOAPdf(currentBatch)}
+                      className="px-4 py-2.5 bg-[#140E08] text-honey hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.18em] font-semibold flex items-center gap-2 transition-colors"
+                    >
+                      <Download size={13} /> Download COA (PDF)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="px-4 py-2.5 border border-[#2A1B0A]/25 text-[#1F140A] hover:border-honey text-[10px] uppercase tracking-[0.18em] font-semibold flex items-center gap-2 transition-colors"
+                    >
+                      <Share2 size={13} /> {copiedLink ? 'Link Copied' : 'Copy Link'}
+                    </button>
+                    <Link
+                      to="/buy-honey"
+                      className="px-5 py-2.5 bg-honey text-[#140E08] hover:bg-[#140E08] hover:text-honey text-[10px] uppercase tracking-[0.18em] font-semibold flex items-center gap-2 transition-colors"
+                    >
+                      Acquire From Cellar <ArrowRight size={13} />
+                    </Link>
+                  </div>
                 </div>
-                <h2 className="font-display text-3xl md:text-4xl text-white">{currentBatch.variety}</h2>
-                <div className="text-white/60 text-xs mt-1 flex items-center gap-3">
-                  <span>Harvest: {currentBatch.harvestDate}</span>
-                  <span>·</span>
-                  <span>Bottled: {currentBatch.bottlingDate}</span>
-                  <span>·</span>
-                  <span>Numbered Lot: {currentBatch.lotSizeJars} Jars Total</span>
+
+                {/* Sensory Tasting Note */}
+                <div className="bg-hive-bg border-l-2 border-honey p-5 sm:p-6">
+                  <div className="text-[9px] uppercase tracking-[0.25em] text-[#9E6000] font-semibold mb-1.5">
+                    Sommelier Tasting Profile
+                  </div>
+                  <p className="font-display italic text-xl sm:text-2xl text-[#1F140A] leading-relaxed">
+                    “{currentBatch.sensoryNotes}”
+                  </p>
+                </div>
+
+                {/* 3-Column Hairline Analytical Ledger */}
+                <div className="grid grid-cols-1 md:grid-cols-3 border border-[#2A1B0A]/15 divide-y md:divide-y-0 md:divide-x divide-[#2A1B0A]/15">
+                  {/* Column 1: Provenance */}
+                  <div className="p-6 space-y-4">
+                    <div className="flex items-center gap-2 text-[#9E6000] text-[10px] uppercase tracking-[0.22em] font-semibold border-b border-[#2A1B0A]/12 pb-3">
+                      <MapPin size={14} /> Geographic Provenance
+                    </div>
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Apiary Location
+                        </div>
+                        <div className="text-[#1F140A] font-medium text-sm mt-0.5">{currentBatch.apiaryLocation}</div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Elevation
+                        </div>
+                        <div className="text-[#9E6000] font-semibold text-sm mt-0.5">
+                          {currentBatch.altitudeMeters} Meters a.s.l.
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          GPS Coordinates
+                        </div>
+                        <div className="text-[#3A291C] text-xs mt-0.5">{currentBatch.coordinates}</div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Master Beekeeper
+                        </div>
+                        <div className="text-[#1F140A] font-medium mt-0.5">{currentBatch.beekeeper}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Column 2: Laboratory Analysis */}
+                  <div className="p-6 space-y-4">
+                    <div className="flex items-center gap-2 text-[#9E6000] text-[10px] uppercase tracking-[0.22em] font-semibold border-b border-[#2A1B0A]/12 pb-3">
+                      <Droplets size={14} /> Laboratory Analysis
+                    </div>
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Moisture Content
+                        </div>
+                        <div className="font-display text-2xl text-[#9E6000] mt-0.5">
+                          {currentBatch.moisturePercent}%{' '}
+                          <span className="text-[10px] font-sans text-[#7D623C] font-normal">(EU Limit &lt;20%)</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Diastase Activity
+                        </div>
+                        <div className="text-[#1F140A] text-xs mt-0.5">{currentBatch.diastaseActivity}</div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          HMF Level
+                        </div>
+                        <div className="text-[#1F140A] text-xs mt-0.5">{currentBatch.hmfLevel}</div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Extraction State
+                        </div>
+                        <div className="text-[#9E6000] font-semibold mt-0.5">Cold-Spun &amp; 100% Unpasteurized</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Column 3: Botanical Dominance */}
+                  <div className="p-6 space-y-4">
+                    <div className="text-[#9E6000] text-[10px] uppercase tracking-[0.22em] font-semibold border-b border-[#2A1B0A]/12 pb-3">
+                      Melissopalynology
+                    </div>
+                    <div className="space-y-3.5 text-xs">
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Primary Nectar Source
+                        </div>
+                        <div className="text-[#1F140A] font-medium text-sm mt-0.5">{currentBatch.pollenDominance}</div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold">
+                          Floral Dominance Ratio
+                        </div>
+                        <div className="w-full bg-hive-panel h-2 mt-2 border border-[#2A1B0A]/15">
+                          <div
+                            className="bg-honey h-full"
+                            style={{ width: `${currentBatch.pollenRatioPercent}%` }}
+                          />
+                        </div>
+                        <div className="text-right text-[10px] text-[#9E6000] mt-1 font-semibold">
+                          {currentBatch.pollenRatioPercent}% Dominant Pollen
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[#7D623C] uppercase tracking-wider text-[9px] font-semibold mb-1.5">
+                          Secondary Native Flora
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {currentBatch.secondaryFlora.map((fl, i) => (
+                            <span
+                              key={i}
+                              className="px-2 py-0.5 bg-hive-bg border border-[#2A1B0A]/15 text-[#3A291C] text-[10px]"
+                            >
+                              {fl}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Signed Beekeeper Seal */}
+                <div className="bg-[#140E08] text-[#FAF7F0] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div className="space-y-1.5 max-w-xl">
+                    <div className="text-[9px] uppercase tracking-[0.28em] text-honey font-semibold">
+                      Laconian Nomadic Tradition
+                    </div>
+                    <h3 className="font-display text-2xl text-white">Petros Oikonomakos Apiaries Quality Seal</h3>
+                    <p className="text-white/65 text-xs leading-relaxed font-light">
+                      Our colonies travel across mountain ridges following wild seasonal blooms. We never feed sugar syrup during harvest flow, never heat-treat, and pack directly at our registered Laconia facility.
+                    </p>
+                  </div>
+                  <div className="md:border-l md:border-honey/25 md:pl-8 shrink-0">
+                    <div className="font-display italic text-2xl text-honey">Petros Oikonomakos</div>
+                    <div className="text-[9px] uppercase tracking-[0.2em] text-white/45 mt-1">
+                      Master Apiarist · Lagia, Mani
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => downloadSampleCOAPdf(currentBatch)}
-                  className="px-4 py-2.5 bg-white/5 hover:bg-honey hover:text-[#0C0804] text-honey text-xs uppercase tracking-widest font-bold border border-honey/40 rounded-[2px] flex items-center justify-center gap-2 transition-all"
-                >
-                  <Download size={13} /> Download COA (PDF)
-                </button>
-                <button
-                  onClick={handleShare}
-                  className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white text-xs uppercase tracking-widest font-bold border border-white/20 rounded-[2px] flex items-center justify-center gap-2 transition-all"
-                >
-                  <Share2 size={13} /> {copiedLink ? 'Link Copied!' : 'Share Certificate'}
-                </button>
-                <Link
-                  to="/buy-honey"
-                  className="px-5 py-2.5 bg-honey text-[#0C0804] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[2px] flex items-center justify-center gap-2 shadow-md transition-all"
-                >
-                  Order This Reserve <ArrowRight size={13} />
-                </Link>
-              </div>
-            </div>
-
-            {/* Sensory Tasting Profile */}
-            <div className="pt-6">
-              <div className="text-[10px] uppercase tracking-[0.25em] text-honey font-bold mb-1">Sommelier Tasting Note</div>
-              <p className="text-white/80 font-serif italic text-lg leading-relaxed">
-                "{currentBatch.sensoryNotes}"
-              </p>
             </div>
           </div>
-
-          {/* 3-Column Specifications Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Box 1: Geographic Origin */}
-            <div className="bg-[#120D08] border border-honey/20 p-6 rounded-[2px] space-y-4">
-              <div className="flex items-center gap-2 text-honey text-xs uppercase tracking-widest font-bold border-b border-honey/15 pb-3">
-                <MapPin size={15} /> Geographic Provenance
-              </div>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Apiary Location</div>
-                  <div className="text-white font-medium text-sm mt-0.5">{currentBatch.apiaryLocation}</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Elevation</div>
-                  <div className="text-honey font-medium text-sm mt-0.5">{currentBatch.altitudeMeters} Meters a.s.l.</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">GPS Coordinates</div>
-                  <div className="text-white/80 font-mono text-xs mt-0.5">{currentBatch.coordinates}</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Master Beekeeper</div>
-                  <div className="text-white font-medium mt-0.5">{currentBatch.beekeeper}</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Box 2: Laboratory Analysis */}
-            <div className="bg-[#120D08] border border-honey/20 p-6 rounded-[2px] space-y-4">
-              <div className="flex items-center gap-2 text-honey text-xs uppercase tracking-widest font-bold border-b border-honey/15 pb-3">
-                <Droplets size={15} /> Laboratory Analysis
-              </div>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Moisture Content</div>
-                  <div className="text-honey font-serif text-base mt-0.5 font-bold">
-                    {currentBatch.moisturePercent}% <span className="text-[10px] text-white/50 font-normal font-sans">(Raw grade &lt;18%)</span>
-                  </div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Diastase Activity (Enzymes)</div>
-                  <div className="text-white font-mono text-xs mt-0.5">{currentBatch.diastaseActivity}</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">HMF Level (Freshness)</div>
-                  <div className="text-white font-mono text-xs mt-0.5">{currentBatch.hmfLevel}</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Processing State</div>
-                  <div className="text-honey font-medium mt-0.5">Cold-Extracted & 100% Unpasteurized</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Box 3: Melissopalynological (Pollen) Profile */}
-            <div className="bg-[#120D08] border border-honey/20 p-6 rounded-[2px] space-y-4">
-              <div className="flex items-center gap-2 text-honey text-xs uppercase tracking-widest font-bold border-b border-honey/15 pb-3">
-                <Sparkles size={15} /> Botanical Dominance
-              </div>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Primary Nectar Source</div>
-                  <div className="text-white font-medium text-sm mt-0.5">{currentBatch.pollenDominance}</div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Dominance Ratio</div>
-                  <div className="w-full bg-black/60 rounded-full h-2 mt-1.5 overflow-hidden border border-white/10">
-                    <div className="bg-honey h-full rounded-full" style={{ width: `${currentBatch.pollenRatioPercent}%` }} />
-                  </div>
-                  <div className="text-right text-[10px] font-mono text-honey mt-1 font-bold">
-                    {currentBatch.pollenRatioPercent}% Floral Dominance
-                  </div>
-                </div>
-                <div>
-                  <div className="text-white/40 uppercase tracking-wider text-[10px]">Secondary Native Flora</div>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
-                    {currentBatch.secondaryFlora.map((fl, i) => (
-                      <span key={i} className="px-2 py-0.5 bg-white/5 border border-white/10 text-white/80 rounded-sm text-[10px]">
-                        {fl}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Master Beekeeper's Guarantee */}
-          <div className="bg-gradient-to-r from-[#181109] to-[#120D08] border border-honey/30 p-8 rounded-[2px] flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-honey font-bold">Laconian Nomadic Tradition</div>
-              <h3 className="font-display text-2xl text-white">Petros Oikonomakos Apiaries Quality Seal</h3>
-              <p className="text-white/60 text-xs max-w-xl leading-relaxed">
-                "Our hives are transported across mountain ridges following wild seasonal blooms. We never feed our bees sugar syrup for harvest honey, never heat-treat, and package every jar directly at our Sparta facility."
-              </p>
-            </div>
-            <div className="text-center shrink-0 border-t md:border-t-0 md:border-l border-honey/20 pt-4 md:pt-0 md:pl-8">
-              <div className="font-display italic text-2xl text-honey">Petros Oikonomakos</div>
-              <div className="text-[9px] uppercase tracking-widest text-white/40 font-mono mt-1">Master Apiarist · Lagia, Mani</div>
-            </div>
-          </div>
-        </div>
+        </main>
       )}
 
       <Footer />

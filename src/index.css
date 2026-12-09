@@ -3,15 +3,15 @@
 
 @theme {
   --color-honey: #C8860A;
-  --color-hive-bg: #FFFDF5; /* Warm, light beige background */
-  --color-hive-panel: #FEF7E6; /* Slightly deeper honey-tinted panel */
-  --color-hive-dark: #1A1208; /* Deep Mahogany for dark contrast sections */
+  --color-hive-bg: #FAF7F0; /* Mediterranean limestone & warm ivory */
+  --color-hive-panel: #F2ECE0; /* Subtle sun-bleached parchment */
+  --color-hive-dark: #140E08; /* Deep carob espresso */
   --color-cream: #FFFDF9;
-  --color-pale-honey: #FFD700; /* Rebranded to a vibrant gold for dark backgrounds only */
-  --color-text-dark: #2A1B0A; /* Deep mahogany brown for high contrast */
-  --color-text-body: #3D2B1F; /* Slightly softer mahogany for body text */
-  --color-text-muted: #8B6B3F;
-  --color-border-amber: rgba(200, 134, 10, 0.25);
+  --color-pale-honey: #E5B95C; /* Muted antique gold for dark surfaces */
+  --color-text-dark: #1F140A; /* Deep mahogany ink */
+  --color-text-body: #3A291C; /* Warm editorial body ink */
+  --color-text-muted: #7D623C;
+  --color-border-amber: rgba(42, 27, 10, 0.14);
 
   --font-display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;

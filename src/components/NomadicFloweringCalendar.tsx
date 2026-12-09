@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Compass,
-  Calendar,
-  MapPin,
-  Thermometer,
-  Sparkles,
-  ArrowRight,
-  Droplets,
-  Layers,
-  ChevronRight,
-  Activity
-} from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { useLanguage } from '../lib/useLanguage';
 
 interface MigrationStation {
@@ -36,15 +25,15 @@ const STATIONS: MigrationStation[] = [
     region: { en: 'Eurotas Valley, Laconia', el: 'Κοιλάδα Ευρώτα, Λακωνία' },
     elevationMeters: 140,
     nectarFlora: { en: 'Orange Blossom, Lemon Verbena & Wild Lavender', el: 'Ανθός Πορτοκαλιάς, Λουίζα & Άγρια Λεβάντα' },
-    status: { en: 'Harvest Completed (Bottled)', el: 'Ολοκληρώθηκε (Εμφιαλωμένο)' },
+    status: { en: 'Harvest Completed', el: 'Ολοκληρώθηκε (Εμφιαλωμένο)' },
     statusType: 'completed',
     fieldNote: {
-      en: 'The Eurotas river valley fills with intense citrus perfume. Petros places hives amidst organic groves to kickstart colony brood vitality after winter.',
-      el: 'Η κοιλάδα του Ευρώτα μοσχοβολά ανθούς εσπεριδοειδών. Ο Πέτρος τοποθετεί τις κυψέλες σε βιολογικούς πορτοκαλεώνες για ενδυνάμωση των σμηνών μετά τον χειμώνα.'
+      en: 'The Eurotas river valley fills with intense citrus perfume. Petros places hives amidst organic groves to strengthen colony brood vitality after winter.',
+      el: 'Η κοιλάδα του Ευρώτα μοσχοβολά ανθούς εσπεριδοειδών. Ο Πέτρος τοποθετεί τις κυψέλες σε βιολογικούς πορτοκαλεώνες για ενδυνάμωση των σμηνών μετά τον χειμώνα.',
     },
     flavorProfile: { en: 'Bright floral bouquet with delicate candied citrus peel notes', el: 'Φωτεινό ανθικό μπουκέτο με απαλές νότες εσπεριδοειδών' },
     moistureExpected: '16.0% – 16.4%',
-    image: '/mani_landscape.png'
+    image: '/mani_landscape.png',
   },
   {
     id: 'sage',
@@ -56,12 +45,12 @@ const STATIONS: MigrationStation[] = [
     status: { en: 'Seasonal Extraction', el: 'Εποχιακή Εξαγωγή' },
     statusType: 'completed',
     fieldNote: {
-      en: 'Hives are transported by truck up the mountain slopes as valley heat rises. High enzyme and antioxidant accumulation begins.',
-      el: 'Οι κυψέλες μεταφέρονται με φορτηγό στις πλαγιές καθώς ανεβαίνει η θερμοκρασία στον κάμπο. Έναρξη υψηλής συσσώρευσης ενζύμων και αντιοξειδωτικών.'
+      en: 'Hives move up the limestone slopes as valley heat rises. High natural enzyme and antioxidant accumulation begins.',
+      el: 'Οι κυψέλες μεταφέρονται στις πλαγιές καθώς ανεβαίνει η θερμοκρασία στον κάμπο. Έναρξη υψηλής συσσώρευσης ενζύμων και αντιοξειδωτικών.',
     },
-    flavorProfile: { en: 'Herbal, aromatic, light golden color with mild herbal bite', el: 'Βοτανικό, αρωματικό, ανοιχτόχρωμο με ήπιο βοτανικό τελείωμα' },
+    flavorProfile: { en: 'Herbal, aromatic, light golden color with mild herbal finish', el: 'Βοτανικό, αρωματικό, ανοιχτόχρωμο με ήπιο βοτανικό τελείωμα' },
     moistureExpected: '15.6% – 15.9%',
-    image: '/mani_landscape.png'
+    image: '/mani_landscape.png',
   },
   {
     id: 'thyme',
@@ -73,12 +62,12 @@ const STATIONS: MigrationStation[] = [
     status: { en: 'Peak Summer Harvest', el: 'Κύρια Θερινή Σοδειά' },
     statusType: 'active',
     fieldNote: {
-      en: 'The crown jewel of Greek honey. The relentless sun and dry Aegean winds stress the coastal thyme shrubs, producing the most concentrated, dense nectar in the Mediterranean.',
-      el: 'Το στέμμα του ελληνικού μελιού. Ο ήλιος και οι άνεμοι του Αιγαίου συμπυκνώνουν το νέκταρ του θυμαριού στα βράχια της Μάνης, δημιουργώντας απαράμιλλη πυκνότητα.'
+      en: 'The crown jewel of Greek honey. Relentless Aegean sun and coastal winds concentrate the thyme nectar, producing dense aromatic complexity.',
+      el: 'Το στέμμα του ελληνικού μελιού. Ο ήλιος και οι άνεμοι του Αιγαίου συμπυκνώνουν το νέκταρ του θυμαριού στα βράχια της Μάνης, δημιουργώντας απαράμιλλη πυκνότητα.',
     },
-    flavorProfile: { en: 'Intensely pungent, amber resinous body with lingering thyme finish', el: 'Έντονο κεχριμπαρένιο σώμα, ρητινώδη αρώματα και διαρκής επίγευση' },
-    moistureExpected: '14.8% – 15.4% (Dense raw grade)',
-    image: '/mani_landscape.png'
+    flavorProfile: { en: 'Intensely herbal, amber resinous body with lingering thyme finish', el: 'Έντονο κεχριμπαρένιο σώμα, ρητινώδη αρώματα και διαρκής επίγευση' },
+    moistureExpected: '14.8% – 15.4%',
+    image: '/mani_landscape.png',
   },
   {
     id: 'fir',
@@ -90,12 +79,12 @@ const STATIONS: MigrationStation[] = [
     status: { en: 'Limited Mountain Vintage', el: 'Περιορισμένη Ορεινή Εσοδεία' },
     statusType: 'active',
     fieldNote: {
-      en: 'Petros moves the colonies deep into protected fir reserves above 1,100 meters. Cool alpine nights and zero pesticide exposure preserve ultra-rare honeydew.',
-      el: 'Ο Πέτρος ανεβάζει τα μελίσσια στα προστατευόμενα ελατοδάση πάνω από τα 1.100 μέτρα. Δροσερές ορεινές νύχτες και μηδενικά φυτοφάρμακα.'
+      en: 'Petros moves the colonies deep into protected fir reserves above 1,100 meters. Cool alpine nights preserve ultra-rare honeydew.',
+      el: 'Ο Πέτρος ανεβάζει τα μελίσσια στα προστατευόμενα ελατοδάση πάνω από τα 1.100 μέτρα. Δροσερές ορεινές νύχτες και μηδενικά φυτοφάρμακα.',
     },
     flavorProfile: { en: 'Toasted caramel, butterscotch, low natural sweetness, never crystallizes', el: 'Καραμέλα, ψητό πεύκο, χαμηλή γλυκύτητα, δεν κρυσταλλώνει ποτέ' },
-    moistureExpected: '14.2% – 14.8% (Rare thick body)',
-    image: '/mani_landscape.png'
+    moistureExpected: '14.2% – 14.8%',
+    image: '/mani_landscape.png',
   },
   {
     id: 'heather',
@@ -103,17 +92,17 @@ const STATIONS: MigrationStation[] = [
     months: { en: 'September – October', el: 'Σεπτέμβριος – Οκτώβριος' },
     region: { en: 'Parnonas Slopes & Evia Conifers', el: 'Πλαγιές Πάρνωνα & Πευκοδάση' },
     elevationMeters: 680,
-    nectarFlora: { en: 'Autumn Heather (Erica manipuliflora / Reiki) & Pine', el: 'Φθινοπωρινό Ρείκι (Erica) & Πευκόμελο' },
+    nectarFlora: { en: 'Autumn Heather (Erica manipuliflora) & Pine', el: 'Φθινοπωρινό Ρείκι (Erica) & Πευκόμελο' },
     status: { en: 'Upcoming Autumn Station', el: 'Επερχόμενη Φθινοπωρινή Μεταφορά' },
     statusType: 'upcoming',
     fieldNote: {
-      en: 'The rich dark autumn extraction that fortifies the bees with bio-flavonoids before wintering. Petros leaves generous honey frames for the bees to feed on through the cold months.',
-      el: 'Η σκούρα φθινοπωρινή σοδειά που θωρακίζει τις μέλισσες με βιοφλαβονοειδή. Ο Πέτρος αφήνει άφθονο μέλι στις κυψέλες για την άνετη διαχείμασή τους.'
+      en: 'Dark autumn extraction that fortifies the bees with natural bio-flavonoids before winter. Generous frames always remain for the colony.',
+      el: 'Η σκούρα φθινοπωρινή σοδειά που θωρακίζει τις μέλισσες με βιοφλαβονοειδή. Ο Πέτρος αφήνει άφθονο μέλι στις κυψέλες για τη διαχείμασή τους.',
     },
-    flavorProfile: { en: 'Deep mineral warmth, malty, herbal caramel with earthy undertones', el: 'Βαθιά μεταλλική γεύση, βύνη, καραμέλα και γήινα αρώματα' },
+    flavorProfile: { en: 'Deep mineral warmth, malty caramel with earthy forest notes', el: 'Βαθιά μεταλλική γεύση, βύνη, καραμέλα και γήινα αρώματα' },
     moistureExpected: '15.5% – 16.2%',
-    image: '/mani_landscape.png'
-  }
+    image: '/mani_landscape.png',
+  },
 ];
 
 export default function NomadicFloweringCalendar() {
@@ -121,138 +110,165 @@ export default function NomadicFloweringCalendar() {
   const isEl = language === 'el';
   const [selectedStationId, setSelectedStationId] = useState<string>('thyme');
 
-  const currentStation = STATIONS.find(s => s.id === selectedStationId) || STATIONS[2];
+  const currentStation = STATIONS.find((s) => s.id === selectedStationId) || STATIONS[2];
+  const altitudePercent = Math.min(100, Math.round((currentStation.elevationMeters / 1200) * 100));
 
   return (
-    <section id="nomadic-calendar" className="py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-[#0E0905] border-t border-honey/15 text-[#E5DCD0]">
-      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-honey/10 border border-honey/30 rounded-full text-honey text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-bold">
-            <Compass size={12} /> {isEl ? 'Ο Νομαδικός Κύκλος των Μελισσιών' : 'The Nomadic Apiary Route'}
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
-            {isEl ? 'Ακολουθώντας τις Ανθοφορίες της Πελοποννήσου' : 'Chasing the Peloponnese Blooms'}
-          </h2>
-          <p className="text-white/60 text-xs sm:text-sm md:text-base leading-relaxed font-light">
+    <section
+      id="nomadic-calendar"
+      className="py-20 sm:py-28 bg-[#140E08] border-y border-honey/25 text-[#FAF7F0]"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        {/* Editorial Header */}
+        <div className="max-w-3xl">
+          <div className="w-10 h-[1px] bg-honey mb-5" />
+          <div className="text-[10px] uppercase tracking-[0.28em] text-honey font-semibold mb-3">
             {isEl
-              ? 'Οι μέλισσές μας δεν μένουν ποτέ στάσιμες. Ο Πέτρος Οικονομάκος μετακινεί τις κυψέλες ακολουθώντας τον αρχαίο κύκλο της ελληνικής φύσης: από τους παραθαλάσσιους πορτοκαλεώνες στις βραχονησίδες της Μάνης και τα αλπικά δάση ελάτης στα 1.200 μέτρα.'
-              : 'Our colonies never remain stationary. Petros moves the hives following the ancient Greek rhythm: from sea-level citrus valleys to wind-swept limestone cliffs and 1,200m alpine fir canopies.'}
+              ? 'Ο Νομαδικός Άτλας Ανθοφορίας · 140m – 1.180m'
+              : 'The Nomadic Apiary Atlas · 140m to 1,180m'}
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-light text-white leading-[1.08]">
+            {isEl
+              ? 'Ακολουθώντας τις Ανθοφορίες της Πελοποννήσου'
+              : 'Following the Wild Blooms of the Peloponnese'}
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-white/65 leading-relaxed font-light max-w-2xl">
+            {isEl
+              ? 'Οι κυψέλες μας δεν μένουν ποτέ στάσιμες. Ο Πέτρος Οικονομάκος μετακινεί τα μελίσσια από τους πορτοκαλεώνες του Ευρώτα στα θυμάρια της Μάνης και τα έλατα του Μαινάλου στα 1.180 μέτρα.'
+              : 'Our colonies never remain stationary. Petros Oikonomakos moves the hives across five microclimates—from coastal citrus valleys to wind-swept Mani thyme and 1,180m alpine fir canopies.'}
           </p>
         </div>
 
-        {/* 5-Step Timeline Tabs (Swipeable on mobile, grid on desktop) */}
-        <div className="flex overflow-x-auto no-scrollbar gap-2.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 lg:grid-cols-5 border-b border-honey/15 sm:pb-6">
-          {STATIONS.map((station, index) => {
-            const isSelected = station.id === selectedStationId;
-            return (
-              <button
-                key={station.id}
-                onClick={() => setSelectedStationId(station.id)}
-                className={`text-left p-3.5 sm:p-4 rounded-[2px] border transition-all relative overflow-hidden min-w-[190px] shrink-0 sm:min-w-0 ${
-                  isSelected
-                    ? 'bg-[#1C140C] border-honey text-white shadow-xl ring-1 ring-honey/40'
-                    : 'bg-black/40 border-honey/15 text-white/60 hover:border-honey/40 hover:text-white'
-                }`}
-              >
-                {/* Active Indicator Top Line */}
-                {isSelected && (
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-honey" />
-                )}
-
-                <div className="flex items-center justify-between text-[9px] uppercase tracking-widest text-honey mb-1 font-semibold">
-                  <span>0{index + 1} · {station.months[language]}</span>
-                  {station.statusType === 'active' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-honey" />
+        {/* Architectural Selector + Split Dossier */}
+        <div>
+          {/* 5-Station Selector Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-5 border border-honey/25 divide-y sm:divide-y-0 sm:divide-x divide-honey/20 bg-[#18110A]">
+            {STATIONS.map((station, index) => {
+              const isSelected = station.id === selectedStationId;
+              return (
+                <button
+                  key={station.id}
+                  type="button"
+                  onClick={() => setSelectedStationId(station.id)}
+                  className={`relative text-left p-4 sm:p-5 transition-colors ${
+                    isSelected
+                      ? 'bg-[#1E150C] text-white'
+                      : 'text-white/60 hover:bg-[#1A120A] hover:text-white'
+                  }`}
+                >
+                  {isSelected && (
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-honey" />
                   )}
-                </div>
 
-                <div className="font-bold text-xs sm:text-sm text-white line-clamp-1 mb-1 font-serif">
-                  {station.seasonName[language]}
-                </div>
+                  <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.2em] text-honey font-semibold mb-1.5">
+                    <span>
+                      0{index + 1} · {station.months[language]}
+                    </span>
+                  </div>
 
-                <div className="text-[10px] text-white/50 flex items-center gap-1 font-mono">
-                  <MapPin size={10} className="text-honey/60 shrink-0" />
-                  <span className="truncate">{station.elevationMeters}m a.s.l.</span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                  <div className="font-display text-lg sm:text-xl text-white leading-snug line-clamp-2 mb-2">
+                    {station.seasonName[language]}
+                  </div>
 
-        {/* ── SELECTED STATION DETAIL CARD ── */}
-        <div className="bg-[#140E08] border border-honey/25 p-5 sm:p-8 md:p-12 rounded-[2px] shadow-2xl space-y-6 sm:space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 border-b border-honey/15 pb-5 sm:pb-8">
-            <div>
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-honey text-[10px] sm:text-xs uppercase tracking-widest font-mono mb-2">
-                <Calendar size={12} className="shrink-0" />
-                <span>{currentStation.months[language]}</span>
-                <span>·</span>
-                <MapPin size={12} className="shrink-0" />
-                <span>{currentStation.region[language]} ({currentStation.elevationMeters}m)</span>
-              </div>
-              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl text-white leading-tight">
-                {currentStation.seasonName[language]}
-              </h3>
-            </div>
-
-            {/* Station Status Badge */}
-            <div className="flex items-center gap-3">
-              <div className={`px-3.5 py-1.5 border rounded-[2px] text-xs uppercase tracking-wider font-medium flex items-center gap-2 ${
-                currentStation.statusType === 'active'
-                  ? 'bg-honey/15 border-honey/40 text-honey'
-                  : currentStation.statusType === 'completed'
-                  ? 'bg-white/5 border-white/20 text-white/70'
-                  : 'bg-white/5 border-white/10 text-white/50'
-              }`}>
-                {currentStation.statusType === 'active' && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-honey" />
-                )}
-                <span>{currentStation.status[language]}</span>
-              </div>
-            </div>
+                  <div className="text-[10px] uppercase tracking-[0.16em] text-white/45 flex items-center gap-1">
+                    <MapPin size={10} className="text-honey/70 shrink-0" />
+                    <span>{station.elevationMeters}m a.s.l.</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* 3-Column Specifications */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 text-xs leading-relaxed">
-            {/* Box 1: Botanical Source */}
-            <div className="p-4 sm:p-6 bg-black/50 border border-honey/15 rounded-[2px] space-y-2.5">
-              <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-honey font-bold flex items-center gap-1.5">
-                <Sparkles size={12} /> {isEl ? 'Χλωρίδα & Νέκταρ' : 'Botanical Bloom'}
+          {/* Selected Station Split Dossier */}
+          <div className="border border-t-0 border-honey/25 bg-[#120C07] grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Photo & Elevation Meter */}
+            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] border-b lg:border-b-0 lg:border-r border-honey/20 overflow-hidden flex flex-col justify-between p-6 sm:p-8">
+              <img
+                src={currentStation.image}
+                alt={currentStation.region[language]}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#120C07] via-[#120C07]/45 to-[#120C07]/75" />
+
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="px-3 py-1 border border-honey/45 bg-[#120C07]/85 text-[9px] uppercase tracking-[0.22em] text-honey font-semibold">
+                  {currentStation.status[language]}
+                </span>
               </div>
-              <div className="text-white font-semibold text-xs sm:text-sm font-serif">
-                {currentStation.nectarFlora[language]}
+
+              <div className="relative z-10 space-y-4">
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.22em] text-honey font-semibold">
+                    {currentStation.months[language]}
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl text-white mt-1 leading-tight">
+                    {currentStation.region[language]}
+                  </h3>
+                </div>
+
+                {/* Altitude Bar */}
+                <div className="space-y-1.5 pt-2 border-t border-honey/20">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white/65">
+                    <span>{isEl ? 'Υψόμετρο Σταθμού' : 'Station Elevation'}</span>
+                    <span className="text-honey font-semibold">
+                      {currentStation.elevationMeters}m / 1,200m
+                    </span>
+                  </div>
+                  <div className="w-full h-1 bg-white/10">
+                    <div
+                      className="h-full bg-honey transition-all duration-500"
+                      style={{ width: `${altitudePercent}%` }}
+                    />
+                  </div>
+                </div>
               </div>
-              <p className="text-white/60 text-[11px] sm:text-xs font-light">
-                {currentStation.flavorProfile[language]}
-              </p>
             </div>
 
-            {/* Box 2: Laboratory Expectation */}
-            <div className="p-4 sm:p-6 bg-black/50 border border-honey/15 rounded-[2px] space-y-2.5">
-              <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-honey font-bold flex items-center gap-1.5">
-                <Droplets size={12} /> {isEl ? 'Ποιοτικά Χαρακτηριστικά' : 'Raw Quality Specs'}
+            {/* Right 3 Horizontal Dossier Rows */}
+            <div className="lg:col-span-7 divide-y divide-honey/15 flex flex-col justify-between">
+              <div className="p-6 sm:p-8 space-y-2">
+                <div className="text-[9px] uppercase tracking-[0.24em] text-honey font-semibold">
+                  {isEl ? '01 · Βοτανική Προέλευση & Γεύση' : '01 · Botanical Source & Palate'}
+                </div>
+                <div className="font-display text-xl sm:text-2xl text-white">
+                  {currentStation.nectarFlora[language]}
+                </div>
+                <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed">
+                  {currentStation.flavorProfile[language]}
+                </p>
               </div>
-              <div>
-                <div className="text-white/40 uppercase tracking-wider text-[8px] sm:text-[9px]">{isEl ? 'Υγρασία Εξαγωγής' : 'Expected Moisture'}</div>
-                <div className="text-honey font-serif font-bold text-sm sm:text-base mt-0.5">{currentStation.moistureExpected}</div>
-              </div>
-              <div>
-                <div className="text-white/40 uppercase tracking-wider text-[8px] sm:text-[9px]">{isEl ? 'Επεξεργασία' : 'Extraction Method'}</div>
-                <div className="text-white font-medium text-[11px] sm:text-xs mt-0.5">{isEl ? 'Εν ψυχρώ · Αφιλτράριστο' : 'Cold-Spun · Unheated'}</div>
-              </div>
-            </div>
 
-            {/* Box 3: Beekeeper Field Note */}
-            <div className="p-4 sm:p-6 bg-[#1A1208] border border-honey/30 rounded-[2px] space-y-2.5">
-              <div className="text-[9px] sm:text-[10px] uppercase tracking-widest text-honey font-bold flex items-center gap-1.5">
-                <Activity size={12} /> {isEl ? 'Σημείωμα Μελισσοκόμου' : 'Petros’ Field Dispatch'}
+              <div className="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-1">
+                  <div className="text-[9px] uppercase tracking-[0.24em] text-honey font-semibold">
+                    {isEl ? '02 · Αναμενόμενη Υγρασία' : '02 · Expected Moisture'}
+                  </div>
+                  <div className="font-display text-2xl text-white">
+                    {currentStation.moistureExpected}
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[9px] uppercase tracking-[0.24em] text-honey font-semibold">
+                    {isEl ? 'Μέθοδος Εξαγωγής' : 'Extraction Protocol'}
+                  </div>
+                  <div className="text-sm text-white/85 pt-1">
+                    {isEl ? 'Εν ψυχρώ (< 30°C) · Αφιλτράριστο' : 'Cold-Spun (< 30°C) · Unheated'}
+                  </div>
+                </div>
               </div>
-              <p className="font-serif italic text-white/90 text-xs sm:text-sm leading-relaxed">
-                "{currentStation.fieldNote[language]}"
-              </p>
-              <div className="text-[8px] sm:text-[9px] uppercase tracking-widest text-white/40 font-mono pt-1">
-                Petros Oikonomakos · Laconia Station
+
+              <div className="p-6 sm:p-8 bg-[#18110A] space-y-2">
+                <div className="text-[9px] uppercase tracking-[0.24em] text-honey font-semibold">
+                  {isEl ? '03 · Σημείωμα Μελισσοκόμου' : '03 · Master Beekeeper’s Field Dispatch'}
+                </div>
+                <p className="font-display italic text-lg sm:text-xl text-white/90 leading-relaxed">
+                  “{currentStation.fieldNote[language]}”
+                </p>
+                <div className="text-[10px] uppercase tracking-[0.2em] text-white/45 pt-1">
+                  Petros Oikonomakos · Laconia Station
+                </div>
               </div>
             </div>
           </div>

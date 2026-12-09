@@ -305,30 +305,30 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-hive-bg text-[#2A1B0A]/80 font-body selection:bg-honey selection:text-[#2A1B0A] flex flex-col relative overflow-hidden">
-      <header className="border-b border-honey/10 bg-hive-bg/90 backdrop-blur-md sticky top-0 z-50">
+    <div className="min-h-screen bg-hive-bg text-[#3A291C] font-body selection:bg-honey selection:text-[#140E08] flex flex-col relative overflow-hidden">
+      <header className="border-b border-[#2A1B0A]/12 bg-hive-bg/95 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-          <Link to="/" className="font-display text-2xl tracking-wide text-[#2A1B0A]">
-            Hive<span className="text-honey">Share</span>
+          <Link to="/" className="font-display text-xl sm:text-2xl tracking-wide text-[#1F140A]">
+            Oikonomakos <span className="text-[#8C5E14] font-body text-xs sm:text-sm uppercase tracking-[0.2em] ml-1">· Apiary Journal</span>
           </Link>
-          <div className="flex items-center gap-2.5 sm:gap-6">
-            <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 bg-honey/10 border border-honey/20 rounded-full">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-              <span className="text-[8px] uppercase tracking-widest font-mono font-bold text-honey">
-                <span className="hidden sm:inline">APIARY_TELEMETRY: </span>ACTIVE
+          <div className="flex items-center gap-2.5 sm:gap-5">
+            <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-white border border-[#2A1B0A]/15">
+              <div className="w-1.5 h-1.5 bg-honey"></div>
+              <span className="text-[9px] uppercase tracking-[0.2em] font-semibold text-[#1F140A]">
+                Live Station
               </span>
             </div>
             {profile?.role === 'admin' && (
               <Link
                 to="/admin"
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 min-h-[36px] bg-[#C8860A]/10 border border-[#C8860A]/30 rounded-full text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-[#C8860A] font-black hover:bg-[#C8860A] hover:text-[#2A1B0A] transition-all whitespace-nowrap"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-honey/10 border border-[#8C5E14]/35 text-[9px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold hover:bg-[#140E08] hover:text-[#FAF7F0] hover:border-[#140E08] transition-colors whitespace-nowrap"
               >
-                <Lock className="w-3 h-3" /> <span className="hidden sm:inline">Central Station</span> (Admin)
+                <Lock className="w-3 h-3" /> Apiary Console
               </Link>
             )}
             <div className="flex flex-col items-end">
-              <span className="text-[8px] sm:text-[9px] uppercase tracking-widest text-[#2A1B0A]/40 font-mono font-bold">Colony ID</span>
-              <span className="text-xs text-honey font-mono font-bold">{profile?.subscribedHives?.[0] || 'ASSIGNING...'}</span>
+              <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-[#7D623C] font-semibold">Colony ID</span>
+              <span className="text-xs text-[#1F140A] tracking-wider font-semibold">{profile?.subscribedHives?.[0] || 'ASSIGNING...'}</span>
             </div>
             <button 
               onClick={logout} 
@@ -374,15 +374,15 @@ export default function Dashboard() {
         {/* Multi-Hive Mobile Swipeable Strip */}
         {hives.length > 1 && (
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
-            <span className="text-[9px] uppercase tracking-widest font-mono text-[#2A1B0A]/50 shrink-0 font-bold">APIARIES:</span>
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D623C] shrink-0 font-semibold">Apiaries:</span>
             {hives.map(hive => (
               <button
                 key={hive.id}
                 onClick={() => setSelectedHiveId(hive.id)}
-                className={`px-3.5 py-1.5 min-h-[36px] rounded-full border text-xs font-mono shrink-0 transition-all ${
+                className={`px-3.5 py-1.5 min-h-[36px] border text-xs tracking-wider shrink-0 transition-colors ${
                   selectedHiveId === hive.id
-                    ? 'bg-honey text-[#0C0804] border-honey shadow-xs font-bold'
-                    : 'bg-white/70 text-[#2A1B0A]/70 border-honey/20 hover:border-honey/40'
+                    ? 'bg-[#140E08] text-[#FAF7F0] border-[#140E08] font-medium'
+                    : 'bg-white text-[#3A291C] border-[#2A1B0A]/15 hover:border-honey'
                 }`}
               >
                 #{hive.id} · {hive.location.split(',')[0]}
@@ -392,19 +392,19 @@ export default function Dashboard() {
         )}
 
         {/* ── LUXURY GUARDIAN WELCOME & QUICK ACTIONS BAR ── */}
-        <section className="mb-6 sm:mb-8 bg-hive-panel/75 border border-honey/20 p-5 sm:p-7 rounded-[2px] backdrop-blur-md relative overflow-hidden shadow-xs">
+        <section className="mb-6 sm:mb-8 bg-white border border-[#2A1B0A]/12 p-5 sm:p-8 relative overflow-hidden">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-honey/15 border border-honey/30 text-honey text-[9px] uppercase tracking-wider font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-honey"></span>
+                <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-honey/10 border border-[#8C5E14]/30 text-[#8C5E14] text-[9px] uppercase tracking-[0.2em] font-semibold">
+                  <span className="w-1.5 h-1.5 bg-honey"></span>
                   Live Telemetry
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[#2A1B0A]/60 font-medium">
                   {activeHive.location || 'Laconia, Peloponnese'}
                 </span>
-                <span className="hidden sm:inline text-honey/40">·</span>
-                <span className="inline-block text-[10px] uppercase tracking-widest font-mono text-honey font-bold">
+                <span className="hidden sm:inline text-honey/50">·</span>
+                <span className="inline-block text-[10px] uppercase tracking-[0.22em] text-[#8C5E14] font-semibold">
                   {profile?.tier === 'premium' ? 'Premium Patron' : profile?.tier === 'starter' ? 'Starter Guardian' : 'Apiary Observer'}
                 </span>
               </div>
@@ -461,35 +461,32 @@ export default function Dashboard() {
           {/* Main Telemetry Content (FIRST on mobile order-1, SECOND on desktop lg:order-2) */}
           <div className="order-1 lg:order-2 flex-1 space-y-6 sm:space-y-8 min-w-0">
             {/* Primary Hive Weight & Vitality HUD Card */}
-            <section className="relative p-6 sm:p-10 md:p-12 border border-honey/20 rounded-[2px] bg-hive-panel/75 overflow-hidden text-center backdrop-blur-xl shadow-xs">
-              {/* Subtle luxury radial glow */}
-              <div className="absolute inset-0 pointer-events-none opacity-25" style={{ backgroundImage: 'radial-gradient(#C8860A 0.75px, transparent 0.75px)', backgroundSize: '24px 24px' }}></div>
-
+            <section className="relative p-6 sm:p-10 md:p-12 border border-[#2A1B0A]/15 bg-white overflow-hidden text-center">
               <div className="relative z-10">
                 {/* HUD Top Bar */}
-                <div className="flex items-center justify-between pb-4 sm:pb-5 mb-4 sm:mb-6 border-b border-honey/15 flex-wrap gap-2 text-left">
+                <div className="flex items-center justify-between pb-4 sm:pb-5 mb-4 sm:mb-6 border-b border-[#2A1B0A]/12 flex-wrap gap-2 text-left">
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-bold text-honey">
+                    <span className="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#8C5E14]">
                       Colony Station #{activeHive.id}
                     </span>
-                    <span className="text-[8px] uppercase tracking-wider text-[#2A1B0A]/40 font-medium hidden sm:inline">
+                    <span className="text-[9px] uppercase tracking-[0.18em] text-[#7D623C] font-medium hidden sm:inline">
                       · 37.07° N, 22.43° E
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     {activeHive.iotActive ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-honey/15 border border-honey/30 text-honey text-[8px] sm:text-[9px] uppercase tracking-wider font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-honey"></span>
+                      <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-honey/10 border border-[#8C5E14]/30 text-[#8C5E14] text-[9px] uppercase tracking-[0.2em] font-semibold">
+                        <span className="w-1.5 h-1.5 bg-honey"></span>
                         Live Telemetry
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 border border-honey/15 text-[#2A1B0A]/60 text-[8px] sm:text-[9px] uppercase tracking-wider font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-hive-bg border border-[#2A1B0A]/15 text-[#7D623C] text-[9px] uppercase tracking-[0.2em] font-medium">
                         Cached Telemetry
                       </span>
                     )}
                     {activeHive.lastSyncTimestamp && (
-                      <span className="text-[8px] uppercase tracking-widest font-mono text-[#2A1B0A]/40 hidden md:inline">
+                      <span className="text-[9px] uppercase tracking-[0.2em] text-[#7D623C] hidden md:inline">
                         {new Date(activeHive.lastSyncTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     )}
@@ -511,29 +508,29 @@ export default function Dashboard() {
                 </div>
 
                 {/* 4 Sensor Dials - High Contrast Luxury Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-honey/15">
-                  <div className="p-3 sm:p-4 bg-white/70 border border-honey/15 rounded-[2px] text-center space-y-1 hover:bg-white transition-all shadow-2xs">
-                    <div className="text-[8px] sm:text-[9px] uppercase tracking-widest text-[#8C5E14] font-mono font-bold">Brood Temp</div>
-                    <div className="text-base sm:text-lg font-mono font-bold text-[#2A1B0A]">{activeHive.temp}°C</div>
-                    <div className="text-[9px] text-[#2A1B0A]/50 font-body">Optimal 34-36°C</div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-[#2A1B0A]/12">
+                  <div className="p-4 sm:p-5 bg-hive-bg border border-[#2A1B0A]/12 text-center space-y-1.5">
+                    <div className="text-[9px] uppercase tracking-[0.2em] text-[#7D623C] font-semibold">Brood Temp</div>
+                    <div className="font-display text-2xl sm:text-3xl text-[#1F140A]">{activeHive.temp}°C</div>
+                    <div className="text-[10px] text-[#7D623C] font-body">Optimal 34-36°C</div>
                   </div>
 
-                  <div className="p-3 sm:p-4 bg-white/70 border border-honey/15 rounded-[2px] text-center space-y-1 hover:bg-white transition-all shadow-2xs">
-                    <div className="text-[8px] sm:text-[9px] uppercase tracking-widest text-[#8C5E14] font-mono font-bold">Humidity</div>
-                    <div className="text-base sm:text-lg font-mono font-bold text-[#2A1B0A]">{activeHive.humidity}%</div>
-                    <div className="text-[9px] text-[#2A1B0A]/50 font-body">Internal Ambient</div>
+                  <div className="p-4 sm:p-5 bg-hive-bg border border-[#2A1B0A]/12 text-center space-y-1.5">
+                    <div className="text-[9px] uppercase tracking-[0.2em] text-[#7D623C] font-semibold">Humidity</div>
+                    <div className="font-display text-2xl sm:text-3xl text-[#1F140A]">{activeHive.humidity}%</div>
+                    <div className="text-[10px] text-[#7D623C] font-body">Internal Ambient</div>
                   </div>
 
-                  <div className="p-3 sm:p-4 bg-white/70 border border-honey/15 rounded-[2px] text-center space-y-1 hover:bg-white transition-all shadow-2xs">
-                    <div className="text-[8px] sm:text-[9px] uppercase tracking-widest text-[#8C5E14] font-mono font-bold">Activity</div>
-                    <div className="text-base sm:text-lg font-mono font-bold text-[#2A1B0A]">{activeHive.activity}</div>
-                    <div className="text-[9px] text-[#2A1B0A]/50 font-body">Acoustic Cadence</div>
+                  <div className="p-4 sm:p-5 bg-hive-bg border border-[#2A1B0A]/12 text-center space-y-1.5">
+                    <div className="text-[9px] uppercase tracking-[0.2em] text-[#7D623C] font-semibold">Activity</div>
+                    <div className="font-display text-2xl sm:text-3xl text-[#1F140A]">{activeHive.activity}</div>
+                    <div className="text-[10px] text-[#7D623C] font-body">Foraging Tempo</div>
                   </div>
 
-                  <div className="p-3 sm:p-4 bg-white/70 border border-honey/15 rounded-[2px] text-center space-y-1 hover:bg-white transition-all shadow-2xs">
-                    <div className="text-[8px] sm:text-[9px] uppercase tracking-widest text-emerald-800 font-mono font-bold">Colony Health</div>
-                    <div className="text-base sm:text-lg font-mono font-bold text-emerald-700 uppercase tracking-wider">Optimal</div>
-                    <div className="text-[9px] text-emerald-700/70 font-body">Queen Vigorous</div>
+                  <div className="p-4 sm:p-5 bg-hive-bg border border-[#2A1B0A]/12 text-center space-y-1.5">
+                    <div className="text-[9px] uppercase tracking-[0.2em] text-[#7D623C] font-semibold">Colony Health</div>
+                    <div className="font-display text-2xl sm:text-3xl text-[#1F140A]">Optimal</div>
+                    <div className="text-[10px] text-[#8C5E14] font-body">Queen Vigorous</div>
                   </div>
                 </div>
               </div>
@@ -541,17 +538,17 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {/* Growth Analysis */}
-              <div className="p-5 sm:p-7 border border-honey/10 bg-hive-panel/40 rounded-[2px]">
-                <div className="text-[10px] uppercase tracking-[0.2em] text-honey font-bold mb-4 sm:mb-6 flex items-center justify-between flex-wrap gap-2">
+              <div className="p-5 sm:p-7 border border-[#2A1B0A]/12 bg-white">
+                <div className="text-[10px] uppercase tracking-[0.22em] text-[#8C5E14] font-semibold mb-4 sm:mb-6 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <span>Growth Analysis</span>
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+                    <div className="w-1.5 h-1.5 bg-honey"></div>
                   </div>
                   <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
                     {activeHive.history && activeHive.history.length > 1 && (
                       <div className="flex flex-col items-end">
-                        <span className="text-[8px] text-emerald-700 font-black tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full mb-0.5">
-                          +{(activeHive.history[activeHive.history.length-1].weight - activeHive.history[0].weight).toFixed(1)}kg TREND
+                        <span className="text-[9px] text-[#8C5E14] font-semibold uppercase tracking-[0.2em] bg-honey/10 border border-honey/35 px-2.5 py-1 mb-0.5">
+                          +{(activeHive.history[activeHive.history.length-1].weight - activeHive.history[0].weight).toFixed(1)}kg Trend
                         </span>
                         <span className="text-[7px] text-[#2A1B0A]/40 uppercase tracking-tighter">
                           Proj. Yield: ~{(activeHive.weight * 0.45).toFixed(1)}kg
