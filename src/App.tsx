@@ -15,6 +15,7 @@ const Cancel = lazy(() => import('./pages/Cancel'));
 const Harvest = lazy(() => import('./pages/Harvest'));
 const BuyHoney = lazy(() => import('./pages/BuyHoney'));
 const VerifyBatch = lazy(() => import('./pages/VerifyBatch'));
+const Wholesale = lazy(() => import('./pages/Wholesale'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 import { AuthProvider, useAuth } from './lib/useAuth';
@@ -53,7 +54,9 @@ function ProtectedRoute({ children, requireAdmin = false }: { children: React.Re
 }
 
 export default function App() {
-  const isDashboardSubdomain = window.location.hostname.startsWith('dashboard.');
+  const hostname = window.location.hostname;
+  const isDashboardSubdomain = hostname.startsWith('dashboard.');
+  const isWholesaleSubdomain = hostname.startsWith('wholesale.');
 
   return (
     <ErrorBoundary>
@@ -65,12 +68,17 @@ export default function App() {
                 {/* Dashboard Subdomain Routes */}
                 {isDashboardSubdomain && <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />}
                 {isDashboardSubdomain && <Route path="/dashboard" element={<Navigate to="/" replace />} />}
+
+                {/* Wholesale B2B Subdomain Routes (wholesale.oikonomakos.gr) */}
+                {isWholesaleSubdomain && <Route path="/" element={<Wholesale />} />}
+                {isWholesaleSubdomain && <Route path="/wholesale" element={<Navigate to="/" replace />} />}
                 
                 {/* Standard Domain Routes */}
-                {!isDashboardSubdomain && <Route path="/" element={<Landing />} />}
+                {!isDashboardSubdomain && !isWholesaleSubdomain && <Route path="/" element={<Landing />} />}
                 {!isDashboardSubdomain && <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />}
 
                 {/* Shared Routes */}
+                <Route path="/wholesale" element={<Wholesale />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/membership" element={
                   <ProtectedRoute>

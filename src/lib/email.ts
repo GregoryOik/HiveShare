@@ -277,4 +277,82 @@ export const emailTemplates = {
       </div>
     `,
   }),
+
+  // 7. B2B Wholesale Inquiry / Sample Kit Alert to Admin
+  wholesaleInquiryAlert: (payload: {
+    inquiryType: 'quote' | 'sample';
+    companyName: string;
+    country: string;
+    contactName: string;
+    email: string;
+    phone?: string;
+    vatNumber?: string;
+    businessType: string;
+    estimatedVolume: string;
+    incoterms: string;
+    varietals: string[];
+    formats: string[];
+    notes?: string;
+  }) => ({
+    to: ADMIN_EMAIL,
+    subject: `📦 B2B ${payload.inquiryType === 'sample' ? 'SAMPLE KIT (€39)' : 'WHOLESALE QUOTE'}: ${payload.companyName} (${payload.country})`,
+    type: 'order_alert' as const,
+    html: `
+      <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 30px 20px; max-width: 640px; margin: 0 auto; border: 1px solid #C8860A30;">
+        <div style="background: #140E08; color: #FFFDF5; padding: 20px 25px; border-bottom: 2px solid #C8860A;">
+          <p style="margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: 0.25em; color: #C8860A; font-weight: bold;">wholesale.oikonomakos.gr · B2B Trade Desk</p>
+          <h2 style="font-family: Georgia, serif; margin: 6px 0 0 0; font-size: 22px;">
+            ${payload.inquiryType === 'sample' ? 'New B2B Sample Box Request (€39)' : 'New Wholesale Trade Inquiry'}
+          </h2>
+        </div>
+        <div style="background: #ffffff; padding: 25px; border: 1px solid #C8860A15;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.7;">
+            <tr><td style="padding: 6px 0; color: #8B6B3F; width: 160px;"><strong>Company:</strong></td><td>${payload.companyName} (${payload.country})</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Contact:</strong></td><td>${payload.contactName} · ${payload.email}${payload.phone ? ` · ${payload.phone}` : ''}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>EU VAT / VIES:</strong></td><td>${payload.vatNumber || 'Not provided at inquiry stage'}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Business Type:</strong></td><td>${payload.businessType}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Est. Volume:</strong></td><td>${payload.estimatedVolume}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Incoterms:</strong></td><td>${payload.incoterms}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Varietals:</strong></td><td>${payload.varietals.join(', ') || 'Not specified'}</td></tr>
+            <tr><td style="padding: 6px 0; color: #8B6B3F;"><strong>Formats:</strong></td><td>${payload.formats.join(', ') || 'Not specified'}</td></tr>
+          </table>
+          ${payload.notes ? `<div style="margin-top: 16px; padding: 14px; background: #FFFDF5; border-left: 3px solid #C8860A; font-size: 13px;"><strong>Notes:</strong><br/>${payload.notes}</div>` : ''}
+        </div>
+      </div>
+    `,
+  }),
+
+  // 8. B2B Wholesale Inquiry Confirmation to Buyer
+  wholesaleInquiryConfirmation: (email: string, contactName: string, companyName: string, inquiryType: 'quote' | 'sample') => ({
+    to: email,
+    subject: inquiryType === 'sample'
+      ? `Oikonomakos B2B · Your Sample Kit Request (${companyName})`
+      : `Oikonomakos B2B · Wholesale Price List & Quote Request Received (${companyName})`,
+    type: 'order_confirmation' as const,
+    html: `
+      <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 36px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h1 style="font-family: Georgia, serif; font-size: 30px; color: #1A1208; margin: 0;">Oikonomakos <span style="color: #C8860A;">Wholesale</span></h1>
+          <p style="text-transform: uppercase; letter-spacing: 0.3em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Single-Origin Greek Honey · Laconia, Greece</p>
+        </div>
+        <div style="background: #ffffff; padding: 30px; border: 1px solid #C8860A15;">
+          <h2 style="font-family: Georgia, serif; font-size: 22px; margin-top: 0;">Dear ${contactName},</h2>
+          <p style="font-size: 14px; line-height: 1.7; color: #2A1B0A;">
+            Thank you for contacting our trade desk on behalf of <strong>${companyName}</strong>.
+            ${inquiryType === 'sample'
+              ? 'We have received your B2B Sample Kit request (€39 via DHL/UPS Express, 100% credited back on your first wholesale order). Our export team will email your payment link and dispatch schedule within 1 business day.'
+              : 'Our export & trade desk is reviewing your volume and format requirements and will send our current seasonal price list, MOQs, and available batch COAs within 1 business day.'}
+          </p>
+          <div style="margin: 20px 0; padding: 16px; background: #FFFDF5; border-left: 3px solid #C8860A; font-size: 12px; color: #2A1B0A;">
+            <strong>Direct Export Desk:</strong> info@oikonomakos.gr<br/>
+            <strong>Intra-Community VAT:</strong> EU VIES & myDATA 0% reverse-charge invoicing supported<br/>
+            <strong>Transit Greece → Netherlands:</strong> 5–7 business days via LTL Euro-pallet
+          </div>
+          <p style="font-size: 12px; color: #8B6B3F; margin-bottom: 0;">
+            Petros & Gregory Oikonomakos · Sparta, Laconia, Greece
+          </p>
+        </div>
+      </div>
+    `,
+  }),
 };

@@ -18,6 +18,10 @@ const Footer = () => {
             {isEl ? 'Συλλογή Μελιών' : 'Artisanal Jars'}
           </Link>
           <span className="text-honey/20">·</span>
+          <Link to="/wholesale" className="hover:text-honey transition-colors">
+            {isEl ? 'Χονδρική B2B' : 'Wholesale / B2B'}
+          </Link>
+          <span className="text-honey/20">·</span>
           <Link to="/verify" className="hover:text-honey transition-colors">
             {isEl ? 'Έλεγχος Παρτίδας' : 'Verify Batch'}
           </Link>
