@@ -5,16 +5,13 @@ import {
   Search,
   CheckCircle2,
   MapPin,
-  Calendar,
-  Thermometer,
   Droplets,
-  Award,
   Sparkles,
   ArrowRight,
-  ExternalLink,
-  QrCode,
+  Download,
   Share2
 } from 'lucide-react';
+import { downloadSampleCOAPdf } from '../lib/generateSampleCOA';
 import Footer from '../components/Footer';
 
 interface BatchInfo {
@@ -99,6 +96,26 @@ const KNOWN_BATCHES: Record<string, BatchInfo> = {
     rawUnfiltered: true,
     tamperSealVerified: true,
   },
+  'LOT-GR-2026-THY-04': {
+    code: 'LOT-GR-2026-THY-04',
+    variety: 'Raw Greek Wild Thyme Honey (Single-Origin Export Lot)',
+    harvestDate: 'July 2026',
+    bottlingDate: 'August 2026',
+    apiaryLocation: 'Sparta & Mani Highlands, Laconia',
+    altitudeMeters: 620,
+    coordinates: '36.5000° N, 22.4800° E',
+    moisturePercent: 16.8,
+    diastaseActivity: '22.4 Schade (Phadebas IHC)',
+    hmfLevel: '4.2 mg/kg (Unheated Raw)',
+    pollenDominance: 'Thymus capitatus (Dominant Wild Thyme)',
+    pollenRatioPercent: 84,
+    secondaryFlora: ['Mountain Sage', 'Wild Oregano', 'Rock Rose'],
+    beekeeper: 'Petros Oikonomakos',
+    lotSizeJars: 1200,
+    sensoryNotes: 'Intense herbal warmth, resinous Mediterranean thyme blossom, bright amber hue, and a long floral finish.',
+    rawUnfiltered: true,
+    tamperSealVerified: true,
+  },
 };
 
 export default function VerifyBatch() {
@@ -171,6 +188,12 @@ export default function VerifyBatch() {
           </Link>
           <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
             <Link
+              to="/wholesale"
+              className="hidden sm:inline-block text-[10px] sm:text-xs uppercase tracking-widest text-white/65 hover:text-honey font-bold transition-colors"
+            >
+              Wholesale B2B
+            </Link>
+            <Link
               to="/buy-honey"
               className="text-[10px] sm:text-xs uppercase tracking-widest text-white/70 hover:text-honey font-bold transition-colors"
             >
@@ -189,7 +212,7 @@ export default function VerifyBatch() {
       {/* ── HERO & SEARCH ── */}
       <div className="relative border-b border-honey/15 bg-gradient-to-b from-[#140E08] via-[#0C0804] to-[#0C0804] py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-honey/10 border border-honey/30 rounded-full text-honey text-[9px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.3em] font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-honey/10 border border-honey/30 rounded-[2px] text-honey text-[9px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.3em] font-bold">
             <ShieldCheck size={14} /> Official Batch Verification & Lab Certificate
           </div>
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight">
@@ -247,7 +270,7 @@ export default function VerifyBatch() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-honey/15 pb-8">
               <div>
                 <div className="flex items-center gap-2 text-honey text-xs font-mono uppercase tracking-widest mb-1">
-                  <CheckCircle2 size={16} className="text-green-400" />
+                  <CheckCircle2 size={16} className="text-honey" />
                   <span>Verified Authentic Batch: <strong className="text-white font-bold">{currentBatch.code}</strong></span>
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl text-white">{currentBatch.variety}</h2>
@@ -261,6 +284,13 @@ export default function VerifyBatch() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => downloadSampleCOAPdf(currentBatch)}
+                  className="px-4 py-2.5 bg-white/5 hover:bg-honey hover:text-[#0C0804] text-honey text-xs uppercase tracking-widest font-bold border border-honey/40 rounded-[2px] flex items-center justify-center gap-2 transition-all"
+                >
+                  <Download size={13} /> Download COA (PDF)
+                </button>
                 <button
                   onClick={handleShare}
                   className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white text-xs uppercase tracking-widest font-bold border border-white/20 rounded-[2px] flex items-center justify-center gap-2 transition-all"

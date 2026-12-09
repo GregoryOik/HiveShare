@@ -37,7 +37,8 @@ import {
   KeyRound,
   Printer,
   MessageSquare,
-  Radio
+  Radio,
+  Building2
 } from 'lucide-react';
 import { useAuth } from '../lib/useAuth';
 import { useHiveData, useSiteConfig } from '../lib/useHiveData';
@@ -50,6 +51,7 @@ import Footer from '../components/Footer';
 import { AdminHiveGrid } from '../components/admin/AdminHiveGrid';
 import { AdminHiveDetails } from '../components/admin/AdminHiveDetails';
 import { AdminFinance } from '../components/admin/AdminFinance';
+import { AdminWholesale } from '../components/admin/AdminWholesale';
 
 export default function Admin() {
   const { user: authUser, profile, logout } = useAuth();
@@ -59,6 +61,7 @@ export default function Admin() {
   const {
     users,
     jarOrders,
+    wholesaleInquiries,
     loading: usersLoading,
     updateUser,
     assignHiveToUser,
@@ -68,11 +71,13 @@ export default function Admin() {
     createUser,
     updateJarOrder,
     deleteJarOrder,
-    createJarOrder
+    createJarOrder,
+    updateWholesaleInquiry,
+    deleteWholesaleInquiry
   } = useAdminUsers();
 
   // Navigation & Tabs
-  const [activeTab, setActiveTab] = useState<'crm' | 'orders' | 'hives' | 'finance'>('crm');
+  const [activeTab, setActiveTab] = useState<'crm' | 'orders' | 'wholesale' | 'hives' | 'finance'>('crm');
   const [searchTerm, setSearchTerm] = useState('');
   const [crmFilter, setCrmFilter] = useState<'all' | 'needs_shipment' | 'premium' | 'starter' | 'missing_address'>('all');
   const [orderFilter, setOrderFilter] = useState<'all' | 'pending' | 'packed' | 'shipped'>('all');
@@ -462,6 +467,7 @@ export default function Admin() {
             {[
               { id: 'crm', icon: Users, label: 'Clients & CRM', badge: users.length },
               { id: 'orders', icon: ShoppingBag, label: 'Jar Orders', badge: jarOrders.length },
+              { id: 'wholesale', icon: Building2, label: 'Wholesale B2B', badge: wholesaleInquiries.length },
               { id: 'hives', icon: Layers, label: 'Fleet', badge: hives.length },
               { id: 'finance', icon: DollarSign, label: 'Finance' },
             ].map(tab => (
@@ -1038,6 +1044,31 @@ export default function Admin() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* ═══════════════════════════════════════════════════════════════════ */}
+        {/* TAB 2.5: WHOLESALE B2B TRADE PIPELINE                               */}
+        {/* ═══════════════════════════════════════════════════════════════════ */}
+        {activeTab === 'wholesale' && (
+          <AdminWholesale
+            inquiries={wholesaleInquiries}
+            onUpdate={updateWholesaleInquiry}
+            onDelete={deleteWholesaleInquiry}
+            onShowToast={showToast}
+            onWhatsApp={openWhatsAppOutreach}
+            onComposeEmail={(inq) =>
+              setEmailModalData({
+                to: inq.email,
+                name: inq.contactName,
+                subject:
+                  inq.inquiryType === 'sample'
+                    ? `Oikonomakos B2B Sample Kit (${inq.refCode})`
+                    : `Oikonomakos Wholesale Price List & Quote (${inq.refCode})`,
+                message: `Dear ${inq.contactName},\n\nThank you for contacting our Laconia export desk on behalf of ${inq.companyName}.\n\nPlease find our response regarding ${inq.estimatedVolume} (${inq.incoterms}) below.\n\nWarm regards,\nGregory & Petros Oikonomakos\nOikonomakos Apiaries · Sparta, Greece`,
+                preset: 'custom',
+              })
+            }
+          />
         )}
 
         {/* ═══════════════════════════════════════════════════════════════════ */}

@@ -59,6 +59,27 @@ export interface JarOrder {
   createdAt: string;
 }
 
+export interface WholesaleInquiry {
+  id: string;
+  refCode: string;
+  inquiryType: 'quote' | 'sample';
+  companyName: string;
+  country: string;
+  contactName: string;
+  email: string;
+  phone?: string;
+  vatNumber?: string;
+  businessType: string;
+  estimatedVolume: string;
+  incoterms: string;
+  varietals: string[];
+  formats: string[];
+  notes?: string;
+  status: 'new' | 'sample_sent' | 'quoted' | 'partner' | 'archived';
+  adminNotes?: string;
+  createdAt: string;
+}
+
 // Initial demonstration clients to make sure Gregory can instantly explore all CRM tools
 const INITIAL_DEMO_CLIENTS: UserProfile[] = [
   {
@@ -176,15 +197,77 @@ const INITIAL_DEMO_ORDERS: JarOrder[] = [
   },
 ];
 
+const INITIAL_DEMO_WHOLESALE: WholesaleInquiry[] = [
+  {
+    id: 'demo-ws-1',
+    refCode: 'B2B-904112',
+    inquiryType: 'sample',
+    companyName: 'Van der Berg Delicatessen B.V.',
+    country: 'Netherlands',
+    contactName: 'Pieter van der Berg',
+    email: 'inkoop@vanderbergdeli.nl',
+    phone: '+31 20 794 0182',
+    vatNumber: 'NL812345678B01',
+    businessType: 'Retail / Delicatessen',
+    estimatedVolume: 'Trial Pallet / 100–300 kg',
+    incoterms: 'DAP — Delivered to Warehouse',
+    varietals: ['Wild Thyme', 'Wildflower / Blossom'],
+    formats: ['Retail Jars'],
+    notes: 'Haarlemmerstraat 84, 1013 EV Amsterdam — Please include 250g & 450g EAN-13 pricing.',
+    status: 'new',
+    createdAt: '2026-12-08T10:15:00.000Z',
+  },
+  {
+    id: 'demo-ws-2',
+    refCode: 'B2B-892450',
+    inquiryType: 'quote',
+    companyName: 'Nordic & Aegean Fine Foods B.V.',
+    country: 'Netherlands',
+    contactName: 'Sanne de Vries',
+    email: 'procurement@aegeanfinefoods.nl',
+    phone: '+31 10 412 8890',
+    vatNumber: 'NL854920114B01',
+    businessType: 'Distributor / Importer',
+    estimatedVolume: '300 kg – 1 Ton',
+    incoterms: 'DAP — Delivered to Warehouse',
+    varietals: ['Wild Thyme', 'Pine / Oak Honeydew'],
+    formats: ['Retail Jars', 'Bulk Drums'],
+    notes: 'Interested in Q1 2027 LTL Euro-pallet delivery to Rotterdam warehouse.',
+    status: 'quoted',
+    createdAt: '2026-12-05T14:40:00.000Z',
+  },
+  {
+    id: 'demo-ws-3',
+    refCode: 'B2B-871004',
+    inquiryType: 'quote',
+    companyName: 'Athenian Riviera Boutique Hotels',
+    country: 'Greece',
+    contactName: 'Nikos Papadakis',
+    email: 'fnb@rivierahotels.gr',
+    phone: '+30 210 894 2210',
+    vatNumber: 'EL094123456',
+    businessType: 'HoReCa',
+    estimatedVolume: '300 kg – 1 Ton',
+    incoterms: 'EXW — Ex Works Greece',
+    varietals: ['Wild Thyme', 'Wildflower / Blossom'],
+    formats: ['HoReCa Buckets', 'Private Label'],
+    notes: '5kg breakfast buffet pails + 250g custom room amenity jars.',
+    status: 'partner',
+    createdAt: '2026-11-29T09:05:00.000Z',
+  },
+];
+
 export function useAdminUsers() {
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [jarOrders, setJarOrders] = useState<JarOrder[]>([]);
+  const [wholesaleInquiries, setWholesaleInquiries] = useState<WholesaleInquiry[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!db) {
       setUsers(INITIAL_DEMO_CLIENTS);
       setJarOrders(INITIAL_DEMO_ORDERS);
+      setWholesaleInquiries(INITIAL_DEMO_WHOLESALE);
       setLoading(false);
       return;
     }
@@ -225,9 +308,29 @@ export function useAdminUsers() {
       setJarOrders(INITIAL_DEMO_ORDERS);
     });
 
+    // Listen to wholesale_inquiries collection
+    const unsubWholesale = onSnapshot(collection(db, 'wholesale_inquiries'), (snapshot) => {
+      const data = snapshot.docs
+        .map(docSnap => ({
+          id: docSnap.id,
+          ...docSnap.data()
+        } as WholesaleInquiry))
+        .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+      if (data.length > 0) {
+        setWholesaleInquiries(data);
+      } else {
+        setWholesaleInquiries(INITIAL_DEMO_WHOLESALE);
+      }
+    }, (error) => {
+      console.warn("Could not fetch wholesale inquiries directly, using baseline B2B pipeline:", error);
+      setWholesaleInquiries(INITIAL_DEMO_WHOLESALE);
+    });
+
     return () => {
       unsubUsers();
       unsubOrders();
+      unsubWholesale();
     };
   }, []);
 
@@ -372,9 +475,34 @@ export function useAdminUsers() {
     }
   };
 
+  const updateWholesaleInquiry = async (inquiryId: string, data: Partial<WholesaleInquiry>) => {
+    try {
+      setWholesaleInquiries(prev => prev.map(item => (item.id === inquiryId ? { ...item, ...data } : item)));
+      if (db && !inquiryId.startsWith('demo-')) {
+        await updateDoc(doc(db, 'wholesale_inquiries', inquiryId), data);
+      }
+    } catch (error: any) {
+      console.error("[useAdminUsers] Error updating wholesale inquiry:", error);
+      throw error;
+    }
+  };
+
+  const deleteWholesaleInquiry = async (inquiryId: string) => {
+    try {
+      setWholesaleInquiries(prev => prev.filter(item => item.id !== inquiryId));
+      if (db && !inquiryId.startsWith('demo-')) {
+        await deleteDoc(doc(db, 'wholesale_inquiries', inquiryId));
+      }
+    } catch (error: any) {
+      console.error("[useAdminUsers] Error deleting wholesale inquiry:", error);
+      throw error;
+    }
+  };
+
   return {
     users,
     jarOrders,
+    wholesaleInquiries,
     loading,
     assignHiveToUser,
     removeHiveFromUser,
@@ -385,5 +513,7 @@ export function useAdminUsers() {
     updateJarOrder,
     deleteJarOrder,
     createJarOrder,
+    updateWholesaleInquiry,
+    deleteWholesaleInquiry,
   };
 }

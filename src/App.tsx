@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
@@ -22,6 +22,51 @@ import { AuthProvider, useAuth } from './lib/useAuth';
 import { LanguageProvider } from './lib/useLanguage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import CookieConsent from './components/CookieConsent';
+
+function RouteScrollAndTitle() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const isWholesaleHost = window.location.hostname.startsWith('wholesale.');
+    if (isWholesaleHost || pathname.startsWith('/wholesale')) {
+      document.title = 'Oikonomakos Wholesale — Single-Origin Greek Honey B2B & Export';
+    } else if (pathname.startsWith('/buy-honey')) {
+      document.title = 'Single-Batch Raw Greek Honey Jars — Oikonomakos Apiaries';
+    } else if (pathname.startsWith('/verify')) {
+      document.title = 'Batch Provenance & Lab COA Registry — Oikonomakos Apiaries';
+    } else if (pathname.startsWith('/dashboard') || window.location.hostname.startsWith('dashboard.')) {
+      document.title = 'Apiary Journal — HiveShare';
+    } else if (pathname.startsWith('/admin')) {
+      document.title = 'Apiary Console — HiveShare CRM & Fleet';
+    } else if (pathname.startsWith('/membership')) {
+      document.title = 'Claim Your Colony — HiveShare Guardianship';
+    } else {
+      document.title = 'HiveShare — Own a Share of Real Beehives in Laconia, Greece';
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+      if (!scrollToTarget()) {
+        const timer = setTimeout(scrollToTarget, 80);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
 
 function LoadingScreen() {
   return (
@@ -63,6 +108,7 @@ export default function App() {
       <AuthProvider>
         <LanguageProvider>
           <Router>
+            <RouteScrollAndTitle />
             <Suspense fallback={<LoadingScreen />}>
               <Routes>
                 {/* Dashboard Subdomain Routes */}

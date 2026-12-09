@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Menu, X, Scale, Camera, Thermometer, Package, FlaskConical, MapPin, ShoppingCart, Trash2, Star, ArrowRight, Bug, Milk, Leaf, Hexagon, Compass, Sparkles, Globe } from 'lucide-react';
+import { Plus, Menu, X, Scale, Camera, Thermometer, Package, FlaskConical, MapPin, ShoppingCart, Trash2, Star, ArrowRight, Compass, Sparkles, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 import { useLanguage } from '../lib/useLanguage';
 import NomadicFloweringCalendar from '../components/NomadicFloweringCalendar';
 import HoneyConciergeModal from '../components/HoneyConciergeModal';
-import CookieConsent from '../components/CookieConsent';
 
 const Navbar = ({ cartItemsCount, setIsCartOpen, onOpenConcierge }: any) => {
   const [scrolled, setScrolled] = useState(false);
@@ -83,6 +82,12 @@ const Navbar = ({ cartItemsCount, setIsCartOpen, onOpenConcierge }: any) => {
               className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#2A1B0A]/80 hover:text-honey transition-colors duration-200"
             >
               {isEl ? 'Αγορά Μελιού' : 'Buy Honey'}
+            </Link>
+            <Link 
+              to="/wholesale"
+              className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#2A1B0A]/65 hover:text-honey transition-colors duration-200"
+            >
+              {isEl ? 'Χονδρική' : 'Wholesale'}
             </Link>
             <a 
               href="#pricing"
@@ -186,6 +191,13 @@ const Navbar = ({ cartItemsCount, setIsCartOpen, onOpenConcierge }: any) => {
               className="block font-display text-2xl text-honey hover:text-[#2A1B0A] transition-colors py-1"
             >
               {isEl ? '05 · Συλλογή Βάζων' : '05 · Single Batch Jars'}
+            </Link>
+            <Link 
+              to="/wholesale" 
+              onClick={() => setMobileMenuOpen(false)} 
+              className="block font-display text-2xl text-[#2A1B0A] hover:text-honey transition-colors py-1"
+            >
+              {isEl ? '06 · Χονδρική & Εξαγωγές' : '06 · Wholesale & Export'}
             </Link>
 
             <button
@@ -595,7 +607,7 @@ const DashboardPreview = () => {
               {isEl ? 'Κυψέλη #247 — Λάγια, Μάνη' : 'Hive #247 — Lagia, Mani'}
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-blink shadow-[0_0_8px_#22c55e]"></div>
+              <div className="w-2 h-2 rounded-full bg-honey"></div>
               <div className="text-[9px] uppercase tracking-widest text-[#2A1B0A]/60 font-bold">
                 {isEl ? 'Ζωντανά' : 'Live'}
               </div>
@@ -620,7 +632,7 @@ const DashboardPreview = () => {
               <div className="text-[8px] sm:text-[10px] uppercase tracking-widest text-[#2A1B0A]/50 mb-1 font-bold">
                 {isEl ? 'Αποικία' : 'Activity'}
               </div>
-              <div className="font-display text-xl sm:text-2xl text-green-700 font-semibold">
+              <div className="font-display text-xl sm:text-2xl text-[#2A1B0A] font-semibold">
                 {isEl ? 'Υψηλή' : 'High'}
               </div>
             </div>
@@ -628,7 +640,7 @@ const DashboardPreview = () => {
           
           {/* Chart Placeholder */}
           <div className="h-32 sm:h-40 border-b border-l border-honey/15 flex items-end gap-1.5 sm:gap-2 px-2 pb-0 pt-4 mb-6 relative bg-white/30 rounded-xs">
-            <div className="absolute top-1.5 left-2 text-[8px] sm:text-[9px] uppercase tracking-widest text-[#2A1B0A]/40 font-mono">
+            <div className="absolute top-1.5 left-2 text-[8px] sm:text-[9px] uppercase tracking-widest text-[#2A1B0A]/45 font-sans font-semibold">
               {isEl ? 'Βάρος (7 ημέρες)' : 'Weight (7 days)'}
             </div>
             {[40, 55, 45, 60, 75, 85, 100].map((h, i) => (
@@ -642,7 +654,7 @@ const DashboardPreview = () => {
               {isEl ? 'Εκτιμώμενος τρύγος: 14 Ιουλίου 2026' : 'Next harvest est. 14 Jul 2026'}
             </div>
             
-            <div className="text-[9px] uppercase tracking-widest text-green-800 font-bold border border-green-600/30 px-2.5 py-1 bg-green-500/10 rounded-[2px]">
+            <div className="text-[9px] uppercase tracking-widest text-[#9E6000] font-bold border border-honey/35 px-2.5 py-1 bg-honey/10 rounded-[2px]">
               {isEl ? 'Άνθιση θυμαριού ενεργή' : 'Thyme flow active'}
             </div>
           </div>
@@ -654,39 +666,39 @@ const DashboardPreview = () => {
 
 const harvests = [
   { 
-    color: '#CAA362', 
+    num: '01',
+    color: '#D9A438', 
     name: 'Wildflower & Vanilla', 
     season: 'Feb–Mar', 
     location: 'Sparta / Kato Asteri, Laconia', 
-    character: 'Vanilla & Wildflower honey',
-    icon: 'Bug',
+    botanical: 'Spring Flora',
     yield: '800g'
   },
   { 
-    color: '#CAA362', 
+    num: '02',
+    color: '#C8860A', 
     name: 'Thyme & Sage', 
     season: 'Jun–Jul', 
     location: 'Lagia, Mani', 
-    character: 'Thyme & Sage honey',
-    icon: 'Milk',
+    botanical: 'Wild Thyme',
     yield: '800g'
   },
   { 
-    color: '#CAA362', 
+    num: '03',
+    color: '#7A4B1E', 
     name: 'Fir honey', 
     season: 'Jul–Aug', 
     location: 'Karyes, Arcadia', 
-    character: 'Fir honey',
-    icon: 'Leaf',
+    botanical: 'Abies Fir',
     yield: '1.2kg'
   },
   { 
-    color: '#CAA362', 
+    num: '04',
+    color: '#5B3614', 
     name: 'Pine honey', 
     season: 'Aug–Oct', 
     location: 'Evia island', 
-    character: 'Pine honey',
-    icon: 'Hexagon',
+    botanical: 'Pine Forest',
     yield: '1.2kg'
   }
 ];
@@ -697,39 +709,39 @@ const Origins = () => {
 
   const localizedHarvests = isEl ? [
     { 
-      color: '#CAA362', 
+      num: '01',
+      color: '#D9A438', 
       name: 'Αγριολούλουδα & Βανίλια', 
       season: 'Φεβ–Μάρ', 
       location: 'Σπάρτη / Κάτω Αστέρι, Λακωνία', 
-      character: 'Μέλι Αγριολούλουδων & Βανίλιας',
-      icon: 'Bug',
+      botanical: 'Ανοιξιάτικη Χλωρίδα',
       yield: '800g'
     },
     { 
-      color: '#CAA362', 
+      num: '02',
+      color: '#C8860A', 
       name: 'Θυμάρι & Φασκόμηλο', 
       season: 'Ιούν–Ιούλ', 
       location: 'Λάγια, Μάνη', 
-      character: 'Μέλι Θυμαρίσιο & Φασκόμηλο',
-      icon: 'Milk',
+      botanical: 'Άγριο Θυμάρι',
       yield: '800g'
     },
     { 
-      color: '#CAA362', 
+      num: '03',
+      color: '#7A4B1E', 
       name: 'Ελατόμελο (Μαίναλο)', 
       season: 'Ιούλ–Αύγ', 
       location: 'Καρυές, Αρκαδία', 
-      character: 'Αγνό Ελατόμελο',
-      icon: 'Leaf',
+      botanical: 'Ελατοδάσος',
       yield: '1.2kg'
     },
     { 
-      color: '#CAA362', 
+      num: '04',
+      color: '#5B3614', 
       name: 'Πευκόμελο', 
       season: 'Αύγ–Οκτ', 
       location: 'Εύβοια', 
-      character: 'Πευκόμελο',
-      icon: 'Hexagon',
+      botanical: 'Πευκοδάσος',
       yield: '1.2kg'
     }
   ] : harvests;
@@ -756,61 +768,55 @@ const Origins = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-          {localizedHarvests.map((h, idx) => {
-            const Icon = h.icon === 'Bug' ? Bug : h.icon === 'Milk' ? Milk : h.icon === 'Leaf' ? Leaf : Hexagon;
-            return (
-              <div 
-                key={idx}
-                className="group relative bg-hive-panel/50 border border-honey/15 p-6 sm:p-8 rounded-[2px] backdrop-blur-sm hover:border-honey/40 transition-all duration-500 overflow-hidden"
-              >
-                {/* Decorative Jar Background Offset */}
-                <div className="absolute -top-10 -right-10 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-500 group-hover:rotate-12 transform pointer-events-none">
-                  <Package size={160} strokeWidth={1} />
+          {localizedHarvests.map((h, idx) => (
+            <div 
+              key={idx}
+              className="group relative bg-hive-panel/50 border border-honey/20 rounded-[2px] hover:border-honey/45 transition-all duration-500 overflow-hidden flex flex-col"
+            >
+              <div className="h-1.5 w-full" style={{ backgroundColor: h.color }} />
+
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6 sm:space-y-8">
+                <div className="flex justify-between items-start">
+                  <div className="font-display text-2xl sm:text-3xl text-honey font-light leading-none">
+                    {h.num}
+                  </div>
+                  <div className="text-right">
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-honey mb-0.5">{h.season}</div>
+                    <div className="text-[8px] uppercase tracking-widest text-[#2A1B0A]/45 font-bold">
+                      {isEl ? 'Περίοδος Άνθισης' : 'Season Bloom'}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="relative z-10 space-y-6 sm:space-y-8">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 sm:p-3 bg-honey/10 text-honey rounded-sm">
-                      <Icon size={22} strokeWidth={1.5} />
-                    </div>
-                    <div className="text-right">
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-honey mb-0.5">{h.season}</div>
-                      <div className="text-[8px] uppercase tracking-widest text-[#2A1B0A]/40 font-bold">
-                        {isEl ? 'Περίοδος Άνθισης' : 'Season Bloom'}
-                      </div>
-                    </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-display text-[#2A1B0A] mb-1.5">{h.name}</h3>
+                  <div className="flex items-center gap-1.5 text-[#9E6000] mb-3">
+                    <MapPin size={11} />
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-bold">{h.location.split(',')[0]}</span>
                   </div>
+                </div>
 
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-display text-[#2A1B0A] mb-1.5">{h.name}</h3>
-                    <div className="flex items-center gap-1.5 text-honey/90 mb-3">
-                      <MapPin size={11} />
-                      <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-bold">{h.location.split(',')[0]}</span>
-                    </div>
+                <div className="space-y-3 pt-4 sm:pt-6 border-t border-honey/15 text-[9px] sm:text-[10px] uppercase tracking-widest">
+                  <div className="flex justify-between items-center gap-2">
+                    <span className="text-[#2A1B0A]/50 font-bold">
+                      {isEl ? 'Βοτανική Πηγή' : 'Botanical Source'}
+                    </span>
+                    <span className="text-[#2A1B0A] font-bold text-right">{h.botanical}</span>
                   </div>
-
-                  <div className="space-y-3 pt-4 sm:pt-6 border-t border-honey/10 text-[9px] sm:text-[10px] uppercase tracking-widest">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[#2A1B0A]/50 font-bold">
-                        {isEl ? 'Βοτανική Πηγή' : 'Botanical Source'}
-                      </span>
-                      <span className="text-[#2A1B0A] font-bold text-right max-w-[120px] truncate">{h.character.split(' ')[0]}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-[#2A1B0A]/50 font-bold">
-                        {isEl ? 'Ποσότητα' : 'Est. Yield'}
-                      </span>
-                      <span className="text-honey font-bold">{h.yield} / {isEl ? 'βάζο' : 'jar'}</span>
-                    </div>
+                  <div className="flex justify-between items-center gap-2">
+                    <span className="text-[#2A1B0A]/50 font-bold">
+                      {isEl ? 'Ποσότητα' : 'Est. Yield'}
+                    </span>
+                    <span className="text-honey font-bold">{h.yield} / {isEl ? 'βάζο' : 'jar'}</span>
                   </div>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
         
         <div className="mt-12 sm:mt-16 text-center">
-           <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-bold text-[#2A1B0A]/40 font-mono">
+           <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-bold text-[#2A1B0A]/45 font-sans">
              {isEl ? 'Πιστοποιημένο · Αφιλτράριστο · Αγνό Ελληνικό Μέλι' : 'Certified Pure · Unfiltered · Raw Greek Honey'}
            </p>
         </div>
@@ -830,6 +836,8 @@ const Beekeeper = () => {
         <img 
           src="/beekeeper.png" 
           alt="Petros Oikonomakos working the hives" 
+          loading="lazy"
+          decoding="async"
           className="w-full aspect-[4/5] object-cover rounded-[2px] sepia-[0.08] contrast-[1.05] shadow-xl"
         />
       </div>
@@ -1007,6 +1015,30 @@ const Pricing = ({ cartPlan, setCartPlan, setIsCartOpen, hasOliveOil, setHasOliv
           </button>
         </div>
       </div>
+
+      {/* Wholesale & EU Export Bridge */}
+      <div className="mt-6 bg-[#140E08] text-[#FFFDF5] border border-honey/30 p-6 sm:p-8 rounded-[2px] max-w-3xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="space-y-1">
+          <div className="text-[9px] uppercase tracking-[0.25em] text-honey font-bold">
+            {isEl ? 'Χονδρική & Εξαγωγές B2B' : 'Trade, HoReCa & EU Export'}
+          </div>
+          <h3 className="font-display text-xl sm:text-2xl text-white">
+            {isEl ? 'Προμηθευτείτε Ελληνικό Μέλι για την Επιχείρησή σας' : 'Wholesale & Bulk Supply from Laconia'}
+          </h3>
+          <p className="text-xs text-white/70 font-light max-w-lg">
+            {isEl
+              ? 'Βάζα λιανικής, ιδιωτική ετικέτα (Private Label), συσκευασίες HoReCa και βαρέλια 290kg με τιμολόγηση VIES 0% ΦΠΑ.'
+              : 'Retail cases, private label, foodservice pails, and 290kg commercial drums with ISO COA & 0% VIES VAT invoicing.'}
+          </p>
+        </div>
+        <Link
+          to="/wholesale"
+          className="px-5 py-3 bg-honey text-[#140E08] hover:bg-white text-[10px] uppercase tracking-[0.2em] font-bold rounded-[2px] transition-colors shrink-0 flex items-center gap-2"
+        >
+          <span>{isEl ? 'Πύλη Χονδρικής' : 'Wholesale Portal'}</span>
+          <ArrowRight size={13} />
+        </Link>
+      </div>
     </section>
   );
 };
@@ -1023,6 +1055,8 @@ const AboutOurHoney = () => {
           <img 
             src="/4jars.jpg" 
             alt="Four seasonal harvests of Greek honey" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-64 sm:h-96 md:h-[500px] object-cover rounded-[2px] shadow-2xl border border-honey/20"
           />
         </div>
@@ -1315,9 +1349,9 @@ export default function Landing() {
             
             {cartItemsCount > 0 && (
               <div className="p-6 border-t border-honey/10 bg-hive-bg">
-                <div className="flex justify-between items-center mb-6 text-[#2A1B0A] text-[#2A1B0A]">
+                <div className="flex justify-between items-center mb-6 text-[#2A1B0A]">
                   <span className="text-sm uppercase tracking-widest text-[#2A1B0A]/50">Total</span>
-                  <span className="font-display text-3xl text-pale-honey">{cartTotal} €</span>
+                  <span className="font-display text-3xl text-honey font-semibold">{cartTotal} €</span>
                 </div>
                 {cartPlan ? (
                   user ? (
@@ -1352,8 +1386,6 @@ export default function Landing() {
           </div>
         </div>
       )}
-      <CookieConsent />
-
       {/* Plan Confirmation (Premium Upgrade) */}
       {selectedPlanForSignup && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
@@ -1375,7 +1407,7 @@ export default function Landing() {
               </div>
               <h3 className="font-display text-4xl text-[#2A1B0A] mb-6 leading-tight">
                 {user ? 'Proceed with' : 'Adopting your'} <br/>
-                <span className="italic text-pale-honey">{selectedPlanForSignup.name}</span>
+                <span className="italic text-honey">{selectedPlanForSignup.name}</span>
               </h3>
               
               <div className="space-y-6 mb-10">

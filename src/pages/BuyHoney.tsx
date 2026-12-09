@@ -346,8 +346,8 @@ function InteractiveJarLabelPreview() {
 
             <div className="mt-2 pt-1.5 border-t border-[#C8860A]/20 text-[8px] uppercase tracking-wider text-[#C8860A] font-bold flex items-center justify-center gap-1">
               <span>{isEl ? 'Έλεγχος Παρτίδας:' : 'QR Verified Batch:'}</span>
-              <Link to="/verify" className="underline hover:text-[#1A1208] font-mono">
-                hiveshare.gr/verify
+              <Link to="/verify" className="underline hover:text-[#1A1208] font-sans font-semibold">
+                oikonomakos.gr/verify
               </Link>
             </div>
           </div>
@@ -386,6 +386,8 @@ function JarCard({
         <img
           src={jar.image}
           alt={displayVariety}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-hive-panel via-transparent to-transparent opacity-90" />
@@ -490,7 +492,7 @@ function JarCard({
           <button
             type="button"
             onClick={() => onBuy(jar, activeOption)}
-            className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold bg-[#2A1B0A] text-pale-honey hover:bg-honey hover:text-[#2A1B0A] px-4 py-2.5 transition-all duration-300 rounded-[2px] shadow-sm active:scale-95"
+            className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold bg-[#140E08] text-[#FFFDF5] hover:bg-honey hover:text-[#140E08] px-4 py-2.5 transition-all duration-300 rounded-[2px] shadow-sm active:scale-95"
           >
             <ShoppingBag size={12} /> {isEl ? 'Αγορά Βάζου' : 'Buy Jar'}
           </button>
@@ -871,7 +873,7 @@ function JarCheckoutModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 bg-[#2A1B0A] text-pale-honey hover:bg-honey hover:text-[#2A1B0A] text-xs uppercase tracking-[0.2em] font-bold rounded-[2px] transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 disabled:opacity-50"
+                className="w-full py-4 bg-[#140E08] text-[#FFFDF5] hover:bg-honey hover:text-[#140E08] text-xs uppercase tracking-[0.2em] font-bold rounded-[2px] transition-all flex items-center justify-center gap-2 shadow-md active:scale-95 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <><Loader2 size={16} className="animate-spin" /> Registering Order…</>
