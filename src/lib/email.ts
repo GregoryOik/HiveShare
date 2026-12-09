@@ -295,7 +295,7 @@ export const emailTemplates = {
     notes?: string;
   }) => ({
     to: ADMIN_EMAIL,
-    subject: `📦 B2B ${payload.inquiryType === 'sample' ? 'SAMPLE KIT (€39)' : 'WHOLESALE QUOTE'}: ${payload.companyName} (${payload.country})`,
+    subject: `B2B ${payload.inquiryType === 'sample' ? 'sample kit request' : 'wholesale quote request'}: ${payload.companyName} (${payload.country})`,
     type: 'order_alert' as const,
     html: `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 30px 20px; max-width: 640px; margin: 0 auto; border: 1px solid #C8860A30;">
