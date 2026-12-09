@@ -335,7 +335,7 @@ export default function Admin() {
     return (
       <div className="min-h-screen bg-[#0E0A06] text-white flex items-center justify-center p-6 relative overflow-hidden font-sans">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(200,134,10,0.08)_0%,_transparent_70%)] pointer-events-none" />
-        <div className="relative z-10 w-full max-w-md bg-[#16100A] border border-honey/30 p-8 md:p-10 rounded-[2px] shadow-[0_0_80px_rgba(200,134,10,0.15)] space-y-6">
+        <div className="relative z-10 w-full max-w-md bg-[#16100A] border border-honey/30 p-8 md:p-10 rounded-[2px] shadow-2xl space-y-6">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 bg-honey/10 border border-honey/40 rounded-full flex items-center justify-center mx-auto text-honey">
               <KeyRound size={26} />
@@ -372,7 +372,7 @@ export default function Admin() {
 
             <button
               type="submit"
-              className="w-full py-4 bg-honey text-[#0E0A06] font-bold text-xs uppercase tracking-[0.2em] rounded-[2px] hover:bg-honey/90 transition-all shadow-[0_0_20px_rgba(200,134,10,0.3)] active:scale-95"
+              className="w-full py-4 bg-honey text-[#0E0A06] font-bold text-xs uppercase tracking-[0.2em] rounded-[2px] hover:bg-honey/90 transition-colors"
             >
               Unlock Central Station
             </button>
@@ -400,7 +400,7 @@ export default function Admin() {
         <div className="max-w-[1700px] mx-auto px-4 sm:px-6 md:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-honey rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(200,134,10,0.4)] shrink-0">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-honey flex items-center justify-center shrink-0">
                 <Layers size={18} className="text-[#0C0804]" />
               </div>
               <div className="min-w-0">
@@ -477,9 +477,9 @@ export default function Admin() {
                   setActiveTab(tab.id as any);
                   setSearchTerm('');
                 }}
-                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest font-black transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2 rounded-sm text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest font-black transition-all whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-honey text-[#0C0804] shadow-[0_0_20px_rgba(200,134,10,0.3)]'
+                    ? 'bg-honey text-[#0C0804]'
                     : 'text-honey/60 hover:text-honey hover:bg-honey/10'
                 }`}
               >
@@ -727,9 +727,9 @@ export default function Admin() {
                                       client.trackingNumber,
                                       client.courierNotes || 'Express Courier'
                                     ));
-                                    showToast(`✓ Harvest status set to ${newStatus} · Notification sent to ${client.email}`);
+                                    showToast(`Harvest status set to ${newStatus} · Notification sent to ${client.email}`);
                                   } else {
-                                    showToast(`✓ Harvest status set to ${newStatus}`);
+                                    showToast(`Harvest status set to ${newStatus}`);
                                   }
                                 }}
                                 className={`text-[9px] uppercase tracking-widest font-bold px-2 py-1.5 rounded-sm border outline-none bg-black/70 cursor-pointer ${
@@ -955,9 +955,9 @@ export default function Admin() {
                                       order.trackingNumber,
                                       order.carrier || 'Express Courier'
                                     ));
-                                    showToast(`✓ Order status set to ${newStatus.toUpperCase()} · Email sent to ${order.customer.email}`);
+                                    showToast(`Order status set to ${newStatus.toUpperCase()} · Email sent to ${order.customer.email}`);
                                   } else {
-                                    showToast(`✓ Order status updated to ${newStatus}`);
+                                    showToast(`Order status updated to ${newStatus}`);
                                   }
                                 }}
                                 className={`text-[9px] uppercase tracking-widest font-bold px-2.5 py-1.5 rounded-sm border outline-none bg-black/70 cursor-pointer ${
@@ -1388,9 +1388,9 @@ export default function Admin() {
                         editingClient.trackingNumber,
                         editingClient.courierNotes || 'Express Courier'
                       ));
-                      showToast(`✓ Client profile updated & ${editingClient.userHarvestStatus} email sent to ${editingClient.email}`);
+                      showToast(`Client profile updated & ${editingClient.userHarvestStatus} email sent to ${editingClient.email}`);
                     } else {
-                      showToast(`✓ Client profile updated successfully`);
+                      showToast(`Client profile updated successfully`);
                     }
                     setEditingClient(null);
                   }}
@@ -1501,9 +1501,9 @@ export default function Admin() {
                         editingOrder.trackingNumber,
                         editingOrder.carrier || 'Express Courier'
                       ));
-                      showToast(`✓ Order updated & ${editingOrder.status.toUpperCase()} email sent to ${editingOrder.customer.email}`);
+                      showToast(`Order updated & ${editingOrder.status.toUpperCase()} email sent to ${editingOrder.customer.email}`);
                     } else {
-                      showToast(`✓ Order updated successfully`);
+                      showToast(`Order updated successfully`);
                     }
                     setEditingOrder(null);
                   }}
@@ -1552,7 +1552,7 @@ export default function Admin() {
                   })}
                   className="px-2.5 py-1 bg-white/5 hover:bg-honey/20 text-white/80 hover:text-honey border border-white/10 rounded-sm text-[10px]"
                 >
-                  🚚 Courier Dispatch
+                  Courier Dispatch
                 </button>
                 <button
                   type="button"
@@ -1563,7 +1563,7 @@ export default function Admin() {
                   })}
                   className="px-2.5 py-1 bg-white/5 hover:bg-honey/20 text-white/80 hover:text-honey border border-white/10 rounded-sm text-[10px]"
                 >
-                  🌸 Bloom & Colony Note
+                  Bloom & Colony Note
                 </button>
                 <button
                   type="button"
@@ -1574,7 +1574,7 @@ export default function Admin() {
                   })}
                   className="px-2.5 py-1 bg-white/5 hover:bg-honey/20 text-white/80 hover:text-honey border border-white/10 rounded-sm text-[10px]"
                 >
-                  📍 Verify Address
+                  Verify Address
                 </button>
               </div>
             </div>
@@ -1623,11 +1623,11 @@ export default function Admin() {
                       emailModalData.subject,
                       emailModalData.message
                     ));
-                    showToast(`✓ Email successfully sent to ${emailModalData.to}`);
+                    showToast(`Email successfully sent to ${emailModalData.to}`);
                     setEmailModalData(null);
                   } catch (err) {
                     console.error(err);
-                    showToast(`⚠️ Failed to dispatch email. Check logs.`);
+                    showToast(`Failed to dispatch email. Check logs.`);
                   } finally {
                     setIsSendingEmail(false);
                   }
@@ -1685,7 +1685,7 @@ export default function Admin() {
                     userHarvestStatus: 'PENDING',
                     subscriptionStartDate: new Date().toISOString().split('T')[0]
                   });
-                  showToast(`✓ Client ${newClientForm.fullName || newClientForm.email} successfully registered`);
+                  showToast(`Client ${newClientForm.fullName || newClientForm.email} successfully registered`);
                   setShowNewClientModal(false);
                   setNewClientForm({
                     fullName: '',
@@ -1901,7 +1901,7 @@ export default function Admin() {
                     }
                   });
 
-                  showToast(`✓ Order ${orderRef} recorded for ${newOrderForm.fullName} (€${grandTotal})`);
+                  showToast(`Order ${orderRef} recorded for ${newOrderForm.fullName} (€${grandTotal})`);
                   setShowNewOrderModal(false);
                   setNewOrderForm({
                     variety: 'Mani Thyme Honey (Grand Cru)',
@@ -2090,7 +2090,7 @@ export default function Admin() {
                     temp: Number(newHiveForm.temp),
                     humidity: Number(newHiveForm.humidity),
                   });
-                  showToast(`✓ Hive #${createdId} successfully commissioned at ${newHiveForm.location}`);
+                  showToast(`Hive #${createdId} successfully commissioned at ${newHiveForm.location}`);
                   setSelectedHiveId(createdId);
                   setShowNewHiveModal(false);
                 } catch (err: any) {
@@ -2233,7 +2233,7 @@ export default function Admin() {
                     globalHarvestDate: broadcastForm.globalHarvestDate,
                     dashboardGreeting: broadcastForm.dashboardGreeting,
                   });
-                  showToast('✓ Global broadcast & harvest settings published site-wide');
+                  showToast('Global broadcast & harvest settings published site-wide');
                   setShowConfigModal(false);
                 } catch (err: any) {
                   alert(`Broadcast update failed: ${err.message}`);

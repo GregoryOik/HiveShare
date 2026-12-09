@@ -265,7 +265,7 @@ export function AdminUserDetails({
                       }
                     }
                   }}
-                  className="w-full py-3 border border-red-500 text-red-500 text-[9px] font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all rounded-sm shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+                  className="w-full py-3 border border-red-500 text-red-500 text-[9px] font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-colors rounded-sm"
                 >
                   Purge_Guardian_Account
                 </button>

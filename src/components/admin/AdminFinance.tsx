@@ -72,9 +72,9 @@ export function AdminFinance({ users }: AdminFinanceProps) {
         <div className="px-8 py-6 border-b border-honey/10 flex items-center justify-between">
           <div className="flex items-center gap-3">
              <History size={18} className="text-honey" />
-             <h3 className="text-[11px] uppercase tracking-widest font-black text-white">Nomadic_Finance_History</h3>
+             <h3 className="text-[11px] uppercase tracking-widest font-black text-white">Financial History</h3>
           </div>
-          <span className="text-[8px] font-mono text-honey/40 uppercase tracking-widest">TRACES_AUDIT_READY</span>
+          <span className="text-[8px] font-mono text-honey/40 uppercase tracking-widest">Audit Ready</span>
         </div>
         <div className="p-8 space-y-4">
            {[
@@ -87,7 +87,7 @@ export function AdminFinance({ users }: AdminFinanceProps) {
                 <span className="text-sm font-display text-white italic">{row.total}</span>
                 <span className={`text-[8px] uppercase font-black ${row.change.includes('+') ? 'text-green-500' : 'text-white/20'}`}>{row.change}</span>
                 <div className="flex items-center gap-2">
-                   <div className={`w-1.5 h-1.5 rounded-full ${row.status === 'CONFIRMED' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)]' : 'bg-honey/40'}`}></div>
+                   <div className={`w-1.5 h-1.5 ${row.status === 'CONFIRMED' ? 'bg-green-500' : 'bg-honey/40'}`}></div>
                    <span className="text-[8px] font-black uppercase text-white/30 tracking-widest">{row.status}</span>
                 </div>
              </div>
@@ -96,7 +96,6 @@ export function AdminFinance({ users }: AdminFinanceProps) {
       </div>
 
       <div className="bg-honey/5 border border-honey/10 rounded-lg p-12 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-honey/5 animate-pulse"></div>
         <div className="relative z-10 space-y-6">
           <DollarSign size={48} className="text-honey mx-auto opacity-40" />
           <div className="space-y-2">
@@ -110,7 +109,7 @@ export function AdminFinance({ users }: AdminFinanceProps) {
             href="https://dashboard.stripe.com" 
             target="_blank" 
             rel="noreferrer"
-            className="inline-flex items-center gap-3 px-12 py-5 bg-honey text-[#0A0704] text-[10px] uppercase font-black tracking-[0.2em] rounded-[2px] hover:shadow-[0_0_30px_rgba(200,134,10,0.4)] transition-all hover:scale-105"
+            className="inline-flex items-center gap-3 px-12 py-5 bg-honey text-[#0A0704] text-[10px] uppercase font-black tracking-[0.2em] rounded-[2px] hover:bg-honey/90 transition-colors"
           >
             Access Encryption Vault <ArrowUpRight size={14} />
           </a>

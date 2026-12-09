@@ -69,12 +69,12 @@ const Hero = ({ onOpenConcierge }: { onOpenConcierge: () => void }) => {
             <h1 className="font-display text-4xl sm:text-5xl xl:text-[4.15rem] leading-[1.05] font-light text-[#1F140A]">
               {isEl ? (
                 <>
-                  Γίνετε Ανάδοχος <span className="italic text-honey">Πραγματικής Κυψέλης.</span>
+                  Γίνετε Ανάδοχος Πραγματικής Κυψέλης.
                   <br className="hidden sm:inline" /> Λάβετε το Μέλι σας σε Κάθε Σοδειά.
                 </>
               ) : (
                 <>
-                  Own a Share of <span className="italic text-honey">Real Beehives.</span>
+                  Own a Share of Real Beehives.
                   <br className="hidden sm:inline" /> Receive Your Honey Every Harvest.
                 </>
               )}
@@ -205,8 +205,8 @@ const Hero = ({ onOpenConcierge }: { onOpenConcierge: () => void }) => {
             <div className="grid grid-cols-3 gap-4 text-center">
               <div>
                 <div className="text-[9px] uppercase tracking-[0.18em] text-white/50 mb-1">Net Weight</div>
-                <div className="font-display italic text-2xl text-honey">
-                  38.2 <span className="text-xs not-italic text-honey/65">kg</span>
+                <div className="font-display text-2xl text-honey">
+                  38.2 <span className="text-xs text-honey/65">kg</span>
                 </div>
               </div>
               <div className="border-x border-honey/20">
@@ -652,11 +652,11 @@ const BeekeeperAndQuality = () => {
             <div className="text-[10px] uppercase tracking-[0.28em] text-[#9E6000] font-semibold">
               {isEl ? 'Αρχιμελισσοκόμος · 30+ Χρόνια Εμπειρίας' : 'Master Beekeeper · 30+ Years Experience'}
             </div>
-            <blockquote className="font-display text-2xl sm:text-4xl leading-[1.3] font-light text-[#1F140A]">
+            <p className="font-display text-2xl sm:text-3xl leading-[1.35] font-normal text-[#1F140A]">
               {isEl
-                ? '«Εδώ και τριάντα χρόνια, οι κυψέλες μας ακολουθούν τις ανθοφορίες της Λακωνίας—από το άγριο θυμάρι της Μάνης μέχρι τα έλατα του Μαινάλου. Συλλέγουμε μόνο σε πλήρη φυσική ωρίμανση, αγνό και αφιλτράριστο.»'
-                : '“For over thirty years, our colonies have followed the flowering seasons across Laconia—from the wild coastal thyme of Mani to the high fir forests of Mount Mainalo. We harvest only at natural maturity, raw and unfiltered.”'}
-            </blockquote>
+                ? 'Εδώ και τριάντα χρόνια, τα μελίσσια μας ακολουθούν τις εποχιακές ανθοφορίες της Λακωνίας, από το άγριο θυμάρι της Μάνης έως τα ελατοδάση του Μαινάλου. Κάθε πλαίσιο τρυγιέται εν ψυχρώ σε πλήρη φυσική ωρίμανση, αγνό και αφιλτράριστο.'
+                : 'For over thirty years, our colonies have followed the seasonal blooms of Laconia, from the coastal wild thyme of Mani to the high fir forests of Mount Mainalo. Every frame is extracted cold at natural maturity, unheated and unfiltered.'}
+            </p>
             <div className="pt-4 border-t border-[#2A1B0A]/15 text-xs uppercase tracking-[0.22em] text-[#3A291C] font-semibold">
               Petros Oikonomakos · Sparta &amp; Mani, Laconia
             </div>
@@ -989,7 +989,7 @@ const EstateInquiryAndFAQ = () => {
                 </button>
               </form>
             ) : (
-              <div className="py-6 text-center text-sm font-display italic text-honey">
+              <div className="py-6 text-center text-sm font-display text-[#8C5E14]">
                 {isEl
                   ? 'Σας ευχαριστούμε. Η οικογένειά μας θα επικοινωνήσει σύντομα μαζί σας.'
                   : 'Thank you. Our family team in Sparta will reply shortly.'}
@@ -1193,7 +1193,7 @@ export default function Landing() {
                   {user ? 'Member Allocation' : selectedPlanForSignup.id === 'premium' ? 'Patron Tier' : 'Laconia Guardianship'}
                 </div>
                 <h3 className="font-display text-3xl text-white leading-tight">
-                  {user ? 'Proceed with' : 'Adopting'} <span className="italic text-honey">{selectedPlanForSignup.name}</span>
+                  {user ? 'Proceed with' : 'Adopting'} {selectedPlanForSignup.name}
                 </h3>
               </div>
               <button

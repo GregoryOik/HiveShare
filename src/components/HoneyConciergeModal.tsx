@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Check, ArrowRight, RotateCcw, Compass, Award, Heart, Eye, Flame, ShieldCheck, Thermometer } from 'lucide-react';
+import { X, Check, ArrowRight, RotateCcw, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../lib/useLanguage';
 
@@ -20,7 +20,7 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
 
   if (!isOpen) return null;
 
-  const resetQuiz = () => {
+  const resetSelection = () => {
     setStep(1);
     setFlavorChoice('thyme');
     setSweetnessChoice('balanced');
@@ -28,43 +28,38 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
     setFormatChoice('jar');
   };
 
-  // Determine Recommendation with 4 inputs
   const getRecommendation = () => {
     if (formatChoice === 'membership') {
       return {
         title: isEl ? 'Αναδοχή Κυψέλης Starter (2,5 kg Σοδειά)' : 'Starter Guardianship (2.5 kg Reserve)',
-        subtitle: isEl ? 'Ετήσια σύνδεση με επώνυμη κυψέλη στη Μάνη · 3 εποχιακές παραδόσεις' : 'Named living colony sponsorship · 3 seasonal harvest deliveries',
+        subtitle: isEl ? 'Ετήσια σύνδεση με κυψέλη στη Μάνη · 3 εποχιακές παραδόσεις' : 'Named living colony sponsorship · 3 seasonal harvest deliveries',
         price: '€140 / yr',
         pricePerKg: '€56 / kg',
         link: '/membership',
-        buttonText: isEl ? 'Υιοθετήστε την Κυψέλη σας' : 'Claim Guardianship',
-        image: '/raw_honey.png',
-        matchScore: '99%',
+        buttonText: isEl ? 'Υιοθεσία Κυψέλης' : 'Claim Guardianship',
         sensoryProfile: {
           intensity: 'High (8.5/10)',
           sweetness: 'Moderate & Natural',
-          texture: 'Raw Crystalline / Raw Liquid',
-          aroma: 'Wild Thyme, Fir Pine & Mountain Flowers',
+          texture: 'Raw Crystalline / Liquid',
+          aroma: 'Wild Thyme, Fir Pine & Blossom',
         },
         reason: isEl
-          ? 'Επειδή θέλετε την απόλυτη σχέση με την πηγή και εκτιμάτε τη μεταβολή της φύσης ανά εποχή, η αναδοχή κυψέλης σάς προσφέρει άμεση σύνδεση με τον μελισσοκόμο Πέτρο Οικονομάκο και εξοικονόμηση πάνω από 50% σε σύγκριση με τα μεμονωμένα βάζα.'
-          : 'Because you value intimate connection with the land and savor nature’s seasonal rhythms, adopting a living colony connects you directly to beekeeper Petros Oikonomakos and secures raw, unblended reserve honey at over 50% savings.',
+          ? 'Για όσους εκτιμούν τη διαφάνεια προέλευσης και τις εποχιακές μεταβολές της ανθοφορίας, η αναδοχή κυψέλης συνδέει εσάς απευθείας με τον μελισσοκόμο Πέτρο Οικονομάκο στη Λακωνία με τιμή €56/kg.'
+          : 'For patrons who value direct colony traceability and seasonal harvest progression, adopting a living hive links you directly with master apiarist Petros Oikonomakos and secures unblended harvests at €56/kg.',
         pairingTip: isEl
-          ? 'Συνοδεύει άριστα παραδοσιακό στραγγιστό γιαούρτι, παλαιωμένη γραβιέρα και πρωινό προζυμένιο ψωμί.'
-          : 'Pairs exquisitely with strained Greek sheep yogurt, aged graviera cheese, and warm morning sourdough.',
+          ? 'Συνοδεύει παραδοσιακό στραγγιστό γιαούρτι, παλαιωμένη γραβιέρα και πρωινό προζυμένιο ψωμί.'
+          : 'Serve over strained sheep yogurt, aged graviera cheese, and warm morning sourdough.',
       };
     }
 
     if (formatChoice === 'hamper') {
       return {
         title: isEl ? 'Συλλεκτικό Σετ Γευσιγνωσίας Πελοποννήσου' : 'Peloponnese Connoisseur Tasting Hamper',
-        subtitle: isEl ? '3x Μονοποικιλιακά Μέλια + Εξαιρετικό Παρθένο Ελαιόλαδο + Ξύλινη Σπάτουλα' : '3x Single-Origin Honeys + Family Extra Virgin Olive Oil + Olive Wood Dipper',
+        subtitle: isEl ? '3 Μονοποικιλιακά Μέλια + Εξαιρετικό Παρθένο Ελαιόλαδο + Ξύλινη Σπάτουλα' : '3 Single-Origin Honeys + Family Extra Virgin Olive Oil + Olive Wood Dipper',
         price: '€120',
         pricePerKg: '€96 / kg',
         link: '/buy-honey',
-        buttonText: isEl ? 'Αποκτήστε το Συλλεκτικό Σετ' : 'Order Luxury Box Set',
-        image: '/4jars.jpg',
-        matchScore: '98%',
+        buttonText: isEl ? 'Προβολή στην Κάβα' : 'Order Tasting Box',
         sensoryProfile: {
           intensity: 'Full Flight (Varied)',
           sweetness: 'Low to Rich Spectrum',
@@ -72,111 +67,102 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
           aroma: 'Cedar, Wild Thyme, Orange Blossom',
         },
         reason: isEl
-          ? 'Η ιδανική γαστρονομική εμπειρία: απολαμβάνετε τα τρία πιο φημισμένα ελληνικά μέλια (Θυμάρι, Έλατο, Αγριολούλουδα) μαζί με το βραβευμένο ελαιόλαδο της οικογένειας Οικονομάκου.'
-          : 'The ultimate connoisseur flight: explore all 3 premier Greek terroirs (Wild Thyme, Arcadian Fir, Wildflower) alongside the Oikonomakos family’s single-estate Extra Virgin Olive Oil.',
+          ? 'Πλήρης γευσιγνωσία τριών ελληνικών ποικιλιών (Άγριο Θυμάρι, Μαύρη Ελάτη, Αγριολούλουδα) μαζί με το μονοποικιλιακό εξαιρετικό παρθένο ελαιόλαδο της οικογένειας Οικονομάκου.'
+          : 'A structured tasting flight pairing all three core Peloponnese terroirs (Wild Thyme, Arcadian Fir, and Mountain Wildflower) alongside Oikonomakos single-estate Extra Virgin Olive Oil.',
         pairingTip: isEl
-          ? 'Ιδανικό για γκουρμέ πλατό τυριών, γαστρονομικά δώρα και επίσημα δείπνα.'
-          : 'Ideal for artisanal charcuterie boards, festive dinners, and distinguished luxury gifting.',
+          ? 'Κατάλληλο για πλατό τυριών, εορταστικά τραπέζια και επαγγελματικά δώρα.'
+          : 'Well suited to artisanal cheese boards, formal dining, and corporate gifting.',
       };
     }
 
     if (flavorChoice === 'fir' || sweetnessChoice === 'low') {
       return {
         title: isEl ? 'Μέλι Ελάτης Μαινάλου (Grand Cru)' : 'Black Fir Honey (Grand Cru)',
-        subtitle: isEl ? 'Ορεινή Αρκαδία · Υψόμετρο 1.150μ · Δεν κρυσταλλώνει ποτέ' : 'Arcadian High Canopy · 1,150m · Never crystallizes',
+        subtitle: isEl ? 'Ορεινή Αρκαδία · Υψόμετρο 1.150μ · Χαμηλή κρυστάλλωση' : 'Arcadian High Canopy · 1,150m · Non-crystallizing',
         price: '€52 (500g) / €88 (1kg)',
         pricePerKg: '€104 / kg',
         link: '/buy-honey',
-        buttonText: isEl ? 'Παραγγελία Μελιού Ελάτης' : 'Order Arcadian Fir',
-        image: '/4jars.jpg',
-        matchScore: '99%',
+        buttonText: isEl ? 'Επιλογή Μελιού Ελάτης' : 'Order Arcadian Fir',
         sensoryProfile: {
           intensity: 'Deep & Resinous (8/10)',
           sweetness: 'Low Glucose (Gentle)',
-          texture: 'Super Dense, Caramel Viscosity',
-          aroma: 'Toasted Pine, Burnt Caramel, Wood Vanilla',
+          texture: 'Dense Caramel Viscosity',
+          aroma: 'Toasted Pine, Caramel, Cedar',
         },
         reason: isEl
-          ? 'Η προτίμησή σας σε χαμηλότερη φυσική γλυκύτητα και καραμελένιες νότες ξύλου ταιριάζει απόλυτα με το σπάνιο μέλι ελάτης. Χάρη στη χαμηλή περιεκτικότητα σε γλυκόζη, παραμένει παχύρρευστο και δεν κρυσταλλώνει ποτέ.'
-          : 'Your preference for low natural sweetness and toasty cedar/caramel notes makes Arcadian Fir your ideal match. Extremely high mineral density with very low glucose means it never crystallizes.',
+          ? 'Το σπάνιο μέλι μαύρης ελάτης του Μαινάλου συνδυάζει χαμηλή φυσική περιεκτικότητα σε σάκχαρα με νότες καραμέλας και ξύλου, παραμένοντας παχύρρευστο χωρίς κρυστάλλωση.'
+          : 'Harvested in the fir forests of Mount Mainalo, this rare honeydew carries low natural glucose and deep cedar-caramel notes with dense viscosity that stays fluid year-round.',
         pairingTip: isEl
-          ? 'Δοκιμάστε το με καρύδια, μαύρο ψωμί σίκαλης ή κατευθείαν με το κουτάλι ως καθημερινό ελιξίριο.'
-          : 'Try it with toasted walnuts, dark rye sourdough, or savor unadulterated from an olive wood spoon.',
+          ? 'Συνδυάζεται με καρύδια, μαύρο ψωμί σίκαλης ή ωμό κατευθείαν από το βάζο.'
+          : 'Pair with toasted walnuts, dark rye sourdough, or enjoy plain by the spoon.',
       };
     }
 
     if (flavorChoice === 'pine' || sweetnessChoice === 'malt') {
       return {
         title: isEl ? 'Ορεινό Πευκόμελο (Marchalina Honeydew)' : 'Highland Pine Honey (Marchalina)',
-        subtitle: isEl ? 'Εύβοια · 680μ Υψόμετρο · Πλούσιο σε Ιχνοστοιχεία' : 'Evia Mountain Conifer Forest · 680m · Rich in Minerals',
+        subtitle: isEl ? 'Ορεινά Κωνοφόρα · 680μ Υψόμετρο · Πλούσιο σε Ιχνοστοιχεία' : 'Mountain Conifer Forest · 680m · Mineral Rich',
         price: '€52 (500g) / €88 (1kg)',
         pricePerKg: '€104 / kg',
         link: '/buy-honey',
-        buttonText: isEl ? 'Παραγγελία Πευκόμελου' : 'Order Pine Honey',
-        image: '/4jars.jpg',
-        matchScore: '97%',
+        buttonText: isEl ? 'Επιλογή Πευκόμελου' : 'Order Pine Honey',
         sensoryProfile: {
           intensity: 'Malted & Earthy (7.5/10)',
           sweetness: 'Balanced Savory-Sweet',
           texture: 'Velvety Amber Viscosity',
-          aroma: 'Warm Pine Bark & Malted Grain',
+          aroma: 'Pine Bark & Malted Grain',
         },
         reason: isEl
-          ? 'Αναζητάτε ισορροπία, βαθιά γεύση βύνης και χαμηλή επιθετική γλύκα. Το πευκόμελο προσφέρει υψηλή συγκέντρωση μαγνησίου, σιδήρου και καλίου, ιδανικό για αθλητές και καθημερινή ευεξία.'
-          : 'You seek malted depth and earthy balance rather than pure floral sweetness. Highland Pine is rich in natural bio-minerals, potassium, and magnesium, making it an invigorating morning tonic.',
+          ? 'Το πευκόμελο προτιμάται για τη βαθιά, γήινη γεύση βύνης και τη χαμηλότερη γλυκύτητα, με υψηλή φυσική περιεκτικότητα σε μαγνήσιο, κάλιο και ιχνοστοιχεία.'
+          : 'Highland Pine honeydew offers malted depth and restrained sweetness, accompanied by elevated natural concentrations of trace minerals including potassium and magnesium.',
         pairingTip: isEl
-          ? 'Ταιριάζει καταπληκτικά σε ζεστό μαύρο τσάι, καπνιστά τυριά και φρυγανισμένο ψωμί με βούτυρο.'
-          : 'Superb in hot black tea, paired with pecorino cheeses, or atop buttered rustic toast.',
+          ? 'Ιδανικό σε ζεστό μαύρο τσάι, καπνιστά τυριά και φρυγανισμένο ψωμί με βούτυρο.'
+          : 'Pairs cleanly with hot black tea, aged pecorino cheeses, and buttered rustic toast.',
       };
     }
 
     if (flavorChoice === 'flower' || sweetnessChoice === 'gentle') {
       return {
-        title: isEl ? 'Αγριολούλουδα Ταϋγέτου & Βανίλια' : 'Taygetos Wildflower & Vanilla Cream',
-        subtitle: isEl ? 'Πρόποδες Σπάρτης · Υψόμετρο 310μ · Πρώιμη ανοιξιάτικη ανθοφορία' : 'Spartan Foothills · 310m Elevation · Early Spring Multi-Floral',
+        title: isEl ? 'Αγριολούλουδα Ταϋγέτου & Άνθη' : 'Taygetos Wildflower & Blossom',
+        subtitle: isEl ? 'Πρόποδες Σπάρτης · Υψόμετρο 310μ · Ανοιξιάτικη Ανθοφορία' : 'Spartan Foothills · 310m Elevation · Early Spring Multi-Floral',
         price: '€28 (250g) / €52 (500g)',
         pricePerKg: '€104 / kg',
         link: '/buy-honey',
-        buttonText: isEl ? 'Παραγγελία Ανθόμελου' : 'Order Wildflower Jar',
-        image: '/raw_honey.png',
-        matchScore: '96%',
+        buttonText: isEl ? 'Επιλογή Ανθόμελου' : 'Order Wildflower Jar',
         sensoryProfile: {
           intensity: 'Delicate & Bright (6/10)',
-          sweetness: 'Soft Vanilla Floral',
+          sweetness: 'Soft Floral',
           texture: 'Silky Creamy Spread',
-          aroma: 'Spring Petals, Lemon Blossom & Honeycomb',
+          aroma: 'Spring Petals, Citrus Blossom',
         },
         reason: isEl
-          ? 'Ντελικάτο, αρωματικό και απαλό. Συλλέγεται από τα πρώτα αγριολούλουδα της κοιλάδας της Σπάρτης και προσφέρει μια φωτεινή, κρεμώδη γλυκύτητα που αγκαλιάζει τον ουρανίσκο χωρίς ίχνος πικρίδας.'
-          : 'Delicate, bright, and silky. Extracted during early spring across the Spartan orange and floral groves, offering gentle perfume and soothing natural energy without heavy resins.',
+          ? 'Συλλέγεται νωρίς την άνοιξη στους ελαιώνες και τους πορτοκαλεώνες της Σπάρτης, προσφέροντας διακριτικό ανθικό άρωμα και κρεμώδη υφή χωρίς βαριές ρητινώδεις νότες.'
+          : 'Extracted during early spring across the Spartan citrus and wildflower groves, offering mild floral aromatics and a light, smooth finish without heavy forest resins.',
         pairingTip: isEl
-          ? 'Εξαιρετικό σε αφεψήματα χαμομηλιού, φρέσκια ανθότυρο ή ρικότα και φρέσκα φρούτα εποχής.'
-          : 'Sublime over fresh ricotta, white peaches, and soothing herbal chamomile infusions.',
+          ? 'Εξαιρετικό σε αφεψήματα χαμομηλιού, φρέσκο ανθότυρο ή ρικότα και φρέσκα φρούτα.'
+          : 'Serve with fresh ricotta, white peaches, or chamomile herbal infusions.',
       };
     }
 
-    // Default: Thyme & Sage (The Iconic Mani Terroir)
     return {
       title: isEl ? 'Άγριο Θυμάρι & Φασκόμηλο Μάνης' : 'Mani Wild Thyme & Mountain Sage',
-      subtitle: isEl ? 'Λάγια Μάνης · Ακρωτήριο Ταίναρο · 84% Θυμάρι' : 'Lagia, Cape Tenaro, Mani · 84% Wild Thyme Dominance',
+      subtitle: isEl ? 'Λάγια Μάνης · Ακρωτήριο Ταίναρο · Κυρίαρχη Γύρη Θυμαριού' : 'Lagia, Cape Tenaro, Mani · High Thyme Pollen Dominance',
       price: '€28 (250g) / €52 (500g)',
       pricePerKg: '€112 / kg',
       link: '/buy-honey',
-      buttonText: isEl ? 'Παραγγελία Θυμαρίσιου' : 'Order Wild Thyme Jar',
-      image: '/raw_honey.png',
-      matchScore: '99%',
+      buttonText: isEl ? 'Επιλογή Θυμαρίσιου' : 'Order Wild Thyme Jar',
       sensoryProfile: {
         intensity: 'Pungent & Robust (9.5/10)',
         sweetness: 'Intense Herbal Warmth',
-        texture: 'Rich Amber Honeycomb Run',
-        aroma: 'Sun-baked Thyme, Crushed Sage & Coastal Salt',
+        texture: 'Rich Amber Viscosity',
+        aroma: 'Wild Thyme, Crushed Sage, Sea Salt',
       },
       reason: isEl
-        ? 'Ο αδιαμφισβήτητος βασιλιάς του ελληνικού μελιού: έντονο άρωμα, κεχριμπαρένιο χρώμα και υψηλή πυκνότητα γύρης από τα βραχώδη εδάφη της Μάνης. Ανεπεξέργαστο, γεμάτο αντιοξειδωτικά και ένζυμα.'
-        : 'The undisputed monarch of Greek honey: fierce herbal bouquet, copper-amber translucence, and unmatched pollen density from thyme baked by the southern sun at Europe’s tip.',
+        ? 'Συλλέγεται στις ασβεστολιθικές πλαγιές γύρω από τη Λάγια και το Ταίναρο. Χαρακτηρίζεται από υψηλή συγκέντρωση γύρης Thymus capitatus, κεχριμπαρένιο χρώμα και έντονο βοτανικό τελείωμα.'
+        : 'Harvested from rocky coastal limestone slopes around Lagia and Cape Tenaro, characterized by high Thymus capitatus pollen concentration, amber clarity, and an intense herbal finish.',
       pairingTip: isEl
-        ? 'Κλασικός, απαράμιλλος συνδυασμός με παραδοσιακό στραγγιστό γιαούρτι και καρύδια ή παλαιωμένα κατσικίσια τυριά.'
-        : 'The definitive Greek ritual: drizzled over thick sheep yogurt with crushed walnuts or aged graviera.',
+        ? 'Κλασικός συνδυασμός με στραγγιστό πρόβειο γιαούρτι, καρύδια και παλαιωμένη γραβιέρα.'
+        : 'Classic Greek pairing over thick sheep yogurt with walnuts or aged graviera.',
     };
   };
 
@@ -184,22 +170,20 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
 
   return (
     <div className="fixed inset-0 z-[300] flex items-center justify-center p-3 sm:p-6 overflow-hidden">
-      {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#140E08]/75 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Modal Dialog */}
-      <div className="relative z-10 w-full max-w-2xl max-h-[92dvh] flex flex-col bg-[#FFFDF7] text-[#2A1B0A] border-2 border-honey/40 rounded-[2px] shadow-[0_25px_80px_rgba(42,27,10,0.35)] p-4 sm:p-8 animate-in fade-in zoom-in-95 duration-200 overflow-hidden">
-
-        {/* Header & Progress Bar (Sticky Top) */}
-        <div className="shrink-0 border-b border-honey/20 pb-3 sm:pb-4">
-          <div className="flex items-center justify-between mb-2.5 sm:mb-3">
-            <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#9E6000] font-bold flex items-center gap-1.5 sm:gap-2">
+      <div className="relative z-10 w-full max-w-2xl max-h-[92dvh] flex flex-col bg-hive-bg text-[#1F140A] border border-[#2A1B0A]/20 shadow-2xl p-5 sm:p-8 animate-in fade-in zoom-in-95 duration-200 overflow-hidden">
+        {/* Sticky Top Header & Progress Bar */}
+        <div className="shrink-0 border-b border-[#2A1B0A]/12 pb-4">
+          <div className="flex items-center justify-between mb-2.5">
+            <div className="text-[10px] uppercase tracking-[0.25em] text-[#8C5E14] font-semibold flex items-center gap-2">
               <Compass size={13} className="text-honey shrink-0" />
-              <span>{isEl ? 'Προσωπικός Επιλογέας Μελιού Sommelier' : 'Honey Concierge Sommelier'}</span>
+              <span>{isEl ? 'Οδηγός Επιλογής Ποικιλίας' : 'Varietal Selection Guide'}</span>
             </div>
-            <button 
-              onClick={onClose} 
-              className="text-[#2A1B0A]/40 hover:text-[#2A1B0A] p-1.5 transition-colors rounded-full hover:bg-honey/10 -mr-1"
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-[#7D623C] hover:text-[#1F140A] p-1 transition-colors"
               aria-label="Close"
             >
               <X size={18} />
@@ -207,103 +191,108 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
           </div>
 
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-[#2A1B0A] leading-tight">
+            <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-[#1F140A] leading-tight">
               {step <= 4
-                ? (isEl
-                    ? `Βήμα ${step} από 4: ${
-                        step === 1
-                          ? 'Αρωματικό Προφίλ'
-                          : step === 2
-                          ? 'Γλυκύτητα & Υφή'
-                          : step === 3
-                          ? 'Τρόπος Απόλαυσης'
-                          : 'Επιλογή Συσκευασίας'
-                      }`
-                    : `Step ${step} of 4: ${
-                        step === 1
-                          ? 'Botanical Terroir'
-                          : step === 2
-                          ? 'Sweetness & Viscosity'
-                          : step === 3
-                          ? 'Daily Ritual'
-                          : 'Format & Allocation'
-                      }`)
-                : (isEl ? 'Το Ιδανικό σας Μέλι' : 'Your Mountain Terroir Match')}
+                ? isEl
+                  ? `Βήμα ${step} από 4: ${
+                      step === 1
+                        ? 'Αρωματικό Προφίλ'
+                        : step === 2
+                        ? 'Γλυκύτητα & Υφή'
+                        : step === 3
+                        ? 'Τρόπος Χρήσης'
+                        : 'Μορφή Συσκευασίας'
+                    }`
+                  : `Step ${step} of 4: ${
+                      step === 1
+                        ? 'Botanical Terroir'
+                        : step === 2
+                        ? 'Sweetness & Viscosity'
+                        : step === 3
+                        ? 'Daily Usage'
+                        : 'Format & Allocation'
+                    }`
+                : isEl
+                ? 'Προτεινόμενη Σοδειά'
+                : 'Recommended Harvest'}
             </h3>
             {step <= 4 && (
-              <div className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#9E6000] ml-2 shrink-0">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold ml-2 shrink-0">
                 {Math.round((step / 4) * 100)}%
-              </div>
+              </span>
             )}
           </div>
 
           {step <= 4 && (
-            <div className="w-full h-1 bg-honey/15 rounded-full mt-2.5 overflow-hidden">
-              <div 
-                className="h-full bg-honey transition-all duration-500 ease-out rounded-full"
+            <div className="w-full h-[2px] bg-[#2A1B0A]/10 mt-3 overflow-hidden">
+              <div
+                className="h-full bg-[#140E08] transition-all duration-300"
                 style={{ width: `${(step / 4) * 100}%` }}
               />
             </div>
           )}
         </div>
 
-        {/* ── QUESTION 1: FLAVOR PROFILE ── */}
+        {/* Question 1 */}
         {step === 1 && (
           <div className="flex-1 flex flex-col justify-between overflow-hidden">
-            <div className="flex-1 overflow-y-auto no-scrollbar py-3 sm:py-4 space-y-4 sm:space-y-5 pr-1">
-              <p className="text-xs sm:text-base text-[#2A1B0A]/85 font-serif italic">
+            <div className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4 pr-1">
+              <p className="text-xs sm:text-sm text-[#3A291C]">
                 {isEl
-                  ? 'Ποιο αρωματικό και βοτανικό προφίλ ταιριάζει περισσότερο στον ουρανίσκο σας;'
-                  : 'Which botanical and aromatic terroir speaks directly to your senses?'}
+                  ? 'Ποιο βοτανικό και αρωματικό προφίλ προτιμάτε;'
+                  : 'Which botanical and aromatic terroir matches your palate?'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   {
                     id: 'thyme',
-                    badge: 'Mani Coastal Cliffs',
-                    title: isEl ? 'Έντονο Άγριο Θυμάρι & Βότανα' : 'Intense Wild Thyme & Herbs',
-                    desc: isEl ? 'Πικάντικο, κεχριμπαρένιο, γεμάτο αρώματα της άγριας Μάνης.' : 'Pungent, amber, high pollen density, resinous herbal finish.',
+                    badge: 'Mani Coastal Slopes',
+                    title: isEl ? 'Άγριο Θυμάρι & Βότανα' : 'Wild Thyme & Mountain Herbs',
+                    desc: isEl ? 'Έντονο κεχριμπαρένιο μέλι με υψηλή συγκέντρωση γύρης.' : 'Pungent, amber nectar with pronounced herbal warmth.',
                   },
                   {
                     id: 'fir',
                     badge: 'Arcadian Highlands',
-                    title: isEl ? 'Καραμέλα & Βανίλια Μαύρης Ελάτης' : 'Caramel & Black Fir Vanilla',
-                    desc: isEl ? 'Παχύρρευστο, χαμηλή γλυκύτητα, δεν κρυσταλλώνει ποτέ.' : 'Ultra-thick viscosity, low glucose, toasted pine finish.',
+                    title: isEl ? 'Μαύρη Ελάτη Μαινάλου' : 'Arcadian Black Fir',
+                    desc: isEl ? 'Παχύρρευστο, χαμηλή γλυκύτητα, νότες καραμέλας ξύλου.' : 'Dense viscosity, low glucose, toasted cedar finish.',
                   },
                   {
                     id: 'pine',
-                    badge: 'Evia Conifers',
-                    title: isEl ? 'Γήινη Βύνη & Ορεινό Πεύκο' : 'Malted Pine & Forest Minerals',
-                    desc: isEl ? 'Πλούσιο σε μέταλλα, ισορροπημένο, ευγενικό με το στομάχι.' : 'Mineral-dense Marchalina honeydew with warm malted notes.',
+                    badge: 'Mountain Conifers',
+                    title: isEl ? 'Ορεινό Πευκόμελο' : 'Highland Pine Honeydew',
+                    desc: isEl ? 'Πλούσιο σε μέταλλα, ισορροπημένο, με νότες βύνης.' : 'Mineral-rich honeydew with balanced malted depth.',
                   },
                   {
                     id: 'flower',
-                    badge: 'Spartan Valley Bloom',
-                    title: isEl ? 'Απαλά Αγριολούλουδα & Ανθός' : 'Gentle Wildflower & Blossom',
-                    desc: isEl ? 'Απαλή ντελικάτη γλύκα με κρεμώδεις ανθικές νότες.' : 'Delicate floral perfume with creamy vanilla sweetness.',
+                    badge: 'Spartan Valley',
+                    title: isEl ? 'Αγριολούλουδα & Ανθός' : 'Wildflower & Citrus Blossom',
+                    desc: isEl ? 'Απαλή γλυκύτητα με κρεμώδεις ανθικές νότες.' : 'Light multi-floral aromatics and silky finish.',
                   },
-                ].map(opt => {
+                ].map((opt) => {
                   const isSelected = flavorChoice === opt.id;
                   return (
                     <button
+                      type="button"
                       key={opt.id}
                       onClick={() => setFlavorChoice(opt.id)}
-                      className={`text-left p-3.5 sm:p-4 rounded-[3px] border transition-all active:scale-[0.99] ${
+                      className={`text-left p-4 border transition-colors ${
                         isSelected
-                          ? 'bg-honey/15 border-honey text-[#2A1B0A] shadow-md ring-1 ring-honey/40'
-                          : 'bg-white/80 border-[#C8860A]/20 text-[#2A1B0A]/80 hover:border-honey hover:bg-[#FEF7E6]'
+                          ? 'bg-hive-panel/60 border-[#140E08] text-[#1F140A]'
+                          : 'bg-white border-[#2A1B0A]/15 text-[#3A291C] hover:border-honey'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2.5">
                         <div className="flex-1 min-w-0">
-                          <div className="text-[9px] uppercase tracking-widest text-[#9E6000] font-bold mb-0.5">{opt.badge}</div>
-                          <div className="font-bold text-sm text-[#2A1B0A] mb-1 font-serif leading-snug">{opt.title}</div>
-                          <div className="text-xs text-[#2A1B0A]/70 leading-relaxed font-sans">{opt.desc}</div>
+                          <div className="text-[9px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold mb-1">{opt.badge}</div>
+                          <div className="font-display text-lg text-[#1F140A] mb-1 leading-snug">{opt.title}</div>
+                          <div className="text-xs text-[#3A291C] leading-relaxed">{opt.desc}</div>
                         </div>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
-                          isSelected ? 'border-honey bg-honey text-[#2A1B0A]' : 'border-[#C8860A]/30 bg-white/50'
-                        }`}>
+                        <div
+                          className={`w-4 h-4 border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isSelected ? 'border-[#140E08] bg-[#140E08] text-[#FAF7F0]' : 'border-[#2A1B0A]/25 bg-white'
+                          }`}
+                        >
                           {isSelected && <Check size={10} strokeWidth={3} />}
                         </div>
                       </div>
@@ -313,74 +302,78 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
               </div>
             </div>
 
-            <div className="shrink-0 flex justify-end pt-3 sm:pt-4 border-t border-[#C8860A]/15 mt-auto">
+            <div className="shrink-0 flex justify-end pt-4 border-t border-[#2A1B0A]/12 mt-auto">
               <button
+                type="button"
                 onClick={() => setStep(2)}
-                className="w-full sm:w-auto px-6 py-3 bg-honey text-[#2A1B0A] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[3px] flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95"
+                className="w-full sm:w-auto px-6 py-3 bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                {isEl ? 'Επόμενο Βήμα' : 'Next Question'} <ArrowRight size={14} />
+                {isEl ? 'Επόμενο Βήμα' : 'Next Step'} <ArrowRight size={14} />
               </button>
             </div>
           </div>
         )}
 
-        {/* ── QUESTION 2: SWEETNESS & VISCOSITY ── */}
+        {/* Question 2 */}
         {step === 2 && (
           <div className="flex-1 flex flex-col justify-between overflow-hidden">
-            <div className="flex-1 overflow-y-auto no-scrollbar py-3 sm:py-4 space-y-4 sm:space-y-5 pr-1">
-              <p className="text-xs sm:text-base text-[#2A1B0A]/85 font-serif italic">
+            <div className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4 pr-1">
+              <p className="text-xs sm:text-sm text-[#3A291C]">
                 {isEl
-                  ? 'Πώς προτιμάτε την ένταση της γλυκύτητας και την υφή του μελιού σας;'
-                  : 'What sweetness intensity and honey viscosity do you naturally prefer?'}
+                  ? 'Ποια ένταση γλυκύτητας και υφή προτιμάτε;'
+                  : 'What sweetness level and honey viscosity do you prefer?'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   {
                     id: 'low',
-                    badge: 'Low Sugar Profile',
-                    title: isEl ? 'Χαμηλή Γλυκύτητα / Παχύρρευστο' : 'Low Sweetness / Ultra Dense',
-                    desc: isEl ? 'Προτιμώ γήινες, καραμελένιες νότες χωρίς υπερβολική ζάχαρη.' : 'Toasted cedar notes, heavy viscosity, low glycemic spike.',
+                    badge: 'Low Glucose Profile',
+                    title: isEl ? 'Χαμηλή Γλυκύτητα / Παχύρρευστο' : 'Low Sweetness / Dense',
+                    desc: isEl ? 'Γήινες, ξυλώδεις νότες χωρίς έντονη ζαχαρώδη αίσθηση.' : 'Toasted wood notes, heavy viscosity, restrained sweetness.',
                   },
                   {
                     id: 'balanced',
                     badge: 'Classic Pungent',
-                    title: isEl ? 'Έντονο & Πικάντικο' : 'Pungent & Herbal Warmth',
-                    desc: isEl ? 'Πλούσια παραδοσιακή γεύση με βοτανικό κάψιμο στο λαιμό.' : 'Bold warmth, high pollen density, deep golden glow.',
+                    title: isEl ? 'Έντονο & Αρωματικό' : 'Pungent & Herbal',
+                    desc: isEl ? 'Παραδοσιακό ελληνικό προφίλ με βοτανική επίγευση.' : 'Traditional Greek intensity with lasting herbal warmth.',
                   },
                   {
                     id: 'gentle',
                     badge: 'Soft Floral',
-                    title: isEl ? 'Απαλό & Ντελικάτο' : 'Delicate, Floral & Velvety',
-                    desc: isEl ? 'Ελαφριά γλύκα που δεν καλύπτει τις λεπτές γεύσεις.' : 'Smooth melting sweetness, bright and refreshing finish.',
+                    title: isEl ? 'Απαλό & Κρεμώδες' : 'Delicate & Velvety',
+                    desc: isEl ? 'Ελαφριά γλύκα που δεν καλύπτει τις λεπτές γεύσεις.' : 'Smooth melting sweetness with a bright floral finish.',
                   },
                   {
                     id: 'malt',
                     badge: 'Earthy Mineral',
-                    title: isEl ? 'Μαλτέζικο & Ισορροπημένο' : 'Malted & Savory-Sweet',
-                    desc: isEl ? 'Ιδανικό για όσους δεν αγαπούν τα πολύ γλυκά μέλια.' : 'Rich tree honeydew with low fructose and herbal balance.',
+                    title: isEl ? 'Ισορροπημένο & Μεταλλικό' : 'Balanced & Mineral',
+                    desc: isEl ? 'Μέλι δάσους με ήπια φρουκτόζη και γεμάτο σώμα.' : 'Tree honeydew rich in trace minerals and low fructose.',
                   },
-                ].map(opt => {
+                ].map((opt) => {
                   const isSelected = sweetnessChoice === opt.id;
                   return (
                     <button
+                      type="button"
                       key={opt.id}
                       onClick={() => setSweetnessChoice(opt.id)}
-                      className={`text-left p-3.5 sm:p-4 rounded-[3px] border transition-all active:scale-[0.99] ${
+                      className={`text-left p-4 border transition-colors ${
                         isSelected
-                          ? 'bg-honey/15 border-honey text-[#2A1B0A] shadow-md ring-1 ring-honey/40'
-                          : 'bg-white/80 border-[#C8860A]/20 text-[#2A1B0A]/80 hover:border-honey hover:bg-[#FEF7E6]'
+                          ? 'bg-hive-panel/60 border-[#140E08] text-[#1F140A]'
+                          : 'bg-white border-[#2A1B0A]/15 text-[#3A291C] hover:border-honey'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2.5">
                         <div className="flex-1 min-w-0">
-                          <div className="text-[9px] uppercase tracking-widest text-[#9E6000] font-bold mb-0.5">{opt.badge}</div>
-                          <div className="font-bold text-sm text-[#2A1B0A] mb-1 font-serif leading-snug">{opt.title}</div>
-                          <div className="text-xs text-[#2A1B0A]/70 leading-relaxed font-sans">{opt.desc}</div>
+                          <div className="text-[9px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold mb-1">{opt.badge}</div>
+                          <div className="font-display text-lg text-[#1F140A] mb-1 leading-snug">{opt.title}</div>
+                          <div className="text-xs text-[#3A291C] leading-relaxed">{opt.desc}</div>
                         </div>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
-                          isSelected ? 'border-honey bg-honey text-[#2A1B0A]' : 'border-[#C8860A]/30 bg-white/50'
-                        }`}>
+                        <div
+                          className={`w-4 h-4 border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isSelected ? 'border-[#140E08] bg-[#140E08] text-[#FAF7F0]' : 'border-[#2A1B0A]/25 bg-white'
+                          }`}
+                        >
                           {isSelected && <Check size={10} strokeWidth={3} />}
                         </div>
                       </div>
@@ -390,16 +383,18 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
               </div>
             </div>
 
-            <div className="shrink-0 flex items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-[#C8860A]/15 mt-auto">
+            <div className="shrink-0 flex items-center justify-between gap-3 pt-4 border-t border-[#2A1B0A]/12 mt-auto">
               <button
+                type="button"
                 onClick={() => setStep(1)}
-                className="px-4 py-2.5 border border-[#C8860A]/30 text-[#2A1B0A]/70 hover:text-[#2A1B0A] text-xs uppercase tracking-widest font-bold rounded-[3px] transition-colors"
+                className="px-4 py-2.5 border border-[#2A1B0A]/25 text-[#3A291C] hover:border-[#140E08] hover:text-[#1F140A] text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors"
               >
                 {isEl ? 'Πίσω' : 'Back'}
               </button>
               <button
+                type="button"
                 onClick={() => setStep(3)}
-                className="px-6 py-2.5 bg-honey text-[#2A1B0A] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[3px] flex items-center gap-2 shadow-sm transition-all active:scale-95"
+                className="px-6 py-2.5 bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2 transition-colors"
               >
                 {isEl ? 'Επόμενο' : 'Next'} <ArrowRight size={14} />
               </button>
@@ -407,63 +402,66 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
           </div>
         )}
 
-        {/* ── QUESTION 3: USAGE & OCCASION ── */}
+        {/* Question 3 */}
         {step === 3 && (
           <div className="flex-1 flex flex-col justify-between overflow-hidden">
-            <div className="flex-1 overflow-y-auto no-scrollbar py-3 sm:py-4 space-y-4 sm:space-y-5 pr-1">
-              <p className="text-xs sm:text-base text-[#2A1B0A]/85 font-serif italic">
+            <div className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4 pr-1">
+              <p className="text-xs sm:text-sm text-[#3A291C]">
                 {isEl
-                  ? 'Πώς απολαμβάνετε συνήθως το μέλι στην καθημερινότητά σας;'
-                  : 'How do you most frequently savor honey in your daily rituals?'}
+                  ? 'Πώς απολαμβάνετε συχνότερα το μέλι;'
+                  : 'How do you primarily use honey at table or in your kitchen?'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   {
                     id: 'yogurt',
-                    badge: 'Breakfast & Cheeses',
-                    title: isEl ? 'Στραγγιστό Γιαούρτι & Προζυμένιο Ψωμί' : 'Greek Yogurt, Graviera & Sourdough',
-                    desc: isEl ? 'Κλασικό ελληνικό πρωινό και πλατό παραδοσιακών τυριών.' : 'Drizzled generously over sheep yogurt, aged cheeses & nuts.',
+                    badge: 'Table & Cheese',
+                    title: isEl ? 'Γιαούρτι, Τυριά & Ψωμί' : 'Greek Yogurt, Graviera & Sourdough',
+                    desc: isEl ? 'Κλασικό πρωινό και πλατό παλαιωμένων τυριών.' : 'Served over strained sheep yogurt, aged cheeses & nuts.',
                   },
                   {
                     id: 'spoon',
-                    badge: 'Wellness Ritual',
-                    title: isEl ? 'Κατευθείαν με το Ξύλινο Κουτάλι' : 'Pure Ritual Spoonful',
-                    desc: isEl ? 'Καθημερινή πρωινή κουταλιά για ενέργεια και ανοσοποιητικό.' : 'Unadulterated raw enzyme wellness ritual on an empty stomach.',
+                    badge: 'Daily Consumption',
+                    title: isEl ? 'Κατευθείαν με το Κουτάλι' : 'Unadulterated by the Spoon',
+                    desc: isEl ? 'Πρωινή κατανάλωση ωμού, ανεπεξέργαστου μελιού.' : 'Direct daily enjoyment preserving active raw enzymes.',
                   },
                   {
                     id: 'tea',
-                    badge: 'Infusions & Tonic',
-                    title: isEl ? 'Βότανα Ταϋγέτου & Αφεψήματα' : 'Mountain Teas & Warm Tonic',
-                    desc: isEl ? 'Ανακούφιση, ευεξία και αρωματικό ταίριασμα με τσάι.' : 'Natural soothing sweetness paired with Greek mountain herbs.',
+                    badge: 'Infusions',
+                    title: isEl ? 'Τσάι Βουνού & Αφεψήματα' : 'Mountain Tea & Warm Infusions',
+                    desc: isEl ? 'Φυσικό γλυκαντικό για βότανα και τσάι.' : 'Paired with dried mountain herbs and black tea.',
                   },
                   {
                     id: 'gourmet',
-                    badge: 'Gastronomy',
-                    title: isEl ? 'Γκουρμέ Μαγειρική & Δώρα' : 'Epicurean Cooking & Gifting',
-                    desc: isEl ? 'Dressings σαλάτας, ψητό κρέας, εκλεκτά κεράσματα.' : 'Vinaigrettes, roasted meats, dessert tarts, and luxury gifting.',
+                    badge: 'Culinary & Gifting',
+                    title: isEl ? 'Μαγειρική & Δώρα' : 'Culinary Finishing & Gifting',
+                    desc: isEl ? 'Βινεγκρέτ, ψητά και προσεγμένα δώρα.' : 'Vinaigrettes, glazes, and seasonal gift hampers.',
                   },
-                ].map(opt => {
+                ].map((opt) => {
                   const isSelected = usageChoice === opt.id;
                   return (
                     <button
+                      type="button"
                       key={opt.id}
                       onClick={() => setUsageChoice(opt.id)}
-                      className={`text-left p-3.5 sm:p-4 rounded-[3px] border transition-all active:scale-[0.99] ${
+                      className={`text-left p-4 border transition-colors ${
                         isSelected
-                          ? 'bg-honey/15 border-honey text-[#2A1B0A] shadow-md ring-1 ring-honey/40'
-                          : 'bg-white/80 border-[#C8860A]/20 text-[#2A1B0A]/80 hover:border-honey hover:bg-[#FEF7E6]'
+                          ? 'bg-hive-panel/60 border-[#140E08] text-[#1F140A]'
+                          : 'bg-white border-[#2A1B0A]/15 text-[#3A291C] hover:border-honey'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2.5">
                         <div className="flex-1 min-w-0">
-                          <div className="text-[9px] uppercase tracking-widest text-[#9E6000] font-bold mb-0.5">{opt.badge}</div>
-                          <div className="font-bold text-sm text-[#2A1B0A] mb-1 font-serif leading-snug">{opt.title}</div>
-                          <div className="text-xs text-[#2A1B0A]/70 leading-relaxed font-sans">{opt.desc}</div>
+                          <div className="text-[9px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold mb-1">{opt.badge}</div>
+                          <div className="font-display text-lg text-[#1F140A] mb-1 leading-snug">{opt.title}</div>
+                          <div className="text-xs text-[#3A291C] leading-relaxed">{opt.desc}</div>
                         </div>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
-                          isSelected ? 'border-honey bg-honey text-[#2A1B0A]' : 'border-[#C8860A]/30 bg-white/50'
-                        }`}>
+                        <div
+                          className={`w-4 h-4 border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isSelected ? 'border-[#140E08] bg-[#140E08] text-[#FAF7F0]' : 'border-[#2A1B0A]/25 bg-white'
+                          }`}
+                        >
                           {isSelected && <Check size={10} strokeWidth={3} />}
                         </div>
                       </div>
@@ -473,16 +471,18 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
               </div>
             </div>
 
-            <div className="shrink-0 flex items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-[#C8860A]/15 mt-auto">
+            <div className="shrink-0 flex items-center justify-between gap-3 pt-4 border-t border-[#2A1B0A]/12 mt-auto">
               <button
+                type="button"
                 onClick={() => setStep(2)}
-                className="px-4 py-2.5 border border-[#C8860A]/30 text-[#2A1B0A]/70 hover:text-[#2A1B0A] text-xs uppercase tracking-widest font-bold rounded-[3px] transition-colors"
+                className="px-4 py-2.5 border border-[#2A1B0A]/25 text-[#3A291C] hover:border-[#140E08] hover:text-[#1F140A] text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors"
               >
                 {isEl ? 'Πίσω' : 'Back'}
               </button>
               <button
+                type="button"
                 onClick={() => setStep(4)}
-                className="px-6 py-2.5 bg-honey text-[#2A1B0A] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[3px] flex items-center gap-2 shadow-sm transition-all active:scale-95"
+                className="px-6 py-2.5 bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2 transition-colors"
               >
                 {isEl ? 'Επόμενο' : 'Next'} <ArrowRight size={14} />
               </button>
@@ -490,57 +490,60 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
           </div>
         )}
 
-        {/* ── QUESTION 4: FORMAT & ALLOCATION ── */}
+        {/* Question 4 */}
         {step === 4 && (
           <div className="flex-1 flex flex-col justify-between overflow-hidden">
-            <div className="flex-1 overflow-y-auto no-scrollbar py-3 sm:py-4 space-y-4 sm:space-y-5 pr-1">
-              <p className="text-xs sm:text-base text-[#2A1B0A]/85 font-serif italic">
+            <div className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4 pr-1">
+              <p className="text-xs sm:text-sm text-[#3A291C]">
                 {isEl
-                  ? 'Ποια μορφή εξυπηρετεί καλύτερα τις ανάγκες σας;'
-                  : 'Which guardianship or purchase format fits your lifestyle best?'}
+                  ? 'Ποια μορφή προτιμάτε;'
+                  : 'Which format best suits your allocation needs?'}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   {
                     id: 'jar',
-                    badge: 'Direct Jars',
+                    badge: 'Direct Lots',
                     title: isEl ? 'Μεμονωμένο Βάζο' : 'Single Glass Jar',
-                    desc: isEl ? 'Δοκιμάστε μία συγκεκριμένη σοδειά (250g, 500g, 1kg).' : 'Order a standalone numbered jar to taste right away.',
+                    desc: isEl ? 'Αριθμημένο βάζο μίας σοδειάς (250g, 500g, 1kg).' : 'Acquire a standalone numbered jar (250g, 500g, 1kg).',
                   },
                   {
                     id: 'membership',
-                    badge: 'Best Value',
+                    badge: 'Annual Allocation',
                     title: isEl ? 'Ετήσια Αναδοχή Κυψέλης' : 'Annual Hive Guardianship',
-                    desc: isEl ? 'Σύνδεση με κυψέλη, ζωντανό ημερολόγιο, 3 εποχιακές παραδόσεις.' : 'Adopt a living colony, get IoT updates & 3 seasonal harvests.',
+                    desc: isEl ? 'Σύνδεση με κυψέλη, ημερολόγιο και 3 παραδόσεις.' : 'Sponsor a living colony with telemetry & 3 seasonal harvests.',
                   },
                   {
                     id: 'hamper',
-                    badge: 'Luxury Gift Set',
+                    badge: 'Presentation Box',
                     title: isEl ? 'Σετ Δώρου με Ελαιόλαδο' : 'Tasting Trio & Olive Oil',
-                    desc: isEl ? '3 ποικιλίες μελιού + έξτρα παρθένο ελαιόλαδο σε ξύλινο κουτί.' : '3x raw honeys + single-estate olive oil in wooden presentation box.',
+                    desc: isEl ? '3 ποικιλίες μελιού + ελαιόλαδο σε ξύλινο κουτί.' : 'Three raw honeys paired with estate olive oil.',
                   },
-                ].map(opt => {
+                ].map((opt) => {
                   const isSelected = formatChoice === opt.id;
                   return (
                     <button
+                      type="button"
                       key={opt.id}
                       onClick={() => setFormatChoice(opt.id)}
-                      className={`text-left p-3.5 sm:p-4 rounded-[3px] border transition-all active:scale-[0.99] ${
+                      className={`text-left p-4 border transition-colors ${
                         isSelected
-                          ? 'bg-honey/15 border-honey text-[#2A1B0A] shadow-md ring-1 ring-honey/40'
-                          : 'bg-white/80 border-[#C8860A]/20 text-[#2A1B0A]/80 hover:border-honey hover:bg-[#FEF7E6]'
+                          ? 'bg-hive-panel/60 border-[#140E08] text-[#1F140A]'
+                          : 'bg-white border-[#2A1B0A]/15 text-[#3A291C] hover:border-honey'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2.5">
                         <div className="flex-1 min-w-0">
-                          <div className="text-[9px] uppercase tracking-widest text-[#9E6000] font-bold mb-0.5">{opt.badge}</div>
-                          <div className="font-bold text-sm text-[#2A1B0A] mb-1 font-serif leading-snug">{opt.title}</div>
-                          <div className="text-xs text-[#2A1B0A]/70 leading-relaxed font-sans">{opt.desc}</div>
+                          <div className="text-[9px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold mb-1">{opt.badge}</div>
+                          <div className="font-display text-lg text-[#1F140A] mb-1 leading-snug">{opt.title}</div>
+                          <div className="text-xs text-[#3A291C] leading-relaxed">{opt.desc}</div>
                         </div>
-                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all ${
-                          isSelected ? 'border-honey bg-honey text-[#2A1B0A]' : 'border-[#C8860A]/30 bg-white/50'
-                        }`}>
+                        <div
+                          className={`w-4 h-4 border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isSelected ? 'border-[#140E08] bg-[#140E08] text-[#FAF7F0]' : 'border-[#2A1B0A]/25 bg-white'
+                          }`}
+                        >
                           {isSelected && <Check size={10} strokeWidth={3} />}
                         </div>
                       </div>
@@ -550,111 +553,116 @@ export default function HoneyConciergeModal({ isOpen, onClose }: HoneyConciergeM
               </div>
             </div>
 
-            <div className="shrink-0 flex items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-[#C8860A]/15 mt-auto">
+            <div className="shrink-0 flex items-center justify-between gap-3 pt-4 border-t border-[#2A1B0A]/12 mt-auto">
               <button
+                type="button"
                 onClick={() => setStep(3)}
-                className="px-4 py-2.5 border border-[#C8860A]/30 text-[#2A1B0A]/70 hover:text-[#2A1B0A] text-xs uppercase tracking-widest font-bold rounded-[3px] transition-colors"
+                className="px-4 py-2.5 border border-[#2A1B0A]/25 text-[#3A291C] hover:border-[#140E08] hover:text-[#1F140A] text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors"
               >
                 {isEl ? 'Πίσω' : 'Back'}
               </button>
               <button
+                type="button"
                 onClick={() => setStep(5)}
-                className="px-6 py-2.5 bg-honey text-[#2A1B0A] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[3px] flex items-center gap-2 shadow-sm transition-all active:scale-95"
+                className="px-6 py-2.5 bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center gap-2 transition-colors"
               >
-                {isEl ? 'Δείτε το Αποτέλεσμα' : 'Reveal My Match'} <Sparkles size={14} />
+                {isEl ? 'Προβολή Πρότασης' : 'View Recommendation'} <ArrowRight size={14} />
               </button>
             </div>
           </div>
         )}
 
-        {/* ── STEP 5: RECOMMENDATION RESULT ── */}
+        {/* Step 5: Recommendation */}
         {step === 5 && (
-          <div className="flex-1 flex flex-col justify-between overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex-1 overflow-y-auto no-scrollbar py-2 sm:py-4 space-y-4 sm:space-y-5 pr-1">
-              {/* Match Card */}
-              <div className="bg-[#FEF7E6] border-2 border-honey/40 p-4 sm:p-7 rounded-[4px] space-y-4 relative overflow-hidden shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 border-b border-[#C8860A]/20 pb-3 sm:pb-4">
+          <div className="flex-1 flex flex-col justify-between overflow-hidden animate-in fade-in duration-200">
+            <div className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4 pr-1">
+              <div className="bg-white border border-[#2A1B0A]/20 p-5 sm:p-7 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#2A1B0A]/12 pb-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-honey/20 border border-honey/40 rounded-full text-[#9E6000] text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest mb-1.5">
-                      <Sparkles size={11} /> {recommendation.matchScore} {isEl ? 'Συμβατότητα' : 'Palate Compatibility'}
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-[#8C5E14] font-semibold mb-1.5">
+                      {isEl ? 'Προτεινόμενη Σοδειά' : 'Recommended Harvest'}
                     </div>
-                    <h4 className="font-serif text-xl sm:text-2xl md:text-3xl text-[#2A1B0A] font-bold leading-tight">{recommendation.title}</h4>
-                    <div className="text-[#9E6000] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mt-1">{recommendation.subtitle}</div>
+                    <h4 className="font-display text-2xl sm:text-3xl text-[#1F140A] leading-tight">
+                      {recommendation.title}
+                    </h4>
+                    <div className="text-[#7D623C] text-xs uppercase tracking-[0.16em] font-medium mt-1">
+                      {recommendation.subtitle}
+                    </div>
                   </div>
 
                   <div className="text-left sm:text-right shrink-0">
-                    <div className="font-serif text-xl sm:text-2xl font-bold text-[#2A1B0A]">{recommendation.price}</div>
-                    <div className="text-[10px] text-[#2A1B0A]/60 font-mono">{recommendation.pricePerKg}</div>
+                    <div className="font-display text-2xl text-[#1F140A]">{recommendation.price}</div>
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-[#8C5E14] font-semibold">
+                      {recommendation.pricePerKg}
+                    </div>
                   </div>
                 </div>
 
-                {/* Sensory Radar Breakdown */}
                 {recommendation.sensoryProfile && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 sm:p-3 bg-white/70 rounded border border-[#C8860A]/20 text-[10px] sm:text-[11px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-hive-bg border border-[#2A1B0A]/12 text-xs">
                     <div>
-                      <span className="text-[#9E6000] font-bold block uppercase tracking-wider text-[8px] sm:text-[9px]">
+                      <span className="text-[#8C5E14] font-semibold block uppercase tracking-[0.16em] text-[9px] mb-0.5">
                         {isEl ? 'Ένταση' : 'Intensity'}
                       </span>
-                      <span className="text-[#2A1B0A] font-medium truncate block">{recommendation.sensoryProfile.intensity}</span>
+                      <span className="text-[#1F140A] font-medium block">{recommendation.sensoryProfile.intensity}</span>
                     </div>
                     <div>
-                      <span className="text-[#9E6000] font-bold block uppercase tracking-wider text-[8px] sm:text-[9px]">
+                      <span className="text-[#8C5E14] font-semibold block uppercase tracking-[0.16em] text-[9px] mb-0.5">
                         {isEl ? 'Γλυκύτητα' : 'Sweetness'}
                       </span>
-                      <span className="text-[#2A1B0A] font-medium truncate block">{recommendation.sensoryProfile.sweetness}</span>
+                      <span className="text-[#1F140A] font-medium block">{recommendation.sensoryProfile.sweetness}</span>
                     </div>
                     <div>
-                      <span className="text-[#9E6000] font-bold block uppercase tracking-wider text-[8px] sm:text-[9px]">
+                      <span className="text-[#8C5E14] font-semibold block uppercase tracking-[0.16em] text-[9px] mb-0.5">
                         {isEl ? 'Υφή' : 'Texture'}
                       </span>
-                      <span className="text-[#2A1B0A] font-medium truncate block">{recommendation.sensoryProfile.texture}</span>
+                      <span className="text-[#1F140A] font-medium block">{recommendation.sensoryProfile.texture}</span>
                     </div>
                     <div>
-                      <span className="text-[#9E6000] font-bold block uppercase tracking-wider text-[8px] sm:text-[9px]">
-                        {isEl ? 'Αρώματα' : 'Key Notes'}
+                      <span className="text-[#8C5E14] font-semibold block uppercase tracking-[0.16em] text-[9px] mb-0.5">
+                        {isEl ? 'Αρώματα' : 'Notes'}
                       </span>
-                      <span className="text-[#2A1B0A] font-medium truncate block" title={recommendation.sensoryProfile.aroma}>
+                      <span className="text-[#1F140A] font-medium block" title={recommendation.sensoryProfile.aroma}>
                         {recommendation.sensoryProfile.aroma}
                       </span>
                     </div>
                   </div>
                 )}
 
-                {/* Rationale */}
-                <div className="text-xs sm:text-sm text-[#2A1B0A]/85 leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-[#3A291C] leading-relaxed">
                   {recommendation.reason}
-                </div>
+                </p>
 
-                {/* Pairing Tip */}
-                <div className="p-3 sm:p-3.5 bg-white/90 border-l-3 border-honey rounded-sm text-xs text-[#2A1B0A]/80 italic shadow-2xs">
-                  <span className="text-[#9E6000] font-bold not-italic text-[9px] sm:text-[10px] uppercase tracking-wider block mb-0.5">
-                    {isEl ? 'Πρόταση Σερβιρίσματος Sommelier:' : 'Sommelier Pairing Tip:'}
+                <div className="border-l-2 border-honey pl-3.5 text-xs text-[#3A291C]">
+                  <span className="text-[#8C5E14] font-semibold text-[10px] uppercase tracking-[0.18em] block mb-1">
+                    {isEl ? 'Πρόταση Σερβιρίσματος' : 'Culinary Pairing'}
                   </span>
-                  "{recommendation.pairingTip}"
+                  {recommendation.pairingTip}
                 </div>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-[#C8860A]/15 mt-auto">
+            <div className="shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#2A1B0A]/12 mt-auto">
               <button
-                onClick={resetQuiz}
-                className="text-[#2A1B0A]/60 hover:text-[#2A1B0A] text-xs uppercase tracking-wider font-bold flex items-center gap-1.5 transition-colors"
+                type="button"
+                onClick={resetSelection}
+                className="text-[#7D623C] hover:text-[#1F140A] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center gap-1.5 transition-colors"
               >
-                <RotateCcw size={13} /> {isEl ? 'Επανάληψη Τεστ' : 'Retake Quiz'}
+                <RotateCcw size={13} /> {isEl ? 'Νέα Επιλογή' : 'Reset Selection'}
               </button>
 
               <div className="flex gap-2.5 w-full sm:w-auto">
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 border border-[#C8860A]/30 text-[#2A1B0A] hover:bg-[#FEF7E6] text-xs uppercase tracking-widest font-bold rounded-[3px] transition-colors"
+                  className="px-4 py-2.5 border border-[#2A1B0A]/25 text-[#1F140A] hover:border-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold transition-colors"
                 >
                   {isEl ? 'Κλείσιμο' : 'Close'}
                 </button>
                 <Link
                   to={recommendation.link}
                   onClick={onClose}
-                  className="flex-1 sm:flex-none px-6 py-2.5 bg-honey text-[#2A1B0A] hover:bg-honey/90 text-xs uppercase tracking-widest font-bold rounded-[3px] flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 text-center"
+                  className="flex-1 sm:flex-none px-6 py-2.5 bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors text-center"
                 >
                   {recommendation.buttonText} <ArrowRight size={14} />
                 </Link>

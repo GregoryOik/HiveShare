@@ -22,7 +22,7 @@ const Footer = () => {
         <div className="border-b border-white/10 pb-10 mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-md space-y-3">
             <Link to="/" className="font-display text-3xl tracking-wide text-white inline-block">
-              Oikonomakos <span className="text-honey italic font-normal">HiveShare</span>
+              Oikonomakos <span className="font-body text-[10px] uppercase tracking-[0.24em] text-honey font-semibold ml-2">· HiveShare</span>
             </Link>
             <p className="text-xs sm:text-sm text-[#E8DFD1]/65 font-light leading-relaxed">
               {isEl

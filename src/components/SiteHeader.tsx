@@ -70,8 +70,7 @@ export default function SiteHeader({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           {/* Wordmark */}
           <Link to="/" className="font-display text-2xl sm:text-[1.75rem] tracking-wide text-[#1F140A] shrink-0">
-            Oikonomakos
-            <span className="text-honey italic font-normal ml-1.5">HiveShare</span>
+            Oikonomakos <span className="font-body text-[10px] uppercase tracking-[0.24em] text-[#8C5E14] font-semibold ml-2">· HiveShare</span>
           </Link>
 
           {/* Center Editorial Nav */}
@@ -123,7 +122,7 @@ export default function SiteHeader({
                 onClick={onOpenConcierge}
                 className="text-honey hover:text-[#1F140A] transition-colors uppercase"
               >
-                {isEl ? 'Οδηγός Γεύσης' : 'Palate Guide'}
+                {isEl ? 'Οδηγός Ποικιλιών' : 'Varietal Guide'}
               </button>
             )}
           </nav>
@@ -311,7 +310,7 @@ export default function SiteHeader({
                 }}
                 className="w-full text-left font-display text-2xl text-[#1F140A] hover:text-honey py-3 border-b border-[#2A1B0A]/10 flex items-center justify-between"
               >
-                <span>{isEl ? '06 · Οδηγός Γεύσης' : '06 · Palate Sommelier'}</span>
+                <span>{isEl ? '06 · Οδηγός Ποικιλιών' : '06 · Varietal Guide'}</span>
                 <ArrowRight size={16} className="text-honey" />
               </button>
             )}

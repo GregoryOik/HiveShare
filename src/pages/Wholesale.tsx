@@ -259,7 +259,7 @@ export default function Wholesale() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
           <a href="#top" className="min-w-0">
             <div className="font-display text-2xl sm:text-[1.7rem] tracking-wide text-[#2A1B0A] leading-none">
-              Oikonomakos <span className="text-honey italic">· Wholesale</span>
+              Oikonomakos <span className="font-body text-[10px] uppercase tracking-[0.24em] text-[#8C5E14] font-semibold ml-1.5">· Wholesale</span>
             </div>
             <div className="text-[9px] uppercase tracking-[0.25em] text-[#8B6B3F] font-semibold mt-1 truncate">
               {t(isEl, 'Laconia, Greece · B2B Export', 'Λακωνία, Ελλάδα · Εξαγωγές B2B')}
@@ -408,13 +408,10 @@ export default function Wholesale() {
                 {t(isEl, 'Laconia, Greece · 10 Metric Tons Annual Capacity', 'Λακωνία, Ελλάδα · Ετήσια Δυναμικότητα 10 Τόνοι')}
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.06] font-light text-[#2A1B0A]">
+              <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.06] font-light text-[#1F140A]">
                 {t(isEl,
-                  'Single-Origin Greek Thyme & Blossom Honey —',
-                  'Μονοποικιλιακό Ελληνικό Μέλι Θυμαριού & Ανθέων —')}{' '}
-                <span className="italic text-honey">
-                  {t(isEl, 'Direct from Laconia Producers', 'Απευθείας από τη Λακωνία')}
-                </span>
+                  'Single-Origin Greek Thyme & Blossom Honey, Direct from Laconia Producers',
+                  'Μονοποικιλιακό Ελληνικό Μέλι Θυμαριού & Ανθέων, Απευθείας από τη Λακωνία')}
               </h1>
 
               <p className="mt-6 text-sm sm:text-base text-[#3D2B1F] leading-relaxed font-light max-w-lg">
@@ -1320,7 +1317,7 @@ export default function Wholesale() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-[10px] uppercase tracking-[0.24em] font-medium">
           <div className="text-center md:text-left">
             <div className="font-display text-xl text-white normal-case tracking-wide">
-              Oikonomakos <span className="text-honey italic">Wholesale</span>
+              Oikonomakos <span className="font-body text-[10px] uppercase tracking-[0.24em] text-honey font-semibold ml-1.5">· Wholesale</span>
             </div>
             <div className="text-white/40 mt-1">Sparta, Laconia, Greece · EU VIES Registered</div>
           </div>

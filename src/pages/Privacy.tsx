@@ -1,24 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import SiteHeader from '../components/SiteHeader';
 import Footer from '../components/Footer';
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-hive-bg flex flex-col selection:bg-honey selection:text-[#2A1B0A]">
-      <header className="border-b border-honey/20 bg-hive-bg sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center">
-          <Link to="/" className="flex items-center gap-2 text-honey hover:text-[#2A1B0A] transition-colors">
-            <ArrowLeft className="w-5 h-5" />
-            <span className="text-sm uppercase tracking-widest font-medium">Back to Home</span>
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen bg-hive-bg flex flex-col selection:bg-honey selection:text-[#140E08]">
+      <SiteHeader />
 
-      <main className="max-w-3xl mx-auto px-6 pt-16 flex-1 mb-20">
-        <h1 className="font-display text-4xl md:text-5xl text-honey mb-8">Privacy Policy</h1>
+      <main className="max-w-3xl mx-auto px-6 pt-14 flex-1 mb-20">
+        <h1 className="font-display text-4xl md:text-5xl text-[#1F140A] mb-8">Privacy Policy</h1>
         
-        <div className="space-y-8 text-sm leading-relaxed text-[#2A1B0A]/70">
+        <div className="space-y-8 text-sm leading-relaxed text-[#3A291C]">
           <p className="mb-4 text-[#2A1B0A]/80">
             This Privacy Policy explains how HiveShare (operated by Petros Oikonomakos, sole proprietor) collects, uses, stores, and protects your personal information. We are committed to ensuring your privacy is protected in full compliance with the <strong>General Data Protection Regulation (EU) 2016/679 (GDPR)</strong> and Greek Law 4624/2019.
           </p>
@@ -149,7 +141,7 @@ export default function Privacy() {
             </p>
           </section>
 
-          <div className="pt-8 border-t border-honey/20 text-xs text-[#2A1B0A]/40">
+          <div className="pt-8 border-t border-[#2A1B0A]/15 text-xs text-[#7D623C]">
             Last updated: March 2026
           </div>
         </div>

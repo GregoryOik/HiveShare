@@ -1,68 +1,61 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import SiteHeader from '../components/SiteHeader';
 import Footer from '../components/Footer';
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-hive-bg flex flex-col selection:bg-honey selection:text-[#2A1B0A]">
-      <header className="border-b border-honey/20 bg-hive-bg sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center">
-          <Link to="/" className="flex items-center gap-2 text-honey hover:text-[#2A1B0A] transition-colors">
-            <ArrowLeft className="w-5 h-5" />
-            <span className="text-sm uppercase tracking-widest font-medium">Back to Home</span>
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen bg-hive-bg flex flex-col selection:bg-honey selection:text-[#140E08]">
+      <SiteHeader />
 
-      <main className="max-w-3xl mx-auto px-6 pt-16 flex-1 mb-20">
-        <h1 className="font-display text-4xl md:text-5xl text-honey mb-8">Terms and Conditions</h1>
+      <main className="max-w-3xl mx-auto px-6 pt-14 flex-1 mb-20">
+        <h1 className="font-display text-4xl md:text-5xl text-[#1F140A] mb-8">Terms and Conditions</h1>
         
-        <div className="space-y-12 text-sm leading-relaxed text-[#2A1B0A]/70">
+        <div className="space-y-12 text-sm leading-relaxed text-[#3A291C]">
           
           <section>
-            <h2 className="text-2xl font-display text-[#2A1B0A] mb-6 border-b border-honey/20 pb-2">HIVESHARE SUBSCRIPTION AGREEMENT</h2>
-            <p className="mb-4 text-[#2A1B0A]/80">
+            <h2 className="text-2xl font-display text-[#1F140A] mb-6 border-b border-[#2A1B0A]/15 pb-2">HIVESHARE SUBSCRIPTION AGREEMENT</h2>
+            <p className="mb-4">
               <strong>Between:</strong> HiveShare (Petros Oikonomakos, sole proprietor), Sparta, Laconia, 23100, Greece<br/>
               <strong>VAT:</strong> [To be added upon registration]<br/>
               <strong>And:</strong> The Subscriber (as identified at registration)
             </p>
 
-            <h3 className="text-lg font-display text-[#2A1B0A] mt-6 mb-2">1. SUBSCRIPTION PERIOD</h3>
-            <p className="mb-4 text-[#2A1B0A]/80">
+            <h3 className="text-lg font-display text-[#1F140A] mt-6 mb-2">1. SUBSCRIPTION PERIOD</h3>
+            <p className="mb-4">
               This agreement commences on the date of payment and runs for 12 consecutive months. The subscription covers one full agricultural season including all scheduled harvests within that period.
             </p>
 
-            <h3 className="text-lg font-display text-[#2A1B0A] mt-6 mb-2">2. PRICING & PLANS</h3>
-            <div className="mb-4 text-[#2A1B0A]/80 space-y-2">
-              <p><strong>Starter Membership:</strong> €80/year — Includes shared hive adoption, live apiary journal access, 2.5kg annual honey allocation (3 seasonal harvests).</p>
-              <p><strong>Premium Membership:</strong> €200/year — Everything in Starter plus exclusive hive, named jar labels, Digital Certificate of Adoption, detailed live vitality reports (temperature, acoustic data), a handwritten note from the beekeeper, and 5kg annual honey allocation (1kg welcome jar + 3 seasonal harvests).</p>
+            <h3 className="text-lg font-display text-[#1F140A] mt-6 mb-2">2. PRICING & PLANS</h3>
+            <div className="mb-4 space-y-2">
+              <p><strong>Starter Guardianship:</strong> €140/year — Includes shared hive adoption, live apiary journal access, 2.5kg annual honey allocation (3 seasonal harvests).</p>
+              <p><strong>Premium Patron:</strong> €340/year — Everything in Starter plus exclusive named hive, custom jar labels, Digital Certificate of Adoption, detailed live vitality reports, handwritten notes from the beekeeper, and 5kg annual honey allocation (1kg welcome jar + 3 seasonal harvests).</p>
               <p>All prices include VAT where applicable. Free EU shipping is included in every membership. Non-EU shipping may incur additional fees communicated before purchase.</p>
             </div>
 
-            <h3 className="text-lg font-display text-[#2A1B0A] mt-6 mb-2">3. AUTOMATIC RENEWAL</h3>
-            <p className="mb-4 text-[#2A1B0A]/80">
+            <h3 className="text-lg font-display text-[#1F140A] mt-6 mb-2">3. AUTOMATIC RENEWAL</h3>
+            <p className="mb-4">
               The subscription renews automatically for a further 12-month period unless the Subscriber cancels at least 14 days before the renewal date. The Subscriber will receive a renewal reminder by email 30 days before the renewal date. Renewal pricing may be updated with 30 days' notice.
             </p>
 
-            <h3 className="text-lg font-display text-[#2A1B0A] mt-6 mb-2">4. RIGHT OF CANCELLATION (EU Consumer Rights Directive 2011/83/EU)</h3>
-            <p className="mb-4 text-[#2A1B0A]/80">
+            <h3 className="text-lg font-display text-[#1F140A] mt-6 mb-2">4. RIGHT OF CANCELLATION (EU Consumer Rights Directive 2011/83/EU)</h3>
+            <p className="mb-4">
               The Subscriber has the right to withdraw from this contract within <strong>14 calendar days</strong> of purchase without giving any reason, in accordance with Articles 9–16 of EU Directive 2011/83/EU.
             </p>
-            <p className="mb-4 text-[#2A1B0A]/80 font-medium">
+            <p className="mb-4 font-medium">
               Important: If the Welcome Honey Jar has already been shipped before the withdrawal request, the Subscriber agrees that the cost of the honey and shipping (approximately €25) will be deducted from the refund, as permitted under Article 14(3) of the Directive.
             </p>
-            <p className="mb-4 text-[#2A1B0A]/80">
-              After 14 days, the subscription is non-refundable as the hive assignment and agricultural cycle require upfront commitment. To cancel renewal, the Subscriber may do so at any time via email to <a href="mailto:gregory@oikonomakos.gr" className="text-honey hover:underline">gregory@oikonomakos.gr</a> or through their apiary journal under Settings.
+            <p className="mb-4">
+              After 14 days, the subscription is non-refundable as the hive assignment and agricultural cycle require upfront commitment. To cancel renewal, the Subscriber may do so at any time via email to <a href="mailto:gregory@oikonomakos.gr" className="text-[#8C5E14] underline underline-offset-4">gregory@oikonomakos.gr</a> or through their apiary journal under Settings.
             </p>
 
-            <h3 className="text-lg font-display text-[#2A1B0A] mt-6 mb-2">5. MODEL WITHDRAWAL FORM</h3>
-            <div className="bg-[#0D0903] border border-honey/10 p-4 rounded-[2px] mb-4">
-              <p className="mb-2 text-[#2A1B0A]/50 text-xs italic">
+            <h3 className="text-lg font-display text-[#1F140A] mt-6 mb-2">5. MODEL WITHDRAWAL FORM</h3>
+            <div className="bg-white border border-[#2A1B0A]/15 p-6 mb-4 text-[#3A291C]">
+              <p className="mb-2 text-[#7D623C] text-xs">
                 (Complete and return this form only if you wish to withdraw from the contract)
               </p>
-              <p className="text-[#2A1B0A]/60 text-xs leading-relaxed">
-                To: HiveShare (Petros Oikonomakos), Sparta, Laconia, 23100, Greece — <a href="mailto:gregory@oikonomakos.gr" className="text-honey hover:underline">gregory@oikonomakos.gr</a><br/><br/>
+              <p className="text-[#3A291C] text-xs leading-relaxed">
+                To: HiveShare (Petros Oikonomakos), Sparta, Laconia, 23100, Greece — <a href="mailto:gregory@oikonomakos.gr" className="text-[#8C5E14] underline underline-offset-4">gregory@oikonomakos.gr</a><br/><br/>
                 I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the following service: HiveShare Subscription<br/><br/>
                 Ordered on (*) / received on (*):<br/>
                 Name of consumer(s):<br/>
@@ -154,7 +147,7 @@ export default function Terms() {
             </p>
           </section>
 
-          <div className="pt-8 border-t border-honey/20 text-xs text-[#2A1B0A]/40">
+          <div className="pt-8 border-t border-[#2A1B0A]/15 text-xs text-[#7D623C]">
             Last updated: March 2026
           </div>
         </div>

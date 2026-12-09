@@ -597,7 +597,7 @@ function JarCheckoutModal({
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/75 backdrop-blur-md" onClick={onClose} />
 
-      <div className="relative z-10 bg-hive-bg border border-honey/30 rounded-[2px] shadow-[0_0_80px_rgba(200,134,10,0.18)] w-full max-w-xl max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-300">
+      <div className="relative z-10 bg-hive-bg border border-[#2A1B0A]/20 shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-300">
         <div className="sticky top-0 bg-hive-bg/95 backdrop-blur-md border-b border-honey/10 px-4 sm:px-8 py-3.5 sm:py-5 flex items-center justify-between z-20">
           <div>
             <div className="text-[9px] uppercase tracking-[0.3em] text-honey font-bold">
@@ -614,7 +614,7 @@ function JarCheckoutModal({
 
         {isSuccess ? (
           <div className="p-6 sm:p-8 md:p-12 text-center space-y-6">
-            <div className="w-16 h-16 rounded-full bg-honey/10 border border-honey/40 flex items-center justify-center mx-auto text-honey">
+            <div className="w-14 h-14 bg-white border border-[#2A1B0A]/15 flex items-center justify-center mx-auto text-[#8C5E14]">
               <PackageCheck size={32} />
             </div>
             <div>
@@ -700,7 +700,7 @@ function JarCheckoutModal({
               </div>
               <p className="text-xs text-cream/80 leading-relaxed font-light">
                 You are paying <strong className="text-pale-honey">€{item.option.priceKg}/kg</strong> for individual honey ({totalWeightKg}kg for €{subtotal}).
-                For <strong className="text-pale-honey">€140/year</strong>, HiveShare Starter gives you <strong className="text-pale-honey">2.5 kg of honey (€56/kg)</strong> — plus your own hive telemetry, apiary journal, and free EU shipping across 3 deliveries!
+                For <strong className="text-pale-honey">€140/year</strong>, HiveShare Starter gives you <strong className="text-pale-honey">2.5 kg of honey (€56/kg)</strong>, plus your own hive telemetry, apiary journal, and free EU shipping across 3 deliveries.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row gap-2.5 items-center justify-between border-t border-honey/20">
                 <span className="text-[10px] uppercase tracking-wider text-honey font-bold">
@@ -730,7 +730,7 @@ function JarCheckoutModal({
                   onClick={() => setIsGift(!isGift)}
                   className="flex items-center gap-1.5 text-[9px] uppercase tracking-widest font-bold text-honey hover:text-[#2A1B0A]"
                 >
-                  <Gift size={12} /> {isGift ? '✓ Gift Mode Active' : '+ Send as Gift'}
+                  <Gift size={12} /> {isGift ? 'Gift Note Enabled' : 'Add Gift Note'}
                 </button>
               </div>
 
@@ -894,7 +894,7 @@ function ValueComparisonSection() {
   const isEl = language === 'el';
 
   return (
-    <div className="my-10 sm:my-20 border border-honey/30 bg-hive-panel rounded-[2px] p-4 sm:p-8 md:p-14 relative overflow-hidden shadow-sm">
+    <div className="my-10 sm:my-20 border border-[#2A1B0A]/15 bg-white p-6 sm:p-10 md:p-14 relative overflow-hidden">
       <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center gap-8 sm:gap-12">
         <div className="flex-1 space-y-4">
           <div className="flex items-center gap-2 text-honey">
@@ -903,11 +903,11 @@ function ValueComparisonSection() {
               {isEl ? 'Γιατί η Αναδοχή Κυψέλης Αξίζει Περισσότερο' : 'Why HiveShare Guardianship Pays For Itself'}
             </span>
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-5xl text-[#2A1B0A] leading-[1.1] font-light">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-5xl text-[#1F140A] leading-[1.1] font-light">
             {isEl ? (
-              <>Τα μεμονωμένα βάζα φτάνουν τα <span className="italic text-honey font-normal">112€/kg</span>.<br className="hidden sm:inline" /> Οι ανάδοχοι πληρώνουν μόλις <span className="italic text-honey font-normal">56€/kg</span>.</>
+              <>Τα μεμονωμένα βάζα φτάνουν τα 112€/kg.<br className="hidden sm:inline" /> Οι ανάδοχοι πληρώνουν μόλις 56€/kg.</>
             ) : (
-              <>Individual jars cost up to <span className="italic text-honey font-normal">€112/kg</span>.<br className="hidden sm:inline" /> Guardians pay as little as <span className="italic text-honey font-normal">€56/kg</span>.</>
+              <>Individual jars cost up to €112/kg.<br className="hidden sm:inline" /> Guardians pay as little as €56/kg.</>
             )}
           </h2>
           <p className="text-xs sm:text-sm text-[#2A1B0A]/75 leading-relaxed max-w-lg font-light">
@@ -967,7 +967,6 @@ function ValueComparisonSection() {
                 }`}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 pr-2">
-                  {row.isMember && <span className="text-honey shrink-0">★</span>}
                   <span className={`truncate text-xs ${row.isMember ? 'text-[#2A1B0A]' : 'text-[#2A1B0A]/70'}`}>{row.mode}</span>
                 </div>
                 <span className={`font-mono shrink-0 ${row.isMember ? 'text-honey text-xs sm:text-sm font-bold' : 'text-[#2A1B0A]/50 text-xs'}`}>
@@ -1167,7 +1166,7 @@ function MembershipCheckoutModal({
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" onClick={onClose} />
-      <div className="relative z-10 bg-hive-bg border border-honey/30 rounded-[2px] shadow-[0_0_80px_rgba(200,134,10,0.15)] w-full max-w-lg animate-in fade-in zoom-in-95 duration-300 overflow-hidden">
+      <div className="relative z-10 bg-hive-bg border border-[#2A1B0A]/20 shadow-2xl w-full max-w-lg animate-in fade-in zoom-in-95 duration-300 overflow-hidden">
         <div className="flex items-center justify-between px-8 py-6 border-b border-honey/10">
           <div>
             <div className="text-[9px] uppercase tracking-[0.3em] text-honey font-bold mb-1">Annual HiveShare Membership</div>
@@ -1185,7 +1184,7 @@ function MembershipCheckoutModal({
           </div>
           <button
             onClick={() => setHasOil(v => !v)}
-            className={`w-full flex items-center justify-between p-4 rounded-[2px] border transition-all duration-300 ${hasOil ? 'bg-honey/5 border-honey/30' : 'bg-white/5 border-white/10 hover:border-honey/20'}`}
+            className={`w-full flex items-center justify-between p-4 border transition-colors ${hasOil ? 'bg-honey/10 border-honey' : 'bg-white border-[#2A1B0A]/20 hover:border-honey'}`}
           >
             <div className="flex items-center gap-3">
               <div className={`w-5 h-5 rounded flex items-center justify-center border transition-all ${hasOil ? 'bg-honey border-honey text-[#2A1B0A]' : 'border-[#2A1B0A]/20'}`}><Check size={11} /></div>
@@ -1212,8 +1211,8 @@ function MembershipCheckoutModal({
             id="checkout-confirm-btn"
             onClick={handleCheckout}
             disabled={isRedirecting}
-            className={`w-full py-5 rounded-[2px] text-xs uppercase tracking-[0.2em] font-bold flex items-center justify-center gap-3 transition-all duration-300 ${
-              isRedirecting ? 'bg-white/5 text-[#2A1B0A]/20 cursor-not-allowed' : 'bg-honey text-[#2A1B0A] hover:bg-honey/90 shadow-[0_0_20px_rgba(200,134,10,0.25)] active:scale-[0.98]'
+            className={`w-full py-5 text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-3 transition-colors ${
+              isRedirecting ? 'bg-[#140E08]/45 text-[#FAF7F0] cursor-not-allowed' : 'bg-[#140E08] text-[#FAF7F0] hover:bg-honey hover:text-[#140E08]'
             }`}
           >
             {isRedirecting ? (
@@ -1263,9 +1262,7 @@ export default function BuyHoney() {
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-light leading-[1.06] text-[#1F140A]">
               {isEl ? 'Αγνό Ελληνικό Μέλι.' : 'Artisanal Raw Greek Honey.'}
               <br />
-              <span className="italic text-honey">
-                {isEl ? 'Αγοράστε Απευθείας ή Υιοθετήστε Κυψέλη.' : 'Acquire Single Lots or Sponsor a Hive.'}
-              </span>
+              {isEl ? 'Αγοράστε Απευθείας ή Υιοθετήστε Κυψέλη.' : 'Acquire Single Lots or Sponsor a Hive.'}
             </h1>
 
             <p className="text-sm sm:text-base text-[#3A291C] max-w-xl leading-relaxed font-light">
@@ -1280,7 +1277,7 @@ export default function BuyHoney() {
                 onClick={() => setIsConciergeOpen(true)}
                 className="px-6 py-3.5 bg-[#140E08] text-honey hover:bg-honey hover:text-[#140E08] text-[10px] uppercase tracking-[0.22em] font-semibold transition-colors inline-flex items-center justify-center gap-2"
               >
-                <span>{isEl ? 'Οδηγός Γεύσης (Τεστ 30")' : 'Sommelier Palate Guide'}</span>
+                <span>{isEl ? 'Οδηγός Επιλογής Ποικιλίας' : 'Varietal Selection Guide'}</span>
                 <ArrowRight size={13} />
               </button>
               <a

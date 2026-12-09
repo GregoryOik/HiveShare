@@ -272,10 +272,10 @@ export function AdminHiveDetails({
           <div className="bg-[#120D08] border border-honey/20 rounded-lg p-6 space-y-6">
             <div className="flex items-center justify-between border-b border-honey/15 pb-4">
               <h3 className="text-xs uppercase tracking-[0.2em] text-honey font-bold flex items-center gap-2">
-                <Radio size={14} className="text-honey animate-pulse" /> IoT Sensor Telemetry
+                <Radio size={14} className="text-honey" /> IoT Sensor Telemetry
               </h3>
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${selectedHive.iotActive ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" : "bg-red-500"}`}></div>
+                <div className={`w-2 h-2 ${selectedHive.iotActive ? "bg-green-500" : "bg-red-500"}`}></div>
                 <span className="text-[9px] uppercase tracking-widest text-white/60 font-mono">
                   {selectedHive.iotActive ? "Synchronized" : "Standby"}
                 </span>

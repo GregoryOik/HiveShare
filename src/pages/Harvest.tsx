@@ -1,15 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Package, 
-  Truck, 
-  CheckCircle2, 
-  MapPin, 
-  Calendar, 
-  ChevronRight, 
+import {
+  Package,
+  Truck,
+  MapPin,
+  Calendar,
+  ChevronRight,
   ArrowLeft,
-  Clock,
-  Sparkles,
   ShieldAlert,
   Info
 } from 'lucide-react';
@@ -19,33 +16,35 @@ import Footer from '../components/Footer';
 
 export default function Harvest() {
   const { profile } = useAuth();
-  const { hives, loading } = useHiveData();
+  const { hives } = useHiveData();
   const { config } = useSiteConfig();
 
-  // Maintenance Mode Interceptor
   if (config?.maintenanceMode && profile?.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-[#0A0704] flex items-center justify-center p-6 text-center">
-        <div className="max-w-md space-y-8 animate-in fade-in zoom-in duration-1000">
-           <ShieldAlert className="w-24 h-24 text-honey mx-auto opacity-50" strokeWidth={1} />
-           <div className="space-y-4">
-             <h2 className="font-display text-4xl text-white tracking-tight">Apiary Maintenance</h2>
-             <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-honey">Harvest Tracking Updating</p>
-             <p className="text-sm text-white/50 leading-relaxed font-sans">
-               We are updating the seasonal harvest schedules. Access will be restored shortly.
-             </p>
-           </div>
+      <div className="min-h-screen bg-[#140E08] flex items-center justify-center p-6 text-center">
+        <div className="max-w-md space-y-6">
+          <ShieldAlert className="w-16 h-16 text-honey mx-auto" strokeWidth={1.25} />
+          <div className="space-y-3">
+            <h2 className="font-display text-4xl text-white tracking-tight">Apiary Maintenance</h2>
+            <p className="text-[10px] uppercase tracking-[0.26em] font-semibold text-honey">
+              Harvest Schedule Updating
+            </p>
+            <p className="text-sm text-[#FAF7F0]/70 leading-relaxed">
+              We are updating the seasonal harvest schedules. Access will be restored shortly.
+            </p>
+          </div>
         </div>
       </div>
     );
   }
 
   const selectedHiveId = profile?.subscribedHives?.[0];
-  const activeHive = hives.find(h => h.id === selectedHiveId);
+  const activeHive = hives.find((h) => h.id === selectedHiveId);
 
-  // Multi-Level Inheritance Logic
-  const currentHarvestName = profile?.customHoneyName || activeHive?.activeHarvest || config?.globalHarvestName || 'Spring Wildflower';
-  const currentHarvestDate = profile?.userHarvestStatus || activeHive?.nextHarvestDate || config?.globalHarvestDate || 'April - May';
+  const currentHarvestName =
+    profile?.customHoneyName || activeHive?.activeHarvest || config?.globalHarvestName || 'Spring Wildflower';
+  const currentHarvestDate =
+    profile?.userHarvestStatus || activeHive?.nextHarvestDate || config?.globalHarvestDate || 'April - May';
 
   const harvests = [
     {
@@ -54,8 +53,8 @@ export default function Harvest() {
       period: `Estimated Phase: ${currentHarvestDate}`,
       delivery: 'Shipping: Seasonal Flow',
       status: 'upcoming',
-      description: 'Your primary nomadic yield, following the ancient bloom cycles of Greece.',
-      varietal: activeHive?.beeSpecies || 'Mani Wildflower'
+      description: 'Your primary nomadic yield, following the seasonal bloom cycles across Laconia.',
+      varietal: activeHive?.beeSpecies || 'Mani Wildflower',
     },
     {
       id: 'summer',
@@ -63,8 +62,8 @@ export default function Harvest() {
       period: 'Harvest: July - August',
       delivery: 'Shipping: September',
       status: 'pending',
-      description: 'Intense, aromatic honey from the high-altitude thyme fields.',
-      varietal: 'Pure Cretan Thyme'
+      description: 'Aromatic honey from high-altitude coastal wild thyme slopes.',
+      varietal: 'Pure Greek Thyme',
     },
     {
       id: 'autumn',
@@ -72,135 +71,139 @@ export default function Harvest() {
       period: 'Harvest: October - November',
       delivery: 'Shipping: December',
       status: 'pending',
-      description: 'Rich, dark forest honey with low sweetness and high mineral content.',
-      varietal: 'Black Pine Resin'
-    }
+      description: 'Dark forest honeydew with restrained sweetness and high mineral content.',
+      varietal: 'Black Pine Resin',
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-hive-bg text-[#2A1B0A]/80 font-body selection:bg-honey selection:text-[#2A1B0A] flex flex-col relative overflow-hidden">
-
-      <header className="border-b border-honey/10 bg-hive-bg/80 backdrop-blur-md sticky top-0 z-50 relative">
+    <div className="min-h-screen bg-hive-bg text-[#3A291C] font-body selection:bg-honey selection:text-[#140E08] flex flex-col">
+      <header className="border-b border-[#2A1B0A]/12 bg-hive-bg/95 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between w-full">
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link to="/dashboard" className="p-2 hover:bg-honey/10 rounded-full transition-colors text-honey">
-              <ArrowLeft size={18} />
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Link
+              to="/dashboard"
+              className="p-2 border border-[#2A1B0A]/15 bg-white hover:border-[#140E08] transition-colors text-[#1F140A]"
+              aria-label="Back to Apiary Journal"
+            >
+              <ArrowLeft size={16} />
             </Link>
-            <Link to="/" className="font-display text-2xl tracking-wide text-[#2A1B0A]">
-              Hive<span className="text-honey">Share</span>
+            <Link to="/" className="font-display text-xl sm:text-2xl tracking-wide text-[#1F140A]">
+              Oikonomakos{' '}
+              <span className="font-body text-[10px] uppercase tracking-[0.2em] text-[#8C5E14] font-semibold ml-1">
+                · Harvest Schedule
+              </span>
             </Link>
           </div>
-          
-          <div className="flex items-center gap-3">
-             <div className="px-3 py-1 bg-honey/10 border border-honey/20 rounded-full text-[9px] uppercase font-bold text-honey tracking-widest">
-               Logistics Active
-             </div>
+
+          <div className="px-3 py-1.5 bg-white border border-[#2A1B0A]/15 text-[9px] uppercase font-semibold text-[#1F140A] tracking-[0.2em]">
+            Active Schedule
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16 relative z-10 w-full flex-1">
-        <div className="mb-10 sm:mb-16 text-center space-y-3 sm:space-y-4">
-          <h1 className="font-display text-3xl sm:text-5xl text-[#2A1B0A]">Harvest <span className="italic text-honey">{config?.harvestSeason || 'Timeline'}</span></h1>
-          <p className="text-xs sm:text-sm text-[#2A1B0A]/60 max-w-lg mx-auto leading-relaxed font-sans">
-            {config?.siteWideHarvestDescription || 'Your nomadic journey follows the ancient bloom cycles of Greece. Here is the schedule for your seasonal honey yields.'}
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 w-full flex-1">
+        <div className="mb-10 sm:mb-14 text-center space-y-3">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#8C5E14] font-semibold">
+            Seasonal Allocation Registry
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl text-[#1F140A]">
+            Harvest {config?.harvestSeason || 'Timeline'}
+          </h1>
+          <p className="text-xs sm:text-sm text-[#3A291C] max-w-lg mx-auto leading-relaxed">
+            {config?.siteWideHarvestDescription ||
+              'Our colonies follow the seasonal bloom elevations across Laconia. Below is the extraction and shipping schedule for your allocation.'}
           </p>
         </div>
 
-        {/* Shipping Address Critical Check */}
         {!profile?.shippingAddress && (
-          <div className="mb-8 sm:mb-12 bg-red-500/5 border border-red-500/20 p-4 sm:p-8 rounded-[2px] flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 backdrop-blur-sm animate-pulse">
-            <div className="flex items-center gap-4 sm:gap-6 text-left">
-              <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
-                <MapPin className="text-red-500 w-5 sm:w-6 h-5 sm:h-6" />
+          <div className="mb-8 sm:mb-12 bg-white border border-[#8C5E14]/40 p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4 text-left">
+              <div className="w-11 h-11 border border-[#2A1B0A]/15 bg-hive-bg flex items-center justify-center shrink-0">
+                <MapPin className="text-[#8C5E14] w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-black text-[#2A1B0A] uppercase tracking-widest">Logistics Alert: No Address Found</p>
-                <p className="text-[11px] sm:text-xs text-[#2A1B0A]/70 leading-relaxed font-medium">We cannot fulfill your upcoming harvest deliveries without a verified shipping address.</p>
+                <p className="text-xs font-semibold text-[#1F140A] uppercase tracking-[0.18em]">
+                  Shipping Address Required
+                </p>
+                <p className="text-xs text-[#3A291C] leading-relaxed">
+                  We require a verified delivery address before dispatching your upcoming harvest jars.
+                </p>
               </div>
             </div>
-            <Link 
-              to="/settings" 
-              className="w-full md:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-[#2A1B0A] text-white text-[10px] uppercase tracking-widest font-black hover:bg-honey hover:text-[#2A1B0A] transition-all rounded-[2px] flex items-center justify-center gap-2"
+            <Link
+              to="/settings"
+              className="w-full md:w-auto px-7 py-3.5 bg-[#140E08] text-[#FAF7F0] text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-honey hover:text-[#140E08] transition-colors flex items-center justify-center gap-2 shrink-0"
             >
-              Update Shipping Coordinates <ChevronRight size={14} />
+              Update Shipping Address <ChevronRight size={14} />
             </Link>
           </div>
         )}
 
-        {/* Harvest Cards */}
-        <div className="space-y-6 sm:space-y-8">
-          {harvests.map((harvest, index) => (
-            <div 
+        <div className="space-y-6">
+          {harvests.map((harvest) => (
+            <div
               key={harvest.id}
-              className={`relative bg-white border rounded-[2px] p-5 sm:p-8 transition-all duration-500 group overflow-hidden ${
-                harvest.status === 'upcoming' 
-                  ? 'border-honey/40 shadow-xl shadow-honey/5' 
-                  : 'border-[#2A1B0A]/5 opacity-80'
+              className={`bg-white border p-6 sm:p-8 transition-colors ${
+                harvest.status === 'upcoming' ? 'border-[#140E08]' : 'border-[#2A1B0A]/15 opacity-90'
               }`}
             >
-              <div className="flex flex-col lg:flex-row gap-10 relative z-10">
-                <div className="lg:w-1/3 space-y-6">
+              <div className="flex flex-col lg:flex-row gap-8 sm:gap-10">
+                <div className="lg:w-1/3 space-y-5">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2">
+                    <div>
                       {harvest.status === 'upcoming' ? (
-                        <div className="px-3 py-0.5 bg-honey/10 border border-honey/20 text-honey text-[8px] font-bold uppercase tracking-wider rounded-full flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-honey" /> Next In Cycle
-                        </div>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-honey/10 border border-[#8C5E14]/35 text-[#8C5E14] text-[9px] font-semibold uppercase tracking-[0.2em]">
+                          <span className="w-1.5 h-1.5 bg-honey" /> Next In Cycle
+                        </span>
                       ) : (
-                        <div className="px-3 py-0.5 bg-black/5 border border-black/10 text-black/40 text-[8px] font-bold uppercase tracking-wider rounded-full">
+                        <span className="inline-block px-2.5 py-1 bg-hive-bg border border-[#2A1B0A]/15 text-[#7D623C] text-[9px] font-semibold uppercase tracking-[0.2em]">
                           Scheduled
-                        </div>
+                        </span>
                       )}
                     </div>
-                    <h2 className="text-3xl font-display text-[#2A1B0A]">{harvest.name}</h2>
-                    <p className="text-[10px] text-honey font-black uppercase tracking-[0.2em]">{harvest.varietal}</p>
+                    <h2 className="text-3xl font-display text-[#1F140A]">{harvest.name}</h2>
+                    <p className="text-[10px] text-[#8C5E14] font-semibold uppercase tracking-[0.2em]">
+                      {harvest.varietal}
+                    </p>
                   </div>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-[#2A1B0A]/60">
-                      <Calendar size={16} className="text-honey" />
-                      <span className="text-xs font-medium">{harvest.period}</span>
+
+                  <div className="space-y-3 text-xs text-[#3A291C]">
+                    <div className="flex items-center gap-3">
+                      <Calendar size={15} className="text-[#8C5E14]" />
+                      <span>{harvest.period}</span>
                     </div>
-                    <div className="flex items-center gap-3 text-[#2A1B0A]/60">
-                      <Truck size={16} className="text-honey" />
-                      <span className="text-xs font-bold">{harvest.delivery}</span>
+                    <div className="flex items-center gap-3">
+                      <Truck size={15} className="text-[#8C5E14]" />
+                      <span className="font-medium">{harvest.delivery}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex-1 lg:border-l lg:border-black/5 lg:pl-10 flex flex-col justify-between">
+                <div className="flex-1 lg:border-l lg:border-[#2A1B0A]/12 lg:pl-10 flex flex-col justify-between">
                   <div className="space-y-4">
-                    <p className="text-sm text-[#2A1B0A]/70 leading-relaxed italic">
-                      "{harvest.description}"
-                    </p>
-                    <div className="p-4 bg-honey/5 border border-honey/10 rounded-md flex items-start gap-3">
-                      <Info size={14} className="text-honey mt-0.5" />
-                      <p className="text-[10px] text-[#2A1B0A]/50 font-medium leading-relaxed">
-                        Production status is estimated based on current apiary weights. Premium members receive 2x the standard yield for this varietal.
+                    <p className="text-sm text-[#3A291C] leading-relaxed">{harvest.description}</p>
+                    <div className="p-4 bg-hive-bg border border-[#2A1B0A]/12 flex items-start gap-3">
+                      <Info size={14} className="text-[#8C5E14] mt-0.5 shrink-0" />
+                      <p className="text-xs text-[#3A291C] leading-relaxed">
+                        Production schedule estimates reflect current colony scale weights and seasonal flora conditions.
                       </p>
                     </div>
                   </div>
 
-                  {/* Visual Tracker Bar */}
-                  <div className="mt-8 space-y-4">
-                    <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-[#2A1B0A]/40 mb-2">
+                  <div className="mt-8 space-y-3">
+                    <div className="flex justify-between text-[9px] font-semibold uppercase tracking-[0.2em] text-[#7D623C]">
                       <span>Bloom</span>
                       <span>Extraction</span>
-                      <span>Jars</span>
+                      <span>Bottling</span>
                       <span>Transit</span>
                     </div>
-                    <div className="h-1.5 w-full bg-black/5 rounded-full relative">
-                      <div 
-                        className={`h-full bg-honey rounded-full transition-all duration-1000 ${
+                    <div className="h-[3px] w-full bg-[#2A1B0A]/12 relative">
+                      <div
+                        className={`h-full bg-[#140E08] transition-all duration-700 ${
                           harvest.status === 'upcoming' ? 'w-[25%]' : 'w-0'
                         }`}
                       />
-                      {/* Dots */}
-                      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-3 h-3 bg-honey border-2 border-white rounded-full"></div>
-                      <div className="absolute top-1/2 left-[33%] -translate-y-1/2 w-2 h-2 bg-white border border-black/10 rounded-full"></div>
-                      <div className="absolute top-1/2 left-[66%] -translate-y-1/2 w-2 h-2 bg-white border border-black/10 rounded-full"></div>
-                      <div className="absolute top-1/2 left-full -translate-y-1/2 w-2 h-2 bg-white border border-black/10 rounded-full -translate-x-full"></div>
                     </div>
                   </div>
                 </div>
@@ -209,18 +212,20 @@ export default function Harvest() {
           ))}
         </div>
 
-        <div className="mt-16 bg-[#1A1208] text-white p-10 rounded-lg text-center space-y-6 relative overflow-hidden">
-           <div className="absolute inset-0 bg-honey/5 pointer-events-none"></div>
-           <Package className="w-12 h-12 text-honey mx-auto mb-4" />
-           <h3 className="text-2xl font-display">Ready for the Honey Flow?</h3>
-           <p className="text-sm text-white/60 max-w-lg mx-auto leading-relaxed font-sans">
-             Each harvest yield is carefully jarred and wax-sealed in our facility in Laconia. You will receive an automated tracking link the moment your specific batch leaves the apiary.
-           </p>
-           <div className="pt-4">
-              <Link to="/settings" className="text-[10px] uppercase tracking-[0.3em] text-honey font-black hover:text-white transition-colors">
-                Contact Logistics Support
-              </Link>
-           </div>
+        <div className="mt-12 bg-[#140E08] text-[#FAF7F0] border border-honey/25 p-8 sm:p-10 text-center space-y-4">
+          <Package className="w-8 h-8 text-honey mx-auto" />
+          <h3 className="text-2xl font-display text-white">Seasonal Bottling &amp; Dispatch</h3>
+          <p className="text-sm text-[#FAF7F0]/75 max-w-lg mx-auto leading-relaxed">
+            Every harvest allocation is extracted cold, bottled in glass in Sparta, and dispatched with courier tracking once packaged.
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/settings"
+              className="text-[10px] uppercase tracking-[0.24em] text-honey font-semibold hover:text-white transition-colors underline underline-offset-4"
+            >
+              Verify Delivery Settings
+            </Link>
+          </div>
         </div>
       </main>
 

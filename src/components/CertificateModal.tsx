@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Printer, Download, Award, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, Printer, Award } from 'lucide-react';
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -78,7 +78,7 @@ export default function CertificateModal({
             <div className="text-[10px] md:text-[11px] uppercase tracking-[0.45em] text-[#C8860A] font-sans font-bold mb-3">
               Petros Oikonomakos Nomadic Apiaries · Established Laconia, Greece
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-[#1A1208] mb-2 font-normal italic tracking-tight">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-[#1A1208] mb-2 font-normal tracking-tight">
               Certificate of Guardianship
             </h1>
             <div className="w-20 h-[1.5px] bg-[#C8860A] my-4" />
@@ -125,11 +125,13 @@ export default function CertificateModal({
                 <div className="font-bold text-[#1A1208] mt-1">{issueDate}</div>
               </div>
 
-              {/* Center: Wax Seal Emblem */}
+              {/* Center: Estate Seal Emblem */}
               <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full border-2 border-[#C8860A] bg-[#C8860A]/10 flex flex-col items-center justify-center p-1 shadow-inner">
-                  <Award size={24} className="text-[#C8860A]" />
-                  <span className="text-[7px] uppercase tracking-widest font-bold text-[#C8860A] mt-0.5">MANI APIS</span>
+                <div className="w-16 h-16 border-2 border-[#C8860A] p-1 flex items-center justify-center">
+                  <div className="w-full h-full border border-[#C8860A]/50 bg-[#C8860A]/5 flex flex-col items-center justify-center">
+                    <Award size={20} className="text-[#C8860A]" />
+                    <span className="text-[7px] uppercase tracking-widest font-bold text-[#C8860A] mt-0.5">MANI APIS</span>
+                  </div>
                 </div>
               </div>
 

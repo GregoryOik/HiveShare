@@ -73,7 +73,7 @@ function LoadingScreen() {
     <div className="min-h-screen bg-hive-bg text-[#2A1B0A] flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
         <div className="w-10 h-10 border-2 border-honey border-t-transparent rounded-full animate-spin"></div>
-        <span className="text-xs uppercase tracking-widest text-[#2A1B0A]/50">Loading...</span>
+        <span className="text-[10px] uppercase tracking-[0.25em] text-[#7D623C] font-semibold">Loading...</span>
       </div>
     </div>
   );

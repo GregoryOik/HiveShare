@@ -4,30 +4,30 @@ import { Link } from 'react-router-dom';
 
 export default function Cancel() {
   return (
-    <div className="min-h-screen bg-hive-bg text-[#2A1B0A] flex items-center justify-center p-6">
-      <div className="max-w-md w-full text-[#2A1B0A]/50r space-y-8 animate-in fade-in zoom-in duration-500">
-        <div className="w-20 h-20 mx-auto bg-honey/10 border border-honey/20 rounded-full flex items-center justify-center">
-          <XCircle className="w-10 h-10 text-honey" />
+    <div className="min-h-screen bg-hive-bg text-[#1F140A] font-body flex items-center justify-center p-6">
+      <div className="max-w-md w-full bg-white border border-[#2A1B0A]/15 p-8 sm:p-12 text-center space-y-6">
+        <div className="w-12 h-12 mx-auto bg-hive-bg border border-[#2A1B0A]/15 flex items-center justify-center">
+          <XCircle className="w-6 h-6 text-[#8C5E14]" />
         </div>
-        
-        <div className="space-y-4">
-          <h1 className="font-display text-4xl text-[#2A1B0A]">Payment Canceled</h1>
-          <p className="text-[#2A1B0A]/60 leading-relaxed font-light">
-            No worries! Your hive is still waiting for you. If you had trouble with the checkout, feel free to try again or contact our support.
+
+        <div className="space-y-3">
+          <h1 className="font-display text-3xl sm:text-4xl text-[#1F140A]">Checkout Cancelled</h1>
+          <p className="text-sm text-[#3A291C] leading-relaxed">
+            Your guardianship selection has not been billed. You may return to complete your registration whenever you are ready.
           </p>
         </div>
 
-        <div className="pt-6 flex flex-col gap-4">
-          <Link 
-            to="/membership" 
-            className="inline-flex items-center justify-center gap-2 bg-honey text-[#2A1B0A] px-10 py-4 text-xs uppercase tracking-widest font-medium hover:bg-honey/90 transition-all rounded-sm group"
+        <div className="pt-4 flex flex-col gap-4">
+          <Link
+            to="/membership"
+            className="inline-flex items-center justify-center gap-2 bg-[#140E08] text-[#FAF7F0] px-8 py-4 text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-honey hover:text-[#140E08] transition-colors"
           >
             <ShoppingCart className="w-4 h-4" />
-            Return to Membership Plans
+            Return to Guardianship Plans
           </Link>
-          <Link 
-            to="/dashboard" 
-            className="text-[10px] uppercase tracking-widest text-[#2A1B0A]/30 hover:text-[#2A1B0A] transition-colors"
+          <Link
+            to="/dashboard"
+            className="text-[10px] uppercase tracking-[0.2em] text-[#7D623C] hover:text-[#1F140A] transition-colors font-semibold"
           >
             Back to Apiary Journal
           </Link>

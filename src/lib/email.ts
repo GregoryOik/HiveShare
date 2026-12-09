@@ -41,13 +41,13 @@ export const emailTemplates = {
   // 1. Welcome Guardian after membership adoption
   welcome: (email: string, name: string, tier: string = 'Starter Guardianship', hiveId?: string) => ({
     to: email,
-    subject: `🐝 GUARDIAN CONFIRMED: Welcome to the Mani Apiary, ${name}`,
+    subject: `Guardianship Confirmed — Welcome to Oikonomakos Apiaries, ${name}`,
     type: 'welcome' as const,
     html: `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 40px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
         <div style="text-align: center; margin-bottom: 30px;">
-          <h1 style="font-family: Georgia, serif; font-style: italic; font-size: 34px; color: #1A1208; margin: 0;">Hive<span style="color: #C8860A;">Share</span></h1>
-          <p style="text-transform: uppercase; letter-spacing: 0.35em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Petros Oikonomakos Apiaries · Laconia, Greece</p>
+          <h1 style="font-family: Georgia, serif; font-style: normal; font-size: 28px; color: #1A1208; margin: 0; letter-spacing: 0.04em;">Oikonomakos Apiaries</h1>
+          <p style="text-transform: uppercase; letter-spacing: 0.35em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Petros Oikonomakos · Laconia, Greece</p>
         </div>
 
         <div style="background: #ffffff; padding: 35px; border-radius: 2px; border: 1px solid #C8860A15; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
@@ -70,8 +70,8 @@ export const emailTemplates = {
             Access Live Apiary Journal →
           </a>
 
-          <p style="font-size: 12px; color: #2A1B0A; opacity: 0.7; text-align: center; font-style: italic; margin-top: 25px; border-top: 1px solid #C8860A15; padding-top: 20px;">
-            "Single-Origin Traceability. Unadulterated Purity. Ethical Nomadic Beekeeping."
+          <p style="font-size: 11px; color: #2A1B0A; opacity: 0.65; text-align: center; letter-spacing: 0.08em; margin-top: 25px; border-top: 1px solid #C8860A15; padding-top: 20px;">
+            Oikonomakos Apiaries · Sparta &amp; Lagia, Laconia, Greece
           </p>
         </div>
       </div>
@@ -81,12 +81,12 @@ export const emailTemplates = {
   // Colony Assignment notification
   assignment: (email: string, hiveId: string, region: string = 'Mani, Peloponnese') => ({
     to: email,
-    subject: `📍 COLONY ASSIGNED: Your bees are active at Hive #${hiveId} (${region})`,
+    subject: `Colony Assigned — Hive #${hiveId} (${region})`,
     type: 'assignment' as const,
     html: `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 40px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
         <div style="text-align: center; margin-bottom: 30px;">
-          <h1 style="font-family: Georgia, serif; font-style: italic; font-size: 34px; color: #1A1208; margin: 0;">Hive<span style="color: #C8860A;">Share</span></h1>
+          <h1 style="font-family: Georgia, serif; font-style: normal; font-size: 28px; color: #1A1208; margin: 0; letter-spacing: 0.04em;">Oikonomakos Apiaries</h1>
           <p style="text-transform: uppercase; letter-spacing: 0.35em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Apiary Colony Assignment Confirmation</p>
         </div>
 
@@ -117,11 +117,11 @@ export const emailTemplates = {
   // 2. Alert to Gregory when a new guardian joins
   adminNewGuardianAlert: (clientName: string, clientEmail: string, tier: string, address: string) => ({
     to: ADMIN_EMAIL,
-    subject: `🚨 NEW GUARDIAN ADOPTION: ${clientName} (${tier})`,
+    subject: `New Guardianship Registration: ${clientName} (${tier})`,
     type: 'order_alert' as const,
     html: `
       <div style="font-family: sans-serif; color: #111; max-width: 550px; padding: 20px; border: 2px solid #C8860A;">
-        <h2 style="color: #C8860A; margin-top: 0;">New Guardian Joined HiveShare!</h2>
+        <h2 style="color: #C8860A; margin-top: 0;">New Guardian Joined HiveShare</h2>
         <p><strong>Name:</strong> ${clientName}</p>
         <p><strong>Email:</strong> ${clientEmail}</p>
         <p><strong>Tier:</strong> ${tier}</p>
@@ -138,12 +138,12 @@ export const emailTemplates = {
   // 3. Direct Jar Order Confirmation (to customer)
   jarOrderConfirmation: (orderRef: string, customerName: string, customerEmail: string, itemsDescription: string, total: number, address: string) => ({
     to: customerEmail,
-    subject: `🍯 ORDER CONFIRMED [${orderRef}]: Petros is preparing your Greek Honey`,
+    subject: `Order Confirmation [${orderRef}] — Oikonomakos Apiaries`,
     type: 'order_confirmation' as const,
     html: `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 40px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
         <div style="text-align: center; margin-bottom: 30px;">
-          <h1 style="font-family: Georgia, serif; font-style: italic; font-size: 34px; color: #1A1208; margin: 0;">Hive<span style="color: #C8860A;">Share</span></h1>
+          <h1 style="font-family: Georgia, serif; font-style: normal; font-size: 28px; color: #1A1208; margin: 0; letter-spacing: 0.04em;">Oikonomakos Apiaries</h1>
           <p style="text-transform: uppercase; letter-spacing: 0.35em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Single-Batch Honey Order Confirmation</p>
         </div>
 
@@ -182,11 +182,11 @@ export const emailTemplates = {
   // 4. Alert to Gregory when a new jar order is placed
   adminNewJarOrderAlert: (orderRef: string, customerName: string, customerEmail: string, items: string, total: number, address: string) => ({
     to: ADMIN_EMAIL,
-    subject: `📦 NEW HONEY JAR ORDER: [${orderRef}] - €${total}`,
+    subject: `New Honey Jar Order [${orderRef}] — EUR ${total}`,
     type: 'order_alert' as const,
     html: `
       <div style="font-family: sans-serif; color: #111; max-width: 550px; padding: 20px; border: 2px solid #C8860A;">
-        <h2 style="color: #C8860A; margin-top: 0;">New Single Jar Order Received!</h2>
+        <h2 style="color: #C8860A; margin-top: 0;">New Single Jar Order Received</h2>
         <p><strong>Order Reference:</strong> ${orderRef}</p>
         <p><strong>Customer:</strong> ${customerName} (${customerEmail})</p>
         <p><strong>Items:</strong> ${items}</p>
@@ -203,15 +203,15 @@ export const emailTemplates = {
   // 5. Automatic Status Update (Harvest Packed / Dispatched / Delivered)
   harvestStatusUpdated: (customerEmail: string, customerName: string, status: 'PACKED' | 'DISPATCHED' | 'DELIVERED', trackingCode?: string, carrier?: string) => {
     const statusTitles = {
-      PACKED: '🏺 Your Raw Honey Harvest Has Been Packed in Glass!',
-      DISPATCHED: '🚚 DISPATCHED: Your Greek Honey is on its way to you!',
-      DELIVERED: '✨ Delivered: Enjoy your harvest from the Mani mountains!',
+      PACKED: 'Harvest Fulfillment Update: Your Raw Honey Has Been Bottled',
+      DISPATCHED: 'Shipment Dispatched: Your Oikonomakos Honey Order Is in Transit',
+      DELIVERED: 'Delivery Confirmed: Your Oikonomakos Honey Harvest',
     };
 
     const statusDescriptions = {
       PACKED: 'Petros has extracted and hand-poured your raw honey into numbered jars at our Sparta extraction facility. It is currently being prepped for courier pickup.',
       DISPATCHED: `Your harvest package has been handed to ${carrier || 'our European courier'} and is en route to your shipping address.`,
-      DELIVERED: 'Your honey package has been marked as delivered. We hope every spoonful brings you the golden warmth of the Laconian sun.',
+      DELIVERED: 'Your honey package has been marked as delivered. We hope you enjoy the single-origin harvest from our Laconia apiaries.',
     };
 
     return {
@@ -221,7 +221,7 @@ export const emailTemplates = {
       html: `
         <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 40px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
           <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="font-family: Georgia, serif; font-style: italic; font-size: 34px; color: #1A1208; margin: 0;">Hive<span style="color: #C8860A;">Share</span></h1>
+            <h1 style="font-family: Georgia, serif; font-style: normal; font-size: 28px; color: #1A1208; margin: 0; letter-spacing: 0.04em;">Oikonomakos Apiaries</h1>
             <p style="text-transform: uppercase; letter-spacing: 0.35em; font-size: 9px; font-weight: bold; color: #C8860A; margin-top: 6px;">Harvest Fulfillment Dispatch</p>
           </div>
 
@@ -256,12 +256,12 @@ export const emailTemplates = {
   // 6. Direct Personal Email from Gregory
   customAdminMessage: (to: string, clientName: string, subject: string, message: string) => ({
     to,
-    subject: `🐝 ${subject}`,
+    subject: `Oikonomakos Apiaries: ${subject}`,
     type: 'custom_note' as const,
     html: `
       <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1A1208; background-color: #FFFDF7; padding: 40px 20px; max-width: 600px; margin: 0 auto; border: 1px solid #C8860A25;">
         <div style="text-align: center; margin-bottom: 25px;">
-          <h1 style="font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #1A1208; margin: 0;">Hive<span style="color: #C8860A;">Share</span></h1>
+          <h1 style="font-family: Georgia, serif; font-style: normal; font-size: 26px; color: #1A1208; margin: 0; letter-spacing: 0.04em;">Oikonomakos Apiaries</h1>
           <p style="text-transform: uppercase; letter-spacing: 0.3em; font-size: 8px; font-weight: bold; color: #C8860A; margin-top: 5px;">A Message from the Apiary</p>
         </div>
 

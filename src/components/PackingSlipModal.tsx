@@ -156,7 +156,7 @@ export default function PackingSlipModal({ isOpen, onClose, data }: PackingSlipM
                       )}
                     </td>
                     <td className="py-3 font-mono text-black/70">{item.size || 'Standard'}</td>
-                    <td className="py-3 text-right font-bold text-[10px] text-green-700">✓ PACKED</td>
+                    <td className="py-3 text-right font-bold text-[10px] text-green-700">PACKED</td>
                   </tr>
                 ))}
               </tbody>
@@ -166,8 +166,8 @@ export default function PackingSlipModal({ isOpen, onClose, data }: PackingSlipM
           {/* Total & Beekeeper Note */}
           <div className="pt-4 border-t-2 border-black flex justify-between items-end">
             <div className="max-w-md">
-              <p className="font-serif italic text-xs text-black/80">
-                "Thank you for supporting our nomadic apiaries in the Mani mountains. Petros extracts and bottles every jar cold without filtration to preserve living enzymes and raw aromatic vitality."
+              <p className="font-serif text-xs text-black/80">
+                Thank you for supporting our nomadic apiaries in the Mani mountains. Petros extracts and bottles every jar cold without filtration to preserve living enzymes and raw aromatic vitality.
               </p>
               <p className="text-[9px] uppercase tracking-wider font-bold text-black/50 mt-1">
                 Hand-packed with protective corrugated glass packaging in Laconia, Greece.
